@@ -275,7 +275,7 @@ Be aware of these two points when thinking about this surface chemistry:
 
 In **thermal ALD**, the energy that drives each half-reaction comes from the heated substrate and from the chemical reactivity of the co-reactant. Water, ammonia and hydrogen sulfide react by proton transfer; ozone is more aggressive and combusts ligands (@sec-process-alumina). Thermal ALD needs a temperature high enough for both half-reactions to finish within the pulse, and low enough that the precursor does not decompose (@sec-ald-window).
 
-In **plasma-enhanced ALD (PEALD)**, one half-cycle uses a plasma instead: an O~2~, N~2~, NH~3~ or H~2~ plasma replaces water, ammonia or a thermal reducing agent, for example. The plasma supplies species whose reactivity does not depend on the substrate temperature [@Profijt2011].
+In **plasma-enhanced ALD (PEALD)**, one half-cycle uses a plasma instead: an O~2~, N~2~, NH~3~ or H~2~ plasma replaces water, ammonia or a thermal reducing agent. The plasma supplies species whose reactivity does not depend on the substrate temperature [@Profijt2011].
 
 ### Composition of a plasma
 
@@ -443,8 +443,8 @@ The usual measure of conformality is a cross-section of a vertical trench or hol
 
 Inside a narrow feature, molecules collide with the walls far more often than with each other (the Knudsen regime). They advance by bouncing from wall to wall, and at each collision they react with some probability. Three regimes can be considered:
 
-- **Reaction-limited.** If the sticking probability s is small, a molecule bounces many times before reacting, so it explores the whole feature. Coverage rises everywhere at nearly the same rate. Conformality is excellent, but saturation needs a large exposure, as a factor of 1/s.
-- **Diffusion-limited.** If s is large, molecules react near the entrance. The top saturates first, and a sharp **saturation front** moves down the feature as the dose accumulates. The front advances as the square root of the exposure, so the exposure needed to coat a feature grows roughly with the square of its aspect ratio [@Gordon2003]. Doses that saturate a planar witness wafer give poor conformality in a deep structure.
+- **Reaction-limited.** If the sticking probability s is small, a molecule bounces many times before reacting, so it explores the whole feature. Coverage rises everywhere at nearly the same rate. Conformality is excellent, but saturation needs a large exposure that scales with 1/s.
+- **Diffusion-limited.** If s is large, molecules react near the entrance. The top saturates first, and a sharp **saturation front** moves down the feature as the dose accumulates. The front advances as the square root of the exposure, so the exposure needed to coat a feature grows roughly with the square of its aspect ratio [@Gordon2003]. Doses that saturate a planar witness wafer can give poor conformality in a deep structure.
 - **Recombination-limited.** A plasma half-cycle has an additional continual loss for plasma species: radicals recombine on *every* wall collision with probability r, whether or not the wall is already saturated. The radical density therefore decays with depth even after the top is fully saturated. Conformality depends strongly on r, and surfaces with high recombination probabilities, such as hydrogen radicals on many metals, are especially hard to coat [@Knoops2010]. Simulations suggest that conformal coverage at an aspect ratio of 10 can need exposures about ten times longer than on a flat surface, and that higher aspect ratios quickly become impractical when r is high [@Profijt2011]. When r is low, plasma ALD can still handle high aspect ratios: extended O~2~ plasma exposures grew SiO~2~ and TiO~2~ to aspect ratios of about 900, with recombination probabilities of (6 ± 2) × 10^−5^ and (7 ± 4) × 10^−5^ [@Arts2019].
 
 A single number can differentiate the first two regimes. In the simple diffusion–reaction model used below, the dimensionless value AR·√(1.5 s) (a form of the Thiele modulus) compares the depth of the feature with the distance a molecule travels before it reacts. If this value is below 1, growth is reaction-limited; above 1, it is diffusion-limited. For radicals, the corresponding length is about h/√(1.5 r), where h is the width of the feature: once the feature is much deeper than this, the radical concentration at the bottom falls off exponentially.
@@ -598,7 +598,7 @@ Copper shows the three ways a metal can be reduced at a surface [@Barry2022]:
 2. **Comproportionation, ligand exchange and reductive elimination.** Cu(dmae)~2~ (dmae = dimethylaminoethoxide) loses one ligand to the copper surface, and the Cu(II) adatom comproportionates with a surface Cu(0) to give two Cu(I) centres. Diethylzinc then exchanges the remaining dmae for ethyl groups, and two surface Cu–Et groups reductively eliminate butane, leaving Cu(0). With H~2~ instead of ZnEt~2~, the surface Cu(dmae) forms a copper hydride that reductively eliminates H~2~.
 3. **β-hydrogen elimination.** If the surface is hot enough, Cu(dmae) eliminates a β-hydrogen by itself, forming a hydride that reductively eliminates with the ligand to form dimethylaminoethanol. Since this then becomes a continual surface chemistry, Cu(dmae)~2~ gives ALD at low temperature and CVD at higher temperature (@sec-migratory-insertion).
 
-Two design rules can be taken away from this example. A precursor should not be designed with two ligands that could reductively eliminate from it, because it would then decompose continuously; the elimination has to be set up by a co-reactant *after* chemisorption. Secondly, Cu(I) precursors must resist disproportionation, 2 CuL → Cu^0^ + CuL~2~, as this can be invoked in the gas phase at elevated temperature. Nitrogen-based ligands suppress this pathway; Cu(I) β-diketonates are good CVD precursors (and poor ALD precursors) because they permit this to occur at the surface [@Barry2022].
+Two design rules can be taken away from this example. A precursor should not be designed with two ligands that could reductively eliminate from it, because it would then decompose continuously; the elimination has to be set up by a co-reactant *after* chemisorption. Secondly, Cu(I) precursors must resist disproportionation, 2 CuL → Cu^0^ + CuL~2~, as this can occur in the gas phase at elevated temperature. Nitrogen-based ligands suppress this pathway; Cu(I) β-diketonates are good CVD precursors (and poor ALD precursors) because they permit this to occur at the surface [@Barry2022].
 
 ### Gold {#sec-process-au}
 
@@ -617,7 +617,7 @@ Tin oxide comes in two forms, SnO and SnO~2~. For SnO~2~, an oxidizing co-reacta
 1. The stannylene binds two surface hydroxyls and releases its ligand as the doubly protonated diamine, a Brønsted acid–base reaction.
 2. H~2~O~2~ adds across the surface tin by **oxidative addition** (@sec-reductive-elimination), breaking the O–O bond and oxidizing Sn(II) to Sn(IV). The tin is left with two –OH groups, which can bridge to neighbouring tin or react with the next stannylene pulse.
 
-Tin oxide is to TiN and copper since there is a change in oxidation state at the metal cation: the metal is *oxidized* during the cycle, and the co-reactant is chosen to supply the oxidizing power.
+Tin oxide is the counterpart to TiN and copper: the oxidation state of the metal cation still changes, but here the metal is *oxidized* during the cycle, and the co-reactant is chosen to supply the oxidizing power.
 
 ### Nanolaminates and supercycles {#sec-supercycles}
 
@@ -643,7 +643,7 @@ ALD's strengths come from self-limiting behaviour, and so do most of its limitat
 - **Nucleation.** Growth delays and island growth on unfavourable substrates can make thin films discontinuous and rough (@sec-growth-delay). The same effect can be the basis of inherent area-selective deposition, so whether it is a limitation depends on the application.
 - **Conformality has limits.** Exposure requirements scale roughly with the square of the aspect ratio, and plasma processes add recombination losses (@sec-recombination) to this condition. Very deep structures can require cycle times and precursor use that are impractical.
 - **Decomposition and the window.** Some precursors decompose in the source (i.e., the bubbler) or on the substrate at the temperatures needed for complete reactions, so no true self-limiting behaviour exists (@sec-ald-window, @sec-thermolysis).
-- **Cost.** Precursors can be expensive, and optimizing the precursor of each pulse to be fully consumed often leads to sub-saturation. This can lead to loss of conformality.
+- **Cost.** Precursors can be expensive, and trying to consume every pulse fully, to avoid waste, risks sub-saturation and loss of conformality.
 
 ## Check your understanding
 
