@@ -33,7 +33,7 @@ Crowdsourced and automatically compiled databases are excellent for finding pape
 ## Journal {.unnumbered}
 
 [**Atomic Layer Deposition International Journal (ALDJ)**](https://journal.atomiclayerdeposition.com)
-: A peer-reviewed, diamond open-access journal (free to read and free to publish) on ALD and related alternating vapour-phase methods: MLD, area-selective and spatial ALD, vapour-phase infiltration and ALE. It takes research articles, reviews, short communications and methods papers, with double-blind review. Published on Pensoft's ARPHA platform and sponsored by Ultimaterials B.V.
+: A peer-reviewed, diamond open-access journal (free to read and free to publish) on ALD and related alternating vapour-phase methods: MLD, area-selective and spatial ALD, vapour-phase infiltration and ALE. It takes research articles, reviews, short communications and methods papers, with double-blind review. Published on Pensoft's ARPHA platform and sponsored by Ultimaterials B.V. The journal's [editorial board](https://www.atomiclayerdeposition.com/journal/editorial-board) is listed on AtomicLayerDeposition.com.
 
 ## Software {.unnumbered}
 
@@ -48,6 +48,9 @@ Crowdsourced and automatically compiled databases are excellent for finding pape
     - [Atomic layer deposition process development: 10 steps to successfully develop, optimize and characterize ALD recipes](https://www.atomiclimits.com/2019/02/12/atomic-layer-deposition-process-development/)
     - [Celebrating the 50th anniversary of ALD: updated timelines and the animated ALD periodic table](https://www.atomiclimits.com/2024/07/29/celebrating-the-50th-anniversary-of-ald-at-ald-ale-2024-in-helsinki-updates-of-the-history-of-ald-in-timelines-and-the-animated-version-of-the-ald-periodic-table/)
     - [Atomic layer etching turns 32.5 years old: an ALE timeline and animated ALE periodic table](https://www.atomiclimits.com/2020/03/02/atomic-layer-etching-turns-32-5-years-old-a-good-occasion-to-share-an-ale-timeline-and-an-animated-version-of-the-ale-periodic-table/)
+
+[**AtomicLayerDeposition.com**](https://www.atomiclayerdeposition.com) (Ultimaterials B.V., publisher of ALDJ)
+: A news site for ALD, MLD and ALE, including a weekly *Sunday Dose of ALD*. Its *Science* menu lists [books](https://www.atomiclayerdeposition.com/science/books), [reviews](https://www.atomiclayerdeposition.com/science/reviews), [theses](https://www.atomiclayerdeposition.com/science/theses), [podcasts](https://www.atomiclayerdeposition.com/science/podcasts) and [lectures](https://www.atomiclayerdeposition.com/science/lectures) on ALD. It also keeps directories of [jobs](https://www.atomiclayerdeposition.com/social/jobs), [events](https://www.atomiclayerdeposition.com/social/event-calendar), [ALD research groups](https://www.atomiclayerdeposition.com/social/ald-groups) and equipment and precursor suppliers. The site is supported by advertising and equipment sponsors.
 
 [**BALD Engineering**](https://www.blog.baldengineering.com/) (Jonas Sundqvist)
 : News on atomic layer processing from industry and academia: equipment, precursors, companies and semiconductor manufacturing.
