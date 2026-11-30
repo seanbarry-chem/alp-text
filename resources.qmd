@@ -40,7 +40,7 @@ Crowdsourced and automatically compiled databases are excellent for finding pape
 [**News and reference site**](https://www.atomiclayerdeposition.com)
 : A news site for ALD, MLD and ALE, including a weekly *Sunday Dose of ALD*. Its *Science* menu lists [books](https://www.atomiclayerdeposition.com/science/books), [reviews](https://www.atomiclayerdeposition.com/science/reviews), [theses](https://www.atomiclayerdeposition.com/science/theses), [podcasts](https://www.atomiclayerdeposition.com/science/podcasts) and [lectures](https://www.atomiclayerdeposition.com/science/lectures) on ALD. It also keeps directories of [jobs](https://www.atomiclayerdeposition.com/social/jobs), [events](https://www.atomiclayerdeposition.com/social/event-calendar), [ALD research groups](https://www.atomiclayerdeposition.com/social/ald-groups) and equipment and precursor suppliers. The site is supported by advertising and equipment sponsors.
 
-## Other databases {.unnumbered}
+## Other databases and tools {.unnumbered}
 
 [**PEALD Publication Database**](https://www.plasma-ald.com/database.php) (Plasma ALD, LLC; maintained by Mark Sowa)
 : A database of plasma-enhanced ALD papers (about 1,750 entries) that can be browsed by film, precursor, deposition hardware and film characteristic, with an advanced search, a *Year in Review* archive and a list of PEALD theses. Plasma ALD, LLC also sells plasma sources. See @sec-thermal-peald for the background.
@@ -50,8 +50,6 @@ Crowdsourced and automatically compiled databases are excellent for finding pape
 
 [**ALD on particles: literature collection and dataset**](https://zenodo.org/records/17968436) (Piechulla, Chen, Goulas, Puurunen and van Ommen)
 : An open dataset of about 800 papers (1988–2023) on ALD onto powders, with the processes and support materials used. It accompanies a review in *Chemistry of Materials* ([10.1021/acs.chemmater.5c01919](https://doi.org/10.1021/acs.chemmater.5c01919)).
-
-## Software {.unnumbered}
 
 [**QCM-PAK**](https://github.com/egoodw/QCM-PAK)
 : An open-source Python package (GPL v3) for analysing quartz crystal microbalance data from ALD and ALE experiments. It handles A+B, A+B+C and supercycle recipes and ALE with per-step mass loss; it detects pulses automatically, fits monomodal and bimodal Langmuir kinetics to each step, and fits saturating or linear etch kinetics. See @sec-mld-qcm for how QCM is used to test saturation.
