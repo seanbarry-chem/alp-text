@@ -17,7 +17,7 @@ Text and original figures are licensed [CC BY-NC-SA 4.0](https://creativecommons
 :::
 
 ::: {.ai-note}
-**Use of AI.** This resource is written with the help of an AI assistant (Claude, by Anthropic). I set the outline, sources and rules for each chapter. The assistant drafts the text, simulations and figures from my book *Chemistry of Atomic Layer Deposition*, my research notes and the primary literature, and compiled the Community Resources page from searches of the linked sites. I then review and copy-edit each chapter; this is still in progress. AI drafting can introduce errors, including in citations, so please check key facts against the cited papers and let me know about any mistakes you find.
+**Use of AI.** This resource is written with the help of an AI assistant (Claude, by Anthropic). I set the outline, sources and rules for each chapter. The assistant drafts the text, simulations and figures from my research notes and the primary literature, and compiled the Community Resources page from searches of the linked sites. I then review and copy-edit each chapter; this is still in progress.
 :::
 
 ```{=html}
