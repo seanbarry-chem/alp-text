@@ -8,10 +8,6 @@ This is an open, interactive textbook on **atomic layer processing**: atomic lay
 - **Self-checks.** Boxes marked *Check your understanding* are ungraded questions to test your knowledge. The submitted answers are not kept, so feel free to make mistakes.
 - **References.** Citations in the chapters are linked to the bibliography. I prefer the primary literature over reviews wherever possible. Please let me know if there is something incorrect here: this is an important resource for the textbook.
 
-## Status {.unnumbered}
-
-This resource is in early development and should be considered a draft. Corrections and suggestions are welcome. Please contact me (sean_barry@carleton.ca) if you have any comments or corrections.
-
 ::: {.callout-note appearance="minimal"}
 Text and original figures are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) unless noted otherwise. For commercial uses, including reproducing figures in commercial journals, contact the editor for permission.
 :::
