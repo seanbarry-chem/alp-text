@@ -108,3 +108,7 @@ $headings-font-weight: 600;
 .title-logo { display: block; width: 135px; flex: 0 0 auto; height: auto; }
 .title-text { text-align: left; min-width: 0; flex: 0 1 auto; }
 .title-text .title { margin-bottom: 0.25rem; }
+
+/* Left sidebar: set the numbered chapters apart from Welcome and the back matter */
+#quarto-sidebar .sidebar-item:has(> .sidebar-item-container > a[href$="index.html"]) { margin-bottom: 0.8rem; }
+#quarto-sidebar .sidebar-item:has(> .sidebar-item-container > a[href$="resources.html"]) { margin-top: 0.8rem; }
