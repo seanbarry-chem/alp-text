@@ -24,6 +24,7 @@ book:
     - chapters/03-mld.qmd
     - chapters/04-ale.qmd
     - chapters/05-asd.qmd
+    - resources.qmd
     - references.qmd
 
 bibliography: references.bib
