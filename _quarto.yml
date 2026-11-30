@@ -15,7 +15,7 @@ book:
   page-navigation: true
   reader-mode: true
   page-footer:
-    center: "© 2026 Seán Barry and contributors · Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)"
+    center: "© 2026 Seán Barry · Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)"
   chapters:
     - index.qmd
     - chapters/01-introduction.qmd
