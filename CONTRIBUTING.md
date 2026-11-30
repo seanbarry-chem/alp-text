@@ -1,17 +1,17 @@
 # Contributing
 
-Thanks for helping build *Atomic Layer Processing*. Seán Barry is the editor; all changes are reviewed before they go live at https://atomiclayerprocessing.ca.
+*Atomic Layer Processing* (https://atomiclayerprocessing.ca) is written by Seán Barry, its sole author. It does not accept outside contributions, and pull requests will not be merged.
 
-## How to propose a change
+The rest of this file records the working conventions for the resource.
 
-1. **Small fixes** (typos, a wrong number, a broken link): click the GitHub edit (pencil) icon on the file and submit a pull request.
-2. **Larger work** (a new section, chapter or simulation): open an Issue first describing what you plan, so effort isn't duplicated.
-3. Work on a branch, then open a pull request against `main`. Every push to `main` republishes the site, so `main` should always build.
-4. Before submitting, run `quarto render` locally and check that the page builds without errors and your simulations work.
+## Making changes
+
+1. Every push to `main` republishes the site, so `main` should always build.
+2. Before pushing, run `quarto render` locally and check that the page builds without errors and the simulations work.
 
 ## Copy-editing without GitHub
 
-Run `python3 tools/export_for_editing.py OUTDIR` (needs pandoc, e.g. from Quarto) to make a Word copy of each chapter. Simulations and inline figures appear as grey placeholders. Edit with Track Changes, keep `[@Key]` citations and `@sec-` references as they are, and return the file to the editor, who applies the changes to the `.qmd` source.
+Run `python3 tools/export_for_editing.py OUTDIR` (needs pandoc, e.g. from Quarto) to make a Word copy of each chapter. Simulations and inline figures appear as grey placeholders. Edit with Track Changes, keep `[@Key]` citations and `@sec-` references as they are, and the changes are then applied the changes to the `.qmd` source.
 
 ## House style
 
@@ -24,14 +24,12 @@ Run `python3 tools/export_for_editing.py OUTDIR` (needs pandoc, e.g. from Quarto
 ## Content rules
 
 - **Do not use the 2024 ALD Academy (Bath) course lectures as a source.** No text, data, figures or structure may be taken from them, directly or indirectly.
-- **Original work only.** Do not copy text, figures or data plots from papers, books or slides, even with a citation. Redraw figures and write text in your own words. If you need to reuse a published figure, get written permission and note it in the caption.
-- Licence: by contributing you agree your contribution is released under the site licence (CC BY-NC-SA 4.0).
+- **Original work only.** Never copy text, figures or data plots from papers, books or slides, even with a citation. Redraw figures and write text in your own words. To reuse a published figure, get written permission and note it in the caption.
+- Licence: CC BY-NC-SA 4.0.
 
 ## Credit
 
-- **Invited authors receive equal credit.** All invited authors, including the editor, are listed as co-authors of the resource in alphabetical order by surname. The order does not reflect the size of anyone's contribution.
-- **Other contributors** (people who submit fixes or suggestions without an invitation) are thanked by name in the Acknowledgements on the Welcome page. Add yourself in your pull request.
-- Becoming an invited author is at the editor's discretion.
+- Seán Barry is the sole author. There are no co-authors or contributors.
 
 ## File layout
 
