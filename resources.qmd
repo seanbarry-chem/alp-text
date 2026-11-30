@@ -7,19 +7,40 @@ The atomic layer processing community maintains a number of open databases, blog
 Crowdsourced and automatically compiled databases are excellent for finding papers, but entries can be incomplete or misclassified. Always go back to the primary paper before relying on a growth per cycle, precursor or process window.
 :::
 
-## Process and literature databases {.unnumbered}
+## Atomic Limits {.unnumbered}
 
-[**ALD Database**](https://www.atomiclimits.com/alddatabase/) (Atomic Limits, Eindhoven University of Technology)
+[Atomic Limits](https://www.atomiclimits.com) is run by Erwin Kessels and the Plasma & Materials Processing group at Eindhoven University of Technology. Besides its blog, it hosts several community databases.
+
+[**Atomic Limits blog**](https://www.atomiclimits.com)
+: Blog posts on atomic scale processing research and the field. Posts especially useful with this resource include:
+
+    - [Atomic layer deposition process development: 10 steps to successfully develop, optimize and characterize ALD recipes](https://www.atomiclimits.com/2019/02/12/atomic-layer-deposition-process-development/)
+    - [Celebrating the 50th anniversary of ALD: updated timelines and the animated ALD periodic table](https://www.atomiclimits.com/2024/07/29/celebrating-the-50th-anniversary-of-ald-at-ald-ale-2024-in-helsinki-updates-of-the-history-of-ald-in-timelines-and-the-animated-version-of-the-ald-periodic-table/)
+    - [Atomic layer etching turns 32.5 years old: an ALE timeline and animated ALE periodic table](https://www.atomiclimits.com/2020/03/02/atomic-layer-etching-turns-32-5-years-old-a-good-occasion-to-share-an-ale-timeline-and-an-animated-version-of-the-ale-periodic-table/)
+
+[**ALD Database**](https://www.atomiclimits.com/alddatabase/)
 : A periodic table of materials made by ALD. Click an element to list the reported processes, with precursor, co-reactant and a link to each paper. Community-maintained: you can submit missing processes. Licensed CC BY 4.0; cite as DOI [10.6100/alddatabase](https://doi.org/10.6100/alddatabase).
 
-[**ALE Database**](https://www.atomiclimits.com/aledatabase/) (Atomic Limits)
+[**ALE Database**](https://www.atomiclimits.com/aledatabase/)
 : The etching counterpart of the ALD Database, listing thermal and plasma ALE processes by element. Cite as DOI [10.6100/aledatabase](https://doi.org/10.6100/aledatabase). Useful alongside @sec-ale-plasma-thermal.
 
-[**ReviewBase**](https://base.atomiclimits.com) (Atomic Limits)
+[**ReviewBase**](https://base.atomiclimits.com)
 : A searchable list of review articles and book chapters on ALD, ALE and ASD. A good first stop when starting on a new material or application.
 
-[**ImageBase**](https://www.atomiclimits.com/imagebase/) (Atomic Limits)
-: Atomic Limits' collection of images and animations on atomic scale processing. Check the licence on each item before reusing it.
+[**ImageBase**](https://www.atomiclimits.com/imagebase/)
+: A collection of images and animations on atomic scale processing. Check the licence on each item before reusing it.
+
+## AtomicLayerDeposition.com {.unnumbered}
+
+[AtomicLayerDeposition.com](https://www.atomiclayerdeposition.com) is published by Ultimaterials B.V., which also sponsors the community's open-access journal.
+
+[**Atomic Layer Deposition International Journal (ALDJ)**](https://journal.atomiclayerdeposition.com)
+: A peer-reviewed, diamond open-access journal (free to read and free to publish) on ALD and related alternating vapour-phase methods: MLD, area-selective and spatial ALD, vapour-phase infiltration and ALE. It takes research articles, reviews, short communications and methods papers, with double-blind review. Published on Pensoft's ARPHA platform and sponsored by Ultimaterials B.V. See also its [editorial board](https://www.atomiclayerdeposition.com/journal/editorial-board).
+
+[**News and reference site**](https://www.atomiclayerdeposition.com)
+: A news site for ALD, MLD and ALE, including a weekly *Sunday Dose of ALD*. Its *Science* menu lists [books](https://www.atomiclayerdeposition.com/science/books), [reviews](https://www.atomiclayerdeposition.com/science/reviews), [theses](https://www.atomiclayerdeposition.com/science/theses), [podcasts](https://www.atomiclayerdeposition.com/science/podcasts) and [lectures](https://www.atomiclayerdeposition.com/science/lectures) on ALD. It also keeps directories of [jobs](https://www.atomiclayerdeposition.com/social/jobs), [events](https://www.atomiclayerdeposition.com/social/event-calendar), [ALD research groups](https://www.atomiclayerdeposition.com/social/ald-groups) and equipment and precursor suppliers. The site is supported by advertising and equipment sponsors.
+
+## Other databases {.unnumbered}
 
 [**PEALD Publication Database**](https://www.plasma-ald.com/database.php) (Plasma ALD, LLC; maintained by Mark Sowa)
 : A database of plasma-enhanced ALD papers (about 1,750 entries) that can be browsed by film, precursor, deposition hardware and film characteristic, with an advanced search, a *Year in Review* archive and a list of PEALD theses. Plasma ALD, LLC also sells plasma sources. See @sec-thermal-peald for the background.
@@ -30,27 +51,12 @@ Crowdsourced and automatically compiled databases are excellent for finding pape
 [**ALD on particles: literature collection and dataset**](https://zenodo.org/records/17968436) (Piechulla, Chen, Goulas, Puurunen and van Ommen)
 : An open dataset of about 800 papers (1988–2023) on ALD onto powders, with the processes and support materials used. It accompanies a review in *Chemistry of Materials* ([10.1021/acs.chemmater.5c01919](https://doi.org/10.1021/acs.chemmater.5c01919)).
 
-## Journal {.unnumbered}
-
-[**Atomic Layer Deposition International Journal (ALDJ)**](https://journal.atomiclayerdeposition.com)
-: A peer-reviewed, diamond open-access journal (free to read and free to publish) on ALD and related alternating vapour-phase methods: MLD, area-selective and spatial ALD, vapour-phase infiltration and ALE. It takes research articles, reviews, short communications and methods papers, with double-blind review. Published on Pensoft's ARPHA platform and sponsored by Ultimaterials B.V. The journal's [editorial board](https://www.atomiclayerdeposition.com/journal/editorial-board) is listed on AtomicLayerDeposition.com.
-
 ## Software {.unnumbered}
 
 [**QCM-PAK**](https://github.com/egoodw/QCM-PAK)
 : An open-source Python package (GPL v3) for analysing quartz crystal microbalance data from ALD and ALE experiments. It handles A+B, A+B+C and supercycle recipes and ALE with per-step mass loss; it detects pulses automatically, fits monomodal and bimodal Langmuir kinetics to each step, and fits saturating or linear etch kinetics. See @sec-mld-qcm for how QCM is used to test saturation.
 
-## Blogs, news and history {.unnumbered}
-
-[**Atomic Limits**](https://www.atomiclimits.com) (Erwin Kessels and the Plasma & Materials Processing group, Eindhoven University of Technology)
-: A blog on atomic scale processing and the home of the databases above. Posts especially useful with this resource include:
-
-    - [Atomic layer deposition process development: 10 steps to successfully develop, optimize and characterize ALD recipes](https://www.atomiclimits.com/2019/02/12/atomic-layer-deposition-process-development/)
-    - [Celebrating the 50th anniversary of ALD: updated timelines and the animated ALD periodic table](https://www.atomiclimits.com/2024/07/29/celebrating-the-50th-anniversary-of-ald-at-ald-ale-2024-in-helsinki-updates-of-the-history-of-ald-in-timelines-and-the-animated-version-of-the-ald-periodic-table/)
-    - [Atomic layer etching turns 32.5 years old: an ALE timeline and animated ALE periodic table](https://www.atomiclimits.com/2020/03/02/atomic-layer-etching-turns-32-5-years-old-a-good-occasion-to-share-an-ale-timeline-and-an-animated-version-of-the-ale-periodic-table/)
-
-[**AtomicLayerDeposition.com**](https://www.atomiclayerdeposition.com) (Ultimaterials B.V., publisher of ALDJ)
-: A news site for ALD, MLD and ALE, including a weekly *Sunday Dose of ALD*. Its *Science* menu lists [books](https://www.atomiclayerdeposition.com/science/books), [reviews](https://www.atomiclayerdeposition.com/science/reviews), [theses](https://www.atomiclayerdeposition.com/science/theses), [podcasts](https://www.atomiclayerdeposition.com/science/podcasts) and [lectures](https://www.atomiclayerdeposition.com/science/lectures) on ALD. It also keeps directories of [jobs](https://www.atomiclayerdeposition.com/social/jobs), [events](https://www.atomiclayerdeposition.com/social/event-calendar), [ALD research groups](https://www.atomiclayerdeposition.com/social/ald-groups) and equipment and precursor suppliers. The site is supported by advertising and equipment sponsors.
+## News and history {.unnumbered}
 
 [**BALD Engineering**](https://www.blog.baldengineering.com/) (Jonas Sundqvist)
 : News on atomic layer processing from industry and academia: equipment, precursors, companies and semiconductor manufacturing.
