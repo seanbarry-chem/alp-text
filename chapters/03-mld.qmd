@@ -14,15 +14,15 @@ After this chapter you should be able to:
 6. Explain how metalcone films work as lithography resists, and why a less cross-linked film can pattern better.
 :::
 
-MLD uses the same logic as ALD: two or more precursors are dosed one at a time, each reaction stops by itself, and the film grows by a fixed amount in each cycle. What changes is the size and the chemistry of what is added. At least one precursor is an organic molecule, so each cycle adds a molecular fragment rather than a fraction of a monolayer of an inorganic solid. The training, the vocabulary and often the reactor carry over directly from ALD [@Barry2022].
+MLD follows a similar process to ALD: two or more precursors are dosed one at a time, each reaction self-limits, and the film grows by a fixed thickness in each cycle. What is different from ALD is the size and the chemistry of what is added. At least one precursor is an organic molecule, so each cycle adds a molecular fragment rather than a fraction of a monolayer of an inorganic solid. The training, the vocabulary and often the reactor carry over directly from ALD [@Barry2022].
 
 ::: {.callout-note appearance="simple"}
 ## Where the fundamentals are
 - **Saturation curves and dose:** @sec-saturation-curve and @sec-dose. Every MLD half-reaction must pass the same test as an ALD half-reaction (@sec-what-makes-ald).
 - **Process windows:** @sec-process-windows. MLD windows are usually narrower than ALD windows.
-- **The TMA half-reaction:** @sec-tma-model and @sec-hydroxyl-reaction. The metal half-cycle of most metalcone processes is the same chemistry.
-- **Back-bonding and the chelate effect** (needed for the TCNE process): @sec-ligand-bonding and @sec-chelate.
-- **Ligand exchange** (needed for the Alq~3~ process): @sec-ligand-exchange.
+- **The TMA half-reaction:** @sec-tma-model and @sec-hydroxyl-reaction. The metal half-cycle of most metalcone processes is the same chemistry as a corresponding ALD cycle.
+- **Back-bonding and the chelate effect** (found in the TCNE process): @sec-ligand-bonding and @sec-chelate.
+- **Ligand exchange** (found in the Alq~3~ process): @sec-ligand-exchange.
 - **History of MLD:** @sec-history-mld.
 :::
 
@@ -32,21 +32,21 @@ MLD uses the same logic as ALD: two or more precursors are dosed one at a time, 
 
 MLD processes fall into two families [@Sundberg2014; @George2009]:
 
-- **Organic MLD.** Both precursors are organic, and the film is a polymer. The first MLD films, the polyimides of @Yoshimura1991, were made this way, and so are polyamides such as nylon and poly(*p*-phenylene terephthalamide) (@sec-mld-kevlar). The chemistry is a step-growth polymerization split into two half-reactions.
-- **Hybrid MLD.** One precursor is an ALD metal precursor and the other is an organic linker. The films are inorganic–organic hybrids. With diols as the linker they are called **metalcones**: alucone from aluminum, zincone from zinc, titanicone from titanium, and so on [@Dameron2008; @Sundberg2014]. Steven George, whose group introduced alucone, coined the name [@Barry2022].
+- **Organic MLD.** Both precursors are organic, and the film is an organic polymer. The first MLD films, the polyimides of @Yoshimura1991, were made this way, and so are polyamides such as nylon and poly(*p*-phenylene terephthalamide) (@sec-mld-kevlar). The chemistry is a step-growth polymerization split into two half-reactions.
+- **Hybrid MLD.** One precursor is a typical ALD metal precursor and the other is an organic linker. The films are inorganic–organic hybrids. With diols as the linker they are called **metalcones**: alucone from aluminum, zincone from zinc, titanicone from titanium, and so on [@Dameron2008; @Sundberg2014]. Steven George, whose group introduced alucone, coined the name [@Barry2022].
 
-The organic part does not have to be a simple diol. Carboxylic acids, amines, aromatic rings, epoxides and redox-active monomers have all been used, and the reactions they take part in go well beyond Brønsted acid–base exchange. Ring-opening, ligand exchange, coordination and oxidative coupling all appear in @sec-mld-processes.
+The organic part does not have to be a simple diol. Carboxylic acids, amines, aromatic rings, epoxides and redox-active monomers have all been used, and the reactions they take part in go well beyond Brønsted acid–base chemistry. Ring-opening, ligand exchange, coordination and oxidative coupling all appear in @sec-mld-processes.
 
-Two practical differences from ALD follow from the larger, organic precursors:
+Two practical differences from ALD can be seen when using the larger, organic precursors:
 
-- **GPC is larger and much more variable.** A single organic fragment is several Ångströms long, so GPCs of 3–5 Å are common, and some multistep processes grow by more than 20 Å per cycle (@tbl-mld-gpc). ALD oxides typically grow by about 1 Å [@Barry2022].
-- **The process window is narrow.** Organic precursors tend to condense at low temperature and to decompose at moderate temperature (@sec-process-windows). Many organic precursors are also only weakly bound to the surface before they react, which, as @sec-mld-trends shows, makes the GPC sensitive to temperature even inside the window.
+- **GPC is larger and much more variable.** A single organic fragment can be several Ångströms long, so GPCs of 3–5 Å are common, and some multistep processes grow by more than 20 Å per cycle (@tbl-mld-gpc). ALD oxides typically grow by about 1 Å [@Barry2022].
+- **The process window is narrow.** Organic precursors tend to condense at low temperature and to decompose at moderate temperature (@sec-process-windows). Many organic precursors are also only weakly bound to the surface before they react, which, as @sec-mld-trends shows, makes the GPC sensitive to temperature.
 
 ### Bifunctional monomers {#sec-bifunctional}
 
-In ALD the second precursor is usually a small molecule such as water or ammonia. When water reacts with a surface methyl group, the new hydroxyl it leaves behind sits on the surface, ready for the next metal pulse. An MLD linker has to do the same job across a much longer molecule: one end reacts with the surface and the other end must survive, unreacted, as the new surface group. A linker with two identical reactive ends, such as ethylene glycol, is **homobifunctional**.
+In ALD the second precursor is usually a small molecule such as water or ammonia. When water reacts with a surface methyl group, the new hydroxyl it leaves behind defines the surface, ready for the next metal pulse. An MLD linker does the same job across a much longer molecule: one end reacts with the surface and the other end must survive, unreacted, as the new surface group. A linker with two identical reactive ends, such as ethylene glycol, is **homobifunctional**.
 
-There is nothing in a homobifunctional molecule that tells it which end should react and which should wait. If the backbone is long and flexible enough, and a second reactive group is close by on the surface, the molecule can bend over and react at both ends (@fig-double-reaction, panel b). This is a **double reaction** [@George2009; @Barry2022].
+There is nothing in a homobifunctional molecule that tells it which end should react and will be the nucleation site. If the backbone is long and flexible enough, and a second reactive group is close by on the surface, the molecule can bend around and react such that both ends react at nucleation sites (@fig-double-reaction, panel b). This is a **double reaction** [@George2009; @Barry2022].
 
 ::: {#fig-double-reaction}
 ```{=html}
@@ -84,18 +84,18 @@ There is nothing in a homobifunctional molecule that tells it which end should r
   <text x="340" y="200" font-size="12.5" fill="#4D4D4D">Both ends bond; two sites are used and none is left.</text>
 </svg>
 ```
-A homobifunctional diol on a methyl-terminated (TMA-dosed) surface. (a) A single reaction leaves a hydroxyl for the next metal pulse. (b) A flexible linker that reaches a second surface methyl can react at both ends; the surface loses two sites and gains none. Schematic, not to scale; methane by-products not shown.
+A homobifunctional diol on a methyl-terminated (TMA-dosed) surface. (a) A single reaction leaves a hydroxyl for the next metal pulse. (b) A flexible linker that reaches a second surface methyl can react at both ends; the surface loses two sites and cannot continue to grow. Schematic, not to scale; methane by-products not shown.
 :::
 
-A double reaction does more damage than an ordinary unreacted site. It consumes two surface groups and leaves no reactive group behind, so the site count falls in every cycle in which double reactions happen. Unless something in the cycle makes new sites, the GPC falls from one cycle to the next. ALD has no simple analogue of this failure: a water molecule that reacts twice still leaves hydroxyls behind [@Barry2022].
+A double reaction consumes two surface groups and leaves no reactive group behind, so the site count falls in every cycle in which double reactions happen. Unless something in the cycle makes new sites, the GPC falls from one cycle to the next. ALD has no simple analogue of this failure: a water molecule that reacts twice still leaves hydroxyls behind [@Barry2022].
 
 There are three ways to design the problem out:
 
-1. **Stiffen the backbone.** An aromatic ring or a C=C double bond holds the two reactive ends apart, so the molecule cannot fold back to the surface. The *para*-phenylene monomers of Kevlar (@sec-mld-kevlar) and the double bond of tetracyanoethylene (@sec-mld-tcne) work this way [@Barry2022].
-2. **Make the two ends different.** A **heterobifunctional** precursor carries two different groups, only one of which reacts with the current surface. Glycidol, with a hydroxyl and an epoxide, is an example (@sec-mld-alucone): the hydroxyl reacts in the organic pulse, and the epoxide reacts only in the next metal pulse [@Lee2011].
+1. **Stiffen the backbone.** An aromatic ring or a C=C double bond holds the two reactive ends apart, so the molecule cannot bend back to the surface. The *para*-phenylene monomers of Kevlar (@sec-mld-kevlar) and the double bond of tetracyanoethylene (@sec-mld-tcne) work this way [@Barry2022].
+2. **Make the two ends chemically different.** A **heterobifunctional** precursor carries two different groups, only one of which reacts with the current surface. Glycidol, with a hydroxyl and an epoxide, is an example (@sec-mld-alucone): the hydroxyl reacts in the organic pulse, and the epoxide reacts only in the next metal pulse [@Lee2011].
 3. **Split the cycle into more steps.** An **ABC process** uses three precursors so that no single step needs a homobifunctional molecule. TMA, ethanolamine and maleic anhydride is a well-known example. The hydroxyl end of ethanolamine reacts with surface Al–CH~3~ and leaves an amine; the amine opens the anhydride ring and leaves a carboxylic acid; the acid reacts with the next TMA [@Yoon2009]. Each step uses a molecule whose two ends cannot both react with the surface it meets.
 
-Branching helps too. TMA is trifunctional, so an aluminum centre that bonds through one oxygen still carries two methyl groups. A triol such as glycerol cross-links the film more than a diol does and leaves spare hydroxyls behind, which can replace sites lost to double reactions [@Sundberg2014]. Simulation 4.1 includes this as a site-regeneration term. Cross-linking is not always what you want, though: in metalcone lithography resists, the most networked film patterns worst (@sec-mld-resists).
+Branching helps too. TMA is trifunctional, so an aluminum centre that bonds through one oxygen still carries two methyl groups. A triol such as glycerol cross-links the film more than a diol does and leaves spare hydroxyls behind, which can replace sites lost to double reactions [@Sundberg2014]. Simulation 4.1 includes this as a way to regenerate nucleation sites. Cross-linking is not always what you want, though: in metalcone lithography resists, highly networked film was worse for patterning (@sec-mld-resists).
 
 ### Double reactions in practice: the site-loss simulator {#sec-double-reaction-sim}
 
@@ -241,7 +241,7 @@ mldRun = {
 **Things to try.**
 
 - Start with ethylene glycol and set the regeneration to 0. The GPC falls quickly and then stops falling. Look at the map: the reactive sites that survive are isolated, with no reactive neighbour to double-react with. Growth slows to about a tenth of the ideal value but does not stop.
-- Set the regeneration back to 0.5. The GPC now settles at a steady value below the ideal: the metal step makes sites as fast as the linker step destroys them. Real alucone films grow linearly with cycle number [@Dameron2008]. Linear growth is the signature of this kind of balance, not proof that no double reactions happen.
+- Set the regeneration to 0.5. The GPC now settles at a steady value below the ideal: the metal step makes sites as fast as the linker step destroys them. Real alucone films grow linearly with cycle number [@Dameron2008]. Linear growth is the signature of this kind of balance, not proof that no double reactions happen.
 - Choose the longer flexible diol. With the same regeneration, the film stops growing altogether. Regeneration puts new sites next to old ones, which gives the next linker a partner to double-react with, so above a critical double-reaction probability the losses win.
 - Switch to the rigid diol, then the heterobifunctional precursor. The GPC stays close to the ideal value.
 - With ethylene glycol, lower the starting fraction of reactive sites to 0.4. With regeneration, the GPC climbs to the same steady value as before: the steady state is set by the chemistry, not by the starting surface. Without regeneration, a smaller fraction of the sites is lost, because fewer of them have a reactive neighbour.
@@ -267,13 +267,13 @@ In a well-behaved ALD process, the GPC is roughly constant across the window (@s
 
 : GPC of some MLD processes at two temperatures. {#tbl-mld-gpc}
 
-A tenfold drop in GPC over 90 °C, as for alucone, is not the high-temperature edge of an ALD window. Several causes contribute, and more than one usually operates at once:
+A tenfold drop in GPC over 90 °C, as for alucone, does not show the high-temperature edge of an ALD window. Several causes contribute, and more than one usually operates at once:
 
-- **Weakly bound intermediates.** Many organic precursors are first held on the surface by hydrogen bonds, π-stacking or other weak interactions before (or instead of) reacting. These states have low adsorption energies, so their surface lifetime falls steeply with temperature (@sec-ka-kd). The Alq~3~ and PEDOT processes in @sec-mld-processes are clear examples [@Barry2022].
-- **Infiltration and outgassing.** Hybrid MLD films are not dense; alucone has a density of about 1.5 g cm^−3^ [@GeorgeYoon2008]. TMA can diffuse into the film during its pulse and diffuse out again slowly. If the purge is too short, the TMA that escapes during the next organic pulse reacts in the gas phase or at the surface as CVD, and adds to the apparent GPC. For alucone at 150 °C, the GPC falls from about 3.6 Å with an 8 s purge to about 1.1 Å once the TMA purge is long enough (about 100 s) to remove the infiltrated precursor. Less TMA infiltrates at higher temperature and lower TMA pressure, which by itself makes the measured GPC fall with temperature [@Jain2021].
+- **Weakly bound intermediates.** Many organic precursors are first physisorbed to the surface by hydrogen bonds, π-stacking or other weak interactions before (or instead of) chemisorbing. These states have low adsorption energies, so their surface lifetime falls steeply with temperature (@sec-ka-kd). The Alq~3~ and PEDOT processes in @sec-mld-processes are examples of low-temperature, physisorption-driven deposition [@Barry2022].
+- **Infiltration and outgassing.** Hybrid MLD films are not dense; alucone has a density of about 1.5 g cm^−3^ [@GeorgeYoon2008]. TMA can diffuse into the film during its pulse and diffuse out again slowly. If the purge is too short, the TMA that escapes during the next organic pulse reacts in the gas phase or at the surface as a CVD component to growth, and adds to the apparent GPC. For alucone at 150 °C, the GPC falls from about 3.6 Å with an 8 s purge to about 1.1 Å with a ~100 s TMA purge. Less TMA infiltrates at higher temperature and lower TMA pressure, which by itself makes the measured GPC fall with temperature [@Jain2021].
 - **Changes in reaction pathway.** At higher temperature, the balance between single and double reactions, or between surface reaction and desorption, can shift. The surface then carries fewer reactive groups into the next cycle.
 
-The infiltration result changes how an MLD process should be qualified. A saturation curve run at ALD-style purge times can look self-limiting while carrying a CVD component, because the extra growth comes from precursor stored *inside* the film rather than from the gas phase. A **purge-time series** is as important in MLD as the dose series, and the same study showed that the bulkier precursor dimethylaluminum isopropoxide (@sec-tma-dmai) does not infiltrate alucone, so it can be purged quickly [@Jain2021].
+The infiltration result changes how an MLD process should be qualified. A saturation curve run at ALD-style purge times can look self-limiting while having a CVD component, because the extra growth comes from precursor stored *inside* the film rather than from the gas phase. A **purge-time series** is as important in MLD as the dose series (@sec-tma-dmai) does not infiltrate alucone, so it can be purged quickly [@Jain2021].
 
 ### Measuring saturation with a quartz crystal microbalance {#sec-mld-qcm}
 
@@ -285,27 +285,27 @@ $$ {#eq-sauerbrey}
 
 where *f*~0~ is the resonant frequency, *A* the electrode area, and ρ~q~ and μ~q~ the density and shear modulus of quartz. Mass changes far smaller than one monolayer can be followed in real time within a single half-cycle, so a QCM is the workhorse for developing MLD processes [@Dameron2008; @Lee2011; @Kao2014].
 
-A QCM gives three things that ellipsometry after the run cannot:
+A QCM can be used to measure several aspects of MLD:
 
 1. **Saturation curves in one experiment.** The dose of one precursor can be changed from cycle to cycle while the mass gain is recorded, which builds the saturation curve (@sec-saturation-curve) without running a separate film for each point.
-2. **The mass change in each half-cycle.** The ratio of the two mass gains tells you what reacted (see the worked example below).
-3. **What happens during the purge.** Infiltration shows up as a mass gain during the precursor pulse that is larger than surface saturation can account for, followed by a slow mass loss during the purge that levels off at a non-zero value [@Jain2021]. A flat trace during the purge means nothing is coming out.
+2. **The mass change in each half-cycle.** The ratio of the two mass gains can tell you how the surface reaction proceeded (see the worked example below).
+3. **What happens during the purge.** Infiltration shows up as a mass gain during the precursor pulse that is larger than surface saturation can account for, followed by a slow mass loss during the purge that levels off at a non-zero value [@Jain2021]. A flat trace during the purge means nothing is degassing from the infiltrated state.
 
 **Worked example: single or double reaction?** Suppose each TMA bonds through one surface oxygen and loses one methane. Its contribution per aluminum is the mass of Al(CH~3~)~3~ less one CH~4~: 72 − 16 = 56 g mol^−1^. In the ethylene glycol pulse (*M* = 62 g mol^−1^), a single reaction swaps one methyl for one –OCH~2~CH~2~OH and releases one CH~4~, so each linker adds 62 − 16 = 46 g mol^−1^. A double reaction releases two CH~4~ per linker, so each linker adds only 62 − 32 = 30 g mol^−1^, and it uses two methyl groups to do so. Per TMA bonded through one oxygen (two methyl groups available):
 
 - **All single reactions:** two EG molecules react, Δm~EG~ = 2 × 46 = 92, and the ratio Δm~TMA~/Δm~EG~ = 56/92 ≈ 0.61.
 - **All double reactions:** one EG molecule reacts, Δm~EG~ = 30, and the ratio is 56/30 ≈ 1.87.
 
-A measured ratio between these values points to a mixture. The calculation is idealized: it assumes TMA reacts with one oxygen only (compare @sec-hydroxyl-reaction), that no precursor is trapped in the film, and that the film obeys @eq-sauerbrey. In practice, these ratios are cross-checked with in situ infrared spectroscopy, which sees the hydroxyl and methyl groups directly [@Dameron2008].
+A measured ratio between these values is the result of a mixture of single and double reactions. The calculation is idealized: it assumes TMA reacts with one oxygen only (compare @sec-hydroxyl-reaction), that no precursor is trapped in the film, and that the film obeys @eq-sauerbrey. In practice, these ratios are cross-checked with in situ infrared spectroscopy, which sees the hydroxyl and methyl groups directly [@Dameron2008].
 
 ::: {.callout-warning appearance="simple"}
-## When Sauerbrey fails
-Polymers and hybrid films can be soft. A film that is not rigid dissipates energy and no longer follows @eq-sauerbrey, so thick MLD films can give mass readings that are wrong. QCM crystals are also sensitive to temperature and pressure transients during pulses. Run inert-gas "blank" pulses at the start, and check the QCM growth against film thickness measured on a substrate.
+## When the Sauerbrey model fails
+Polymers and hybrid films can be soft. A film that is not rigid can more easily dissipate vibrational energy and no longer follows @eq-sauerbrey, so thick MLD films can give mass readings that are incorrect. QCM crystals are also very sensitive to temperature and pressure transients during pulses. Running inert-gas "blank" pulses at the start and checking the QCM growth against film thickness measured on a substrate will help diagnose temperature and pressure sensitivities.
 :::
 
 ## MLD processes: worked mechanisms {#sec-mld-processes}
 
-The first five processes below follow Chapter 8 of @Barry2022. Each one shows a different kind of chemistry that MLD can use, and a different way of dealing with the bifunctional-monomer problem of @sec-bifunctional. The sixth, metalcone resists for lithography, is a current application that uses the alucone chemistry of @sec-mld-alucone and turns its design rules around.
+The first five processes below each show a different kind of chemistry that MLD can use, and a different way of dealing with the bifunctional-monomer problem of @sec-bifunctional. The sixth, metalcone resists for lithography, is an application that uses the alucone chemistry of @sec-mld-alucone.
 
 | Film | Precursors | Key surface chemistry | How double reactions are avoided | What limits it |
 |:---|:---|:---|:---|:---|
@@ -314,7 +314,7 @@ The first five processes below follow Chapter 8 of @Barry2022. Each one shows a 
 | Alq~3~ | TMA + 8-hydroxyquinoline | Ligand exchange; π-stacking | — (ligand exchange, not chain growth) | Etching by excess TMA; physisorption; GPC falls with *T* |
 | Poly(*p*-phenylene terephthalamide) | Terephthaloyl chloride + *p*-phenylenediamine | Condensation (Brønsted acid–base), HCl by-product | Rigid *para*-phenylene monomers | HCl by-product; need for an amine-terminated start surface |
 | PEDOT | EDOT + MoCl~5~ | Single-electron oxidation and oxidative coupling | One monomer; coupling happens only in the oxidant pulse | Chloride retained; physisorbed EDOT; GPC falls with *T* |
-| Hafnicone and alucone resists | TDMAHf or TMA + ethylene glycol (± glycerol or methanol) | Brønsted acid–base growth; radiation-driven M–O–C cleavage and densification | Not avoided; network density is tuned on purpose | Low EUV sensitivity; developer chemistry |
+| Hafnicone and alucone resists | TDMAHf or TMA + ethylene glycol (± glycerol or methanol) | Brønsted acid–base growth; radiation-driven M–O–C cleavage and densification | Not avoided; network density is tuned on purpose | Low EUV sensitivity |
 
 : Six MLD processes and the chemistry that drives them [@Barry2022; @Shi2022; @Than2025]. {#tbl-mld-processes}
 
@@ -330,7 +330,7 @@ $$
 \text{B:}\quad \|\!-\!\text{Al–CH}_3^* + \text{HOCH}_2\text{CH}_2\text{OH} \rightarrow \|\!-\!\text{Al–OCH}_2\text{CH}_2\text{OH}^* + \text{CH}_4
 $$ {#eq-alucone-b}
 
-The film is approximately (Al–O–CH~2~CH~2~–O)~n~, a poly(aluminum ethylene glycol) [@Dameron2008]. Its GPC of up to about 4 Å is high compared with alumina ALD (about 1 Å) because each cycle adds the whole length of the glycol. The double reaction competes with @eq-alucone-b:
+The film is approximately (Al–O–CH~2~CH~2~–O)~n~, poly(aluminum ethylene glycol) [@Dameron2008]. Its GPC of up to about 4 Å is high compared with alumina ALD (about 1 Å) because each cycle adds the whole length of the glycol. The double reaction competes with @eq-alucone-b:
 
 $$
 2\,\|\!-\!\text{Al–CH}_3^* + \text{HOCH}_2\text{CH}_2\text{OH} \rightarrow \|\!-\!\text{Al–OCH}_2\text{CH}_2\text{O–Al}\!-\!\| + 2\,\text{CH}_4
@@ -338,40 +338,40 @@ $$ {#eq-alucone-double}
 
 Ethylene glycol is short, but its C–C bond rotates freely, so the second hydroxyl can reach a neighbouring methyl group.
 
-**TMA and glycidol.** Glycidol has one hydroxyl and one epoxide, so it is heterobifunctional. In its own pulse, only the hydroxyl reacts, by the same acid–base exchange as @eq-alucone-b. The epoxide survives and becomes the reactive group for the next TMA pulse. Its chemistry in that pulse is the interesting part [@Lee2011; @Barry2022]:
+**TMA and glycidol.** Glycidol has one hydroxyl and one epoxide, so it is heterobifunctional. In its own pulse, only the hydroxyl reacts, by the same acid–base exchange as @eq-alucone-b. The epoxide survives and becomes the reactive group for the next TMA pulse. Its chemistry in that pulse is interesting [@Lee2011; @Barry2022]:
 
 1. **Lewis acid–base adduct.** The electron-poor aluminum of an incoming TMA accepts a lone pair from the epoxide oxygen.
 2. **Ring-opening by methyl transfer.** A methyl group on aluminum attacks the less hindered ring carbon. This is an S~N~2 reaction: the methyl is the nucleophile, and the leaving group is the epoxide oxygen, which is already coordinated to aluminum. As the C–O bond breaks, the oxygen becomes a covalent alkoxide on aluminum, and the methyl ends up bonded to carbon, making a new C–C bond.
 3. **Cascade.** Each newly bound aluminum still carries methyl groups, so it can pass one to the next epoxide nearby. All of this happens in the TMA pulse.
 
-Both oxygens of glycidol end up covalently bonded to aluminum, and aluminum is strongly oxophilic, so the reaction has a large thermodynamic driving force. Ring-opening also adds carbon in the metal step, not just the organic step, which is one way of getting more film per cycle. Lewis-acid-driven epoxide opening of this kind depends on the strong Al–O interaction [@Lee2011].
+Both oxygens of glycidol end up covalently bonded to an aluminum, and aluminum is strongly oxophilic, so the reaction has a large thermodynamic driving force. Ring-opening also adds carbon in the metal step, not just the organic step, which is one way of getting more film per cycle. Lewis-acid-driven epoxide opening of this kind depends on the strong Al–O interaction [@Lee2011].
 
-The lesson of alucone is that the metal half-cycle of ALD transfers to MLD unchanged, and all of the new difficulty sits in the organic half-cycle.
+The lesson of alucone is that the metal half-cycle of ALD transfers to MLD unchanged, and all of the new chemistry is a result of the organic half-cycle.
 
 ### Tetracyanoethylene films {#sec-mld-tcne}
 
 Metal tetracyanoethylene compounds M(TCNE)~x~, where M is V or Co, are organic-based magnets; V(TCNE)~x~ was the first organic-based magnet to order above room temperature. MLD gives smooth, pinhole-free films of these materials [@Kao2014]. The metal precursors are carbonyls such as V(CO)~6~, and the organic precursor is TCNE, (NC)~2~C=C(CN)~2~ [@Barry2022].
 
-1. **Nucleation of the carbonyl.** A metal carbonyl loses CO on the surface. This is a CVD-like step that tends to deposit metal, and the metal stays zero-valent unless the surface carries many hydroxyls. Substrates are often pre-treated to control this step. Metallic cobalt islands found in MLD Co(TCNE)~x~ films show how easily it goes too far [@Kao2014].
+1. **Nucleation of the carbonyl.** A metal carbonyl loses CO on the surface. This is a CVD-like step that tends to deposit metal, and the metal stays zero-valent unless the surface has many accessible hydroxyls. Substrates are often pre-treated to control this step. Metallic cobalt islands found in MLD Co(TCNE)~x~ films highlight this reactivity [@Kao2014].
 2. **TCNE displaces CO.** A nitrile nitrogen coordinates to the metal. Both CO and R–C≡N are L ligands that back-bond (@sec-ligand-bonding). CO is the stronger ligand in a symmetric M(CO)~6~ octahedron, but once one CO has gone, the remaining M–CO bonds are weaker, and TCNE can coordinate. A TCNE that binds through more than one nitrile benefits from the chelate effect (@sec-chelate), which favours releasing more CO.
-3. **Le Chatelier does the rest.** In solution, CO and nitrile would reach an equilibrium. In an MLD reactor, the released CO is pumped away, so the exchange runs to completion.
+3. **The Le Chatelier principle.** In solution, CO and nitrile would reach an equilibrium. In an MLD reactor, the released CO is pumped away, so the exchange runs to completion due to loss of the CO from the thermodynamic system. This is a classic example of Le Chatelier's principle.
 4. **The next metal pulse** loses CO and binds to the nitrile groups left pointing away from the surface, and the cycle repeats.
 
-TCNE cannot double-react. The C=C double bond holds the four nitriles in a plane, and the molecule cannot bend to put nitriles from both ends on the surface at once [@Barry2022].
+TCNE cannot undergo a double reaction. The C=C double bond holds the four nitriles in a plane, and the molecule cannot bend to put nitriles from both ends on the surface at once [@Barry2022].
 
 ### Alq~3~ {#sec-mld-alq3}
 
-Tris(8-hydroxyquinolinato)aluminum(III), Alq~3~, is the electron-transport and emitting material of the first efficient organic light-emitting diodes (OLEDs). It is a discrete six-coordinate molecule, not a polymer. Its films are usually grown by evaporation or co-condensation, and its useful photoluminescence depends on the molecules packing into the right crystalline phase [@Barry2022]. MLD from TMA and 8-hydroxyquinoline (Hq) gives conformal, highly luminescent Alq~3~ layers, including on curved and porous substrates [@Raupke2014].
+Tris(8-hydroxyquinolinato)aluminum(III), Alq~3~, is an electron-transport and emitting material used in the first efficient organic light-emitting diodes (OLEDs). It is a discrete six-coordinate molecule, not a polymer. Its films are usually grown by evaporation or co-condensation, and its useful photoluminescence depends on the molecules packing into the right crystalline phase [@Barry2022]. MLD from TMA and 8-hydroxyquinoline (Hq) gives conformal, highly luminescent Alq~3~ layers, including on curved and porous substrates [@Raupke2014].
 
-Hq is bifunctional (a phenol and a pyridine nitrogen), but both ends bind the *same* aluminum in Alq~3~, so the film cannot grow as a chain. @Barry2022 proposes instead that each TMA pulse works by **ligand exchange** (@sec-ligand-exchange). Two observations support this. Excess TMA etches the film:
+Hq is bifunctional (a phenol and a pyridine nitrogen), but both ends bind the *same* aluminum in Alq~3~, so the film cannot grow as a chain. @Barry2022 proposes instead that each TMA pulse works by **ligand exchange** (@sec-ligand-exchange), which needs to be experimentally validated. Two observations support this. Excess TMA etches the film:
 
 $$
 \|\!-\!\text{Alq}_3 + \text{Al(CH}_3)_3 \rightarrow \|\, + \text{q}_2\text{AlCH}_3 + \text{qAl(CH}_3)_2
 $$ {#eq-alq3-etch}
 
-and the GPC falls significantly as the temperature rises. The proposed picture is that methyl–quinolinate exchange produces species such as qAl(CH~3~)~2~, which stay on the surface because their quinolinate rings π-stack with those of the film. π-Stacking is worth only about 10 kJ mol^−1^, so this is a physisorbed, reversible state, and a weak, reversible adsorption explains the temperature dependence. The following Hq pulse replaces the methyls and rebuilds Alq~3~ [@Barry2022].
+and the GPC falls significantly as the temperature rises. The proposed picture is that methyl–quinolinate exchange produces species such as qAl(CH~3~)~2~, which stay on the surface because their quinolinate rings π-stack with those of the film. π-Stacking stabilizes the film by about 10 kJ mol^−1^, so this is a physisorbed, reversible state, and a weak, reversible adsorption explains the temperature dependence. The following Hq pulse replaces the methyls and rebuilds Alq~3~ [@Barry2022].
 
-The lesson of Alq~3~ is that a large organic molecule brings new kinds of surface bonding with it. A process can be "self-limiting" in practice while resting on a physisorbed state that would never give an ALD window (@sec-ka-kd). This is a mechanistic proposal, and it would be worth testing directly, for instance with QCM mass ratios at several temperatures.
+The lesson of Alq~3~ is that a large organic molecule brings new kinds of surface bonding with it. A process can be "self-limiting" in practice while relying on a physisorbed state that would not necessarily give an ALD window (@sec-ka-kd). This is a mechanistic proposal, and it would be worth testing directly.
 
 ### Poly(*p*-phenylene terephthalamide) ("Kevlar") {#sec-mld-kevlar}
 
@@ -385,18 +385,18 @@ $$
 \text{B:}\quad \|\!-\!\text{COCl}^* + \text{H}_2\text{N–C}_6\text{H}_4\text{–NH}_2 \rightarrow \|\!-\!\text{CO–NH–C}_6\text{H}_4\text{–NH}_2^* + \text{HCl}
 $$ {#eq-ppta-b}
 
-Both half-reactions are Brønsted acid–base condensations that release HCl, much like a metal chloride reacting with a hydroxylated surface in ALD. The growing film needs an amine-terminated surface to start from; @Adamczyk2008 prepared one with 3-aminopropyltrimethoxysilane or ethanolamine, and followed growth at 145 °C by in situ FTIR.
+Both half-reactions are Brønsted acid–base condensations that release HCl, much like a metal chloride reacting with a hydroxylated surface in ALD. The growing film needs an amine-terminated surface to start from; @Adamczyk2008 prepared one with 3-aminopropyltrimethoxysilane or ethanolamine and followed growth at 145 °C by in situ FTIR.
 
-Both monomers contain a *para*-phenylene ring, so the two reactive ends point in opposite directions and cannot both reach the surface. This is the rigid-backbone strategy of @sec-bifunctional [@Barry2022]. It is not a complete cure: the authors of the PPTA work went on to propose surface chemistries that avoid bifunctional monomers altogether [@Adamczyk2008]. Note too that HCl is an acidic by-product: a surface amine can trap it as an ammonium chloride, which ties up a site until it is released.
+Both monomers contain a *para*-phenylene ring, so the two reactive ends point in opposite directions and cannot both reach the surface. This is the rigid-backbone strategy of @sec-bifunctional [@Barry2022]. The authors of the PPTA work went on to propose surface chemistries that avoid bifunctional monomers altogether [@Adamczyk2008]. Note too that HCl is an acidic by-product: a surface amine can trap it as an ammonium chloride, which ties up a site until it is desorbed.
 
-The broader lesson is that a step-growth polymerization can become an MLD process if both monomers meet the usual precursor requirements: volatile at a low temperature (a low onset of volatility, T~V~) and stable to a much higher one (a high onset of decomposition, T~D~) (@sec-thermolysis).
+The broader lesson is that a step-growth polymerization can become an MLD process if both monomers meet usual precursor requirements: volatile at a low temperature (a low onset of volatility, T~V~) and stable to a higher one (a high onset of decomposition, T~D~) (@sec-thermolysis).
 
 ### PEDOT {#sec-mld-pedot}
 
 Poly(3,4-ethylenedioxythiophene) (PEDOT) is a conductive polymer used in flexible electronics. Unlike PPTA, it is built from a single monomer, EDOT, and grows by oxidative coupling. In **oxidative MLD (oMLD)**, the monomer and an oxidant, MoCl~5~, are dosed in turn [@Atanasov2014]:
 
-1. **EDOT pulse.** EDOT adsorbs on the growing film, probably held by hydrogen bonding. This is a physisorbed state [@Barry2022].
-2. **MoCl~5~ pulse.** MoCl~5~ removes one electron from EDOT. Two oxidized EDOT units couple at their 2- and 5-positions and lose a proton each. A coupled unit can be oxidized again and couple again, so the chain grows and cross-links to the layer below. The half-reactions are
+1. **EDOT pulse.** EDOT adsorbs on the growing film, probably held by hydrogen bonding. This is likely a physisorbed state [@Barry2022].
+2. **MoCl~5~ pulse.** MoCl~5~ oxidizes EDOT. Two oxidized EDOT units couple at their 2- and 5-positions and lose a proton each. A coupled unit can be oxidized again and couple again, so the chain grows and cross-links to the layer below. The half-reactions are
 
 $$
 \text{MoCl}_5 + e^- \rightarrow \text{MoCl}_4 + \text{Cl}^-
@@ -404,27 +404,27 @@ $$
 \text{EDOT} \rightarrow \text{EDOT}^{\bullet+} + e^-
 $$ {#eq-pedot-redox}
 
-The choice of oxidant is elegant: MoCl~5~ and its reduced form MoCl~4~ are both volatile, so the oxidant and its by-product both leave in the gas phase [@Barry2022]. The chloride ions do not. They stay in the film as the counter-ions that balance the positive charge on oxidized PEDOT. @Barry2022 treats this as an impurity, and it is, but it is also the dopant that makes PEDOT conductive. A chloride-free film would be an insulating one.
+The choice of oxidant is elegant: MoCl~5~ and its reduced form MoCl~4~ are both volatile, so the oxidant and its by-product can both leave in the gas phase [@Barry2022]. The chloride ions do not. They stay in the film as the counter-ions that balance the positive charge on oxidized PEDOT, and they are the dopant that makes PEDOT conductive. A chloride-free film would be insulating.
 
-Again the GPC falls noticeably as the temperature rises, as expected for a physisorbed monomer [@Barry2022]. With ReCl~5~ as the oxidant, growth falls sharply above about 200 °C and no film forms beyond that [@Ghafourisaleh2021]. The temperature also sets the film structure: MoCl~5~/EDOT films grown at about 150 °C are strongly textured and routinely exceed 1000 S cm^−1^, with the best above 3000 S cm^−1^, and they coat high-aspect-ratio structures conformally [@Atanasov2014].
+Again the GPC falls noticeably as the temperature rises, as expected for a physisorbed monomer [@Barry2022]. With ReCl~5~ as the oxidant, growth falls sharply above about 200 °C and no film forms beyond that [@Ghafourisaleh2021]. The temperature also defines the film structure: MoCl~5~/EDOT films grown at about 150 °C are strongly textured and routinely exceed 1000 S cm^−1^, with the best above 3000 S cm^−1^, and they coat high-aspect-ratio structures conformally [@Atanasov2014].
 
 oMLD shows that MLD does not need linear chain growth. The first pulse delivers a layer of monomer, the second makes the bonds, and the "self-limiting" step is the supply of monomer that the oxidant can reach.
 
 ### Metalcone resists for lithography {#sec-mld-resists}
 
-Extreme-ultraviolet (EUV) lithography at 13.5 nm delivers few photons to the wafer, so resists need to absorb strongly and respond to small doses. One approach is to put metal atoms, which absorb EUV well, into a thin organic–inorganic film. MLD can grow such films from the vapour, without solvent, with sub-nanometre control of thickness, and conformally. This makes metalcones a test bed for "dry" resists. Electron-beam lithography (EBL) is usually used as a stand-in for EUV, because it is easier to access and it also works mainly through secondary electrons [@Shi2022; @Than2025].
+Extreme-ultraviolet (EUV) lithography at 13.5 nm delivers a low photon flux to a wafer, so resists need to absorb strongly and respond to small doses. One approach is to put metal atoms, which absorb EUV well, into a thin organic–inorganic film. MLD can grow such films from the vapour, without solvent, with sub-nanometre control of thickness, and conformally. This makes metalcones a test bed for "dry" resists. Electron-beam lithography (EBL) can be used as a proxy for EUV, because it is easier to access and it also works mainly through secondary electrons [@Shi2022; @Than2025].
 
 **Growth.** Hafnicone is grown from tetrakis(dimethylamido)hafnium(IV) (TDMAHf) and ethylene glycol at 100 °C, with a GPC of about 1.5 Å. The metal half-cycle is a Brønsted acid–base reaction, as for TMA, except that the leaving group is dimethylamine instead of methane [@Shi2022]. Alucone resists use the TMA/ethylene glycol chemistry of @sec-mld-alucone, at a GPC of about 2.5 Å [@Than2025].
 
-**What exposure does.** Both films are **negative-tone** resists: dilute HCl dissolves unexposed film, and exposed film stays. For hafnicone, XPS and FTIR show what changes [@Shi2022]:
+**What exposure does.** Both films are **negative-tone** resists: dilute HCl dissolves unexposed film, and exposed film stays. For hafnicone, XPS and FTIR show the change in connectivity [@Shi2022]:
 
-1. The C–O bonds of the glycolate units break; the C–O signal in XPS disappears after exposure.
+1. The C–O bonds of the glycolate break; the C–O signal in XPS disappears after exposure.
 2. Carbon leaves the film. The Hf:C:O ratio falls from about 1:4.4:4.4 as deposited to about 1:2.6:4.0 after e-beam exposure. Some of the carbon that stays is converted to carboxylate.
 3. Hafnium oxide forms. About 15 % of the oxygen is in HfO~2~-like environments after e-beam exposure, and the oxide domains aggregate into nanoparticles that do not dissolve in HCl.
 
-The general picture for metalcone resists is therefore M–O–C bond cleavage, loss of volatile organic fragments, and densification into metal-oxide clusters that resist the developer [@Than2025]. Hafnicone resolved 50 nm lines at 100 nm pitch at a dose of about 400 µC cm^−2^ (50 keV), developed in 3 M HCl [@Shi2022].
+The general picture for metalcone resists is therefore M–O–C bond cleavage, loss of volatile organic fragments, and densification into metal-oxide clusters that resist the developer [@Than2025]. Hafnicone could be resolved as 50 nm lines with a 100 nm pitch at a dose of about 400 µC cm^−2^ (50 keV), developed in 3 M HCl [@Shi2022].
 
-**Network density.** @Than2025 grew three alucone resists from TMA with linkers of different functionality: glycerol (three hydroxyls, the most cross-linked film, GPC about 5.1 Å), ethylene glycol (two hydroxyls, GPC about 2.5 Å), and a three-step cycle of TMA, methanol and ethylene glycol (GPC about 2.1 Å). Methanol has only one hydroxyl, so it caps aluminum sites and deliberately lowers the network density.
+**Network density.** @Than2025 grew three alucone resists from TMA with linkers of different functionality: glycerol (three hydroxyls, the most cross-linked film, GPC about 5.1 Å), ethylene glycol (two hydroxyls, GPC about 2.5 Å), and a three-step cycle of TMA, methanol and ethylene glycol (GPC about 2.1 Å). Methanol has only one hydroxyl, so it capped aluminum sites and deliberately lowered the network density.
 
 | Film | Linker functionality | E-beam dose to clear (mC cm^−2^) | Contrast (γ) | Best half pitch (HCl developer) |
 |:---|:---|:---|:---|:---|
@@ -436,13 +436,13 @@ The general picture for metalcone resists is therefore M–O–C bond cleavage, 
 
 The least networked film did best on every measure. With a dilute tetramethylammonium hydroxide developer, it resolved 14 nm half pitch with 1.6 nm line-edge roughness. The authors give three reasons [@Than2025]:
 
-- **Fewer bonds to break.** A fragment tied to the network at one point leaves after one cleavage; a glycerolate tied at three points needs three.
+- **Fewer bonds to break.** A fragment networked through a single bond leaves after one cleavage; a glycerolate tied at three points needs three bonds broken.
 - **Less recombination.** In a dense network, radical fragments are held close together and re-form bonds (a cage effect), so fewer cleavage events are productive.
 - **Easier transport.** Liberated fragments diffuse out, and developer diffuses in, more easily through a less connected network, which also reduces bridging between lines.
 
-Under EUV (13.5 nm) flood exposure, the Al–MeOH–EG film changed in the same way as under the electron beam and stayed negative-tone. Its sensitivity, however, was about 2000 mJ cm^−2^, compared with about 40–100 mJ cm^−2^ for commercial metal-containing EUV resists. Poor absorption was ruled out, and the outgassing was mostly H~2~ [@Than2025]. Turning MLD metalcones into production resists is therefore still a chemistry problem: the film absorbs enough, but too little of the absorbed energy ends up breaking the right bonds.
+Under an EUV (13.5 nm) flood exposure, the Al–MeOH–EG film changed in the same way as under the electron beam and stayed negative-tone. Its sensitivity, however, was about 2000 mJ cm^−2^, compared with about 40–100 mJ cm^−2^ for commercial metal-containing EUV resists. Poor absorption was ruled out, and the outgassing was mostly H~2~ [@Than2025]. MLD metalcone resists need further development: the film absorbs enough, but too little of the absorbed energy ends up breaking the right bonds.
 
-The lesson for MLD process design is that the "right" amount of cross-linking depends on what the film is for. For a tough barrier or a film that must keep growing, branching linkers are an asset (@sec-bifunctional). For a resist, where exposure has to tear the network apart, a monofunctional capping reagent such as methanol, which an MLD chemist would normally regard as a growth inhibitor, becomes a design tool.
+The lesson for MLD process design is that the "right" amount of cross-linking depends on the application. For a tough barrier or a film, branching linkers are an asset (@sec-bifunctional). For this resist, where exposure has to destroy the network, a monofunctional capping reagent such as methanol helps with good design.
 
 ## Check your understanding
 
