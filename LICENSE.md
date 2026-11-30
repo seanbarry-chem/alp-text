@@ -6,6 +6,6 @@ Text, figures and other original content in this repository are licensed under t
 Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
 Full legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
-Copyright © 2026 Seán Barry and contributors.
+Copyright © 2026 Seán Barry.
 
-For commercial uses (including reproduction in commercial journals or paid courses), contact the editor for permission.
+For commercial uses (including reproduction in commercial journals or paid courses), contact Seán for permission.
