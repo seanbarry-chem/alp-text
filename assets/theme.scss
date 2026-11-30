@@ -112,3 +112,7 @@ $headings-font-weight: 600;
 /* Left sidebar: set the numbered chapters apart from Welcome and the back matter */
 #quarto-sidebar .sidebar-item:has(> .sidebar-item-container > a[href$="index.html"]) { margin-bottom: 0.8rem; }
 #quarto-sidebar .sidebar-item:has(> .sidebar-item-container > a[href$="resources.html"]) { margin-top: 0.8rem; }
+
+/* AI-use statement under the licence on the Welcome page */
+.ai-note { font-size: 0.85rem; color: $cu-grey-dark; line-height: 1.45; margin-top: 0.5rem; }
+.ai-note p { margin-bottom: 0; }
