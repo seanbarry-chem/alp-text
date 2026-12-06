@@ -4,16 +4,16 @@ This is an open, interactive textbook on **atomic layer processing**: atomic lay
 
 ## What this resource offers {.unnumbered}
 
-- **Simulations.** Grey boxes contain small models that run in your browser. Move the sliders to see how the outputs change. Every simulation lists its assumptions underneath, to help you understand where a model fails as well as what it predicts.
+- **Simulations.** Grey boxes contain small models that run in your browser. Move the sliders to see how the outputs change. Every simulation lists its assumptions underneath, to help you understand where a model fails as well as what it shows.
 - **Self-checks.** Boxes marked *Check your understanding* are ungraded questions to test your knowledge. The submitted answers are not kept, so feel free to make mistakes.
 - **References.** Citations in the chapters are linked to the bibliography. I prefer the primary literature over reviews wherever possible. Please let me know if there is something incorrect here: this is an important resource for the textbook.
 
 ::: {.callout-note appearance="minimal"}
-Text and original figures are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) unless noted otherwise. For commercial uses, including reproducing figures in commercial journals, contact the editor for permission.
+Text and original figures are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) unless noted otherwise. For commercial uses, including reproducing figures in commercial journals, contact the author for permission.
 :::
 
 ::: {.ai-note}
-**Use of AI.** This resource is written with the help of an AI assistant (Claude, by Anthropic). I set the outline, sources and rules for each chapter. The assistant drafts the text, simulations and figures from my research notes and the primary literature, and compiled the Community Resources page from searches of the linked sites. I then review and copy-edit each chapter; this is still in progress.
+**Use of AI.** This resource is written with the help of an AI assistant (Claude, by Anthropic). I set the outline, sources and rules for each chapter. The AI assistant drafts the text, simulations and figures from my research notes and the primary literature, and compiles the Community Resources page from searches of the linked sites. I then review and copy-edit the website.
 :::
 
 ```{=html}
