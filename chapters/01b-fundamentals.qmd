@@ -8,7 +8,7 @@ After this chapter you should be able to:
 
 1. Write the rate equations for adsorption and desorption, derive the Langmuir isotherm and the saturation curve from them, and explain why the two are not the same thing.
 2. Explain why a saturated half-cycle deposits only a fraction of a monolayer, and why a constant GPC across a temperature range neither proves nor is required for self-limiting growth.
-3. Classify a ligand as L or X, predict from bond polarity and the chelate effect how it will behave, and place it in a ligand family.
+3. Classify a ligand as **L** or **X**, predict from bond polarity and the chelate effect how it will behave, and place it in a ligand family.
 4. List what a precursor and a second precursor must do, and explain what each requirement rules out.
 5. Read a TGA trace and a DSC trace, and define T~V~ and T~D~.
 6. Use residual mass, step size, DTG shape, sample mass, and isothermal runs to decide whether, and how, a precursor decomposes in a TGA.
@@ -577,7 +577,7 @@ Put another way, a good precursor has to balance volatility, thermal stability, 
 
 ### Ligand bonding {#sec-ligand-bonding}
 
-#### L and X ligands
+#### **L** and **X** ligands
 
 A ligand is a Lewis base: it donates electron density into an empty orbital on the metal, which acts as a Lewis acid [@Barry2022]. Generally, ligands fall into two types for the purpose of thinking about precursors:
 
@@ -588,11 +588,11 @@ The general classification scheme for this is Malcolm Green's Covalent Bond Clas
 
 ##### Why is methyl a ligand?
 
-Consider trimethylaluminum. Each methyl is an X ligand whose conjugate acid is methane. Deprotonating methane (CH~4~ → CH~3~^−^ + H^+^) costs about 440 kJ mol^−1^, which is not very different from the H–Cl bond strength (428 kJ mol^−1^) [@Barry2022]. Yet HCl is a strong acid and methane is not. The difference is electronegativity, not bond strength: carbon (2.55) and hydrogen (2.20) share the bonding pair almost evenly, while chlorine (3.16) pulls it towards itself and releases H^+^ easily [@Barry2022]. Bond polarity, not just bond strength, influences why a bond breaks. We use this idea again below.
+Consider trimethylaluminum. Each methyl is an **X** ligand whose conjugate acid is methane. Deprotonating methane (CH~4~ → CH~3~^−^ + H^+^) costs about 440 kJ mol^−1^, which is not very different from the H–Cl bond strength (428 kJ mol^−1^) [@Barry2022]. Yet HCl is a strong acid and methane is not. The difference is electronegativity, not bond strength: carbon (2.55) and hydrogen (2.20) share the bonding pair almost evenly, while chlorine (3.16) pulls it towards itself and releases H^+^ easily [@Barry2022]. Bond polarity, not just bond strength, influences why a bond breaks. We use this idea again below.
 
 ##### Back-bonding
 
-Carbon monoxide is the classic L ligand. It donates its lone pair to the metal and, at the same time, accepts electron density from filled metal d orbitals into its empty π\* orbitals. This **back-bonding** makes the M–CO bond stronger than a simple coordination bond, at the cost of weakening the C≡O bond [@Barry2022]. Isonitriles (R–NC) behave similarly, and carbenes to a lesser extent. Metal carbonyls are a mature area of organometallic chemistry but are still under-represented in ALD [@Barry2022].
+Carbon monoxide is the classic **L** ligand. It donates its lone pair to the metal and, at the same time, accepts electron density from filled metal d orbitals into its empty π\* orbitals. This **back-bonding** makes the M–CO bond stronger than a simple coordination bond, at the cost of weakening the C≡O bond [@Barry2022]. Isonitriles (R–NC) behave similarly, and carbenes to a lesser extent. Metal carbonyls are a mature area of organometallic chemistry but are still under-represented in ALD [@Barry2022].
 
 The diagram below compares the three bonding situations in this section. Choose a ligand type to see how it bonds to the metal.
 
@@ -673,7 +673,7 @@ viewof bondMode = Inputs.radio(["L ligand (dative σ bond)", "X ligand (covalent
     ? `CO donates its lone pair to the metal (σ), and the metal pushes electron density from a filled d orbital back into CO's empty π* orbital. Back-donation strengthens the metal–carbon bond to more than a single bond and weakens C≡O, because the electrons go into an antibonding orbital of CO. This is why metal carbonyls show a lower C–O stretching frequency than free CO (2143 cm⁻¹).`
     : isX
     ? `The metal and the ligand each supply one electron. Heterolytic cleavage gives X⁻ and a metal <b>cation</b>, which does not survive in the gas phase under reasonable conditions.`
-    : `The ligand supplies both electrons; the metal orbital is empty. Losing L leaves a <b>neutral</b> metal fragment that can survive in the gas phase, which is why L ligands can complicate precursor chemistry.`;
+    : `The ligand supplies both electrons; the metal orbital is empty. Losing <b>L</b> leaves a <b>neutral</b> metal fragment that can survive in the gas phase, which is why <b>L</b> ligands can complicate precursor chemistry.`;
   return html`<div>${html([svg])}<div class="map-card" style="margin-top:0.5rem">${html([note])}</div></div>`;
 }
 ```
@@ -781,7 +781,7 @@ The weaker, more covalent Al–C bond is more likely to leave an impurity at low
 
 A **chelating** ligand binds the metal through two or more atoms. Amidinates and β-diketonates are common examples in ALD. Chelates are more stable than comparable monodentate ligands for two reasons [@Barry2022]:
 
-- **Enthalpy.** Many chelates are resonance-stabilized: the negative charge is shared over both donor atoms, so neither bond is purely L or purely X.
+- **Enthalpy.** Many chelates are resonance-stabilized: the negative charge is shared over both donor atoms, so neither bond is purely **L** or purely **X**.
 - **Entropy.** Losing a chelating ligand releases one particle, M(L~2~)~n~ ⇌ M(L~2~)~n−1~ + L~2~. Losing the equivalent two monodentate ligands releases two, ML~2n~ ⇌ ML~2n−2~ + 2 L. If the bonds are similar in a chelated and non-chelated example, the entropic drive favours losing the monodentate ligands over losing the chelate.
 
 The effect is easiest to measure in solution. Replacing two waters on Cu(H~2~O)~6~^2+^ with two NH~3~ ligands, or with one ethylenediamine (en, H~2~N–CH~2~CH~2~–NH~2~), has a similar enthalpy change, but very different entropy changes [@Barry2022]:
@@ -881,7 +881,7 @@ The tiers are a teaching classification, not a rule: TMA is "simple" and still o
 | Classic | Cyclopentadienyls | M–C (π) | RuCp~2~, ZrCp~2~Me~2~, InCp | Strong M–Cp bonding; substitution tunes volatility and melting point | Can still decompose at source temperatures; may stay on the surface |
 | Classic | β-Diketonates | M–O (chelate) | M(acac)~n~, M(thd)~n~, M(hfac)~n~ | Robust; available for lanthanides, alkaline earths, noble metals | Low reactivity to water, usually need O~3~ or O~2~ |
 | Complicated | N,N-chelates | M–N (chelate) | [Cu(^i^PrAMD)]~2~, La(^i^PrAMD)~3~ | Volatile, thermally stable compounds for many low-valent metals | Surface decomposition at higher temperatures; ligand-centred fragmentation |
-| Complicated | Neutral donors (L) | M–CO, M–P, M–C (carbene) | W(CO)~6~, Au(PMe~3~)Me~3~, Cu(NHC)(N(SiMe~3~)~2~) | Stabilize low-valent metals; CO leaves cleanly | Carbonyls have low thermal stability; L-ligand loss complicates gas-phase chemistry |
+| Complicated | Neutral donors (**L**) | M–CO, M–P, M–C (carbene) | W(CO)~6~, Au(PMe~3~)Me~3~, Cu(NHC)(N(SiMe~3~)~2~) | Stabilize low-valent metals; CO leaves cleanly | Carbonyls have low thermal stability; **L**-ligand loss complicates gas-phase chemistry |
 
 : The main ALD ligand families, grouped into three tiers [@Barry2021; @Barry2022]. {#tbl-ligand-families tbl-colwidths="[11,14,12,19,20,24]"}
 
@@ -901,7 +901,7 @@ The gallery below shows representative precursors from each tier in three dimens
 //| echo: false
 galData = FileAttachment("data/ligand-gallery.json").json()
 galInfo = [
-  {key: "AlMe3", tier: "Simple", fam: "Alkyl", note: "Trigonal planar monomer. Three small methyl X ligands leave a large, exposed Lewis-acidic Al, which is why TMA reacts so readily with –OH and water."},
+  {key: "AlMe3", tier: "Simple", fam: "Alkyl", note: "Trigonal planar monomer. Three small methyl <b>X</b> ligands leave a large, exposed Lewis-acidic Al, which is why TMA reacts so readily with –OH and water."},
   {key: "Al2Me6", tier: "Simple", fam: "Alkyl (bridging)", note: "The dimer that TMA forms in the liquid and, partly, in the gas. Each bridging methyl holds two Al atoms with one electron pair (3-centre, 2-electron bond)."},
   {key: "Al2Cl6", tier: "Simple", fam: "Halide (bridging)", note: "AlCl₃ dimer. Each bridging chloride uses two lone pairs (3-centre, 4-electron bond), a stronger bridge than methyl's."},
   {key: "TiCl4", tier: "Simple", fam: "Halide", note: "Tetrahedral, volatile liquid. The by-product of its reaction with –OH is HCl."},
@@ -913,7 +913,7 @@ galInfo = [
   {key: "RuCp2", tier: "Classic", fam: "Cyclopentadienyl", note: "A sandwich compound: each Cp ring bonds through all five carbons. Ru films grow from it with O₂ by combustion of the rings."},
   {key: "Alacac3", tier: "Classic", fam: "β-Diketonate", note: "Three chelating acac ligands give an octahedral, coordinatively saturated Al: thermally robust but slow to react with water."},
   {key: "AlAMDEt2", tier: "Complicated", fam: "Heteroleptic N,N-chelate", note: "Al(ⁱPrAMD)Et₂. The ethyl groups do the reacting; the chelating amidinate stays on the surface after chemisorption."},
-  {key: "Me3AuPMe3", tier: "Complicated", fam: "Neutral donor (phosphine)", note: "Square-planar Au(III) with three methyls and one PMe₃ (an L ligand). On a gold surface it dissociates, and both fragments bind (@sec-assoc-dissoc)."},
+  {key: "Me3AuPMe3", tier: "Complicated", fam: "Neutral donor (phosphine)", note: "Square-planar Au(III) with three methyls and one PMe₃ (an <b>L</b> ligand). On a gold surface it dissociates, and both fragments bind (@sec-assoc-dissoc)."},
   {key: "CuNHC", tier: "Complicated", fam: "Neutral donor (carbene)", note: "Cu(ⁱPr₂-NHC)[N(SiMe₃)₂]. A strong σ-donor carbene stabilizes linear Cu(I) next to a reactive silylamide."},
   {key: "DMAI", tier: "Complicated", fam: "Heteroleptic alkyl/alkoxide", note: "[Me₂Al(OⁱPr)]₂ (DMAI), bridged through the alkoxide oxygens. Compare it with TMA in @sec-tma-dmai."}
 ]
@@ -957,7 +957,7 @@ galColors = ({C: "#000000", H: "#FFFFFF", O: "#E91C24", N: "#8C8C8C", Cl: "#D9D9
 {
   const d = galInfo.find(g => g.key === galPick);
   return html`<div class="map-card" style="margin-top:0.5rem"><div class="map-card-title">${galData[galPick].split("\n")[1]}</div>
-    <div class="map-card-where">${d.tier} · ${d.fam}</div><div>${d.note}</div></div>
+    <div class="map-card-where">${d.tier} · ${d.fam}</div><div>${html([d.note])}</div></div>
     <div class="map-legend">${["C", "H", "O", "N", "Si/P", "Cl/F", "metal"].map((e, i) =>
       html`<span><i style="background:${["#000", "#fff", "#E91C24", "#8C8C8C", "#B3B3B3", "#D9D9D9", "#4D4D4D"][i]}"></i>${e}</span>`)}</div>`;
 }
@@ -1109,7 +1109,7 @@ Alkoxides have been used for about 30 years, mainly for oxides, because the stro
 
 #### Neutral donor ligands
 
-L ligands are less common in ALD, but they appear in several important precursors [@Barry2021]:
+**L** ligands are less common in ALD, but they appear in several important precursors [@Barry2021]:
 
 - **Carbonyls** are rare and mostly found in heteroleptic compounds. Their main weakness is low thermal stability: CoCp(CO)~2~ is far more volatile than CoCp~2~, but it loses CO in the gas phase, which suits CVD rather than ALD. W(CO)~6~ with NH~3~ gives WN~x~ by CO loss with < 1 % carbon. On hydroxylated oxides, Mo(CO)~6~ shows complex redox chemistry that depends on the –OH density, and ends up with a film where Mo has a number of different oxidation states.
 - **Phosphines** stabilize low-valent and noble-metal precursors, as in Au(PMe~3~)Me~3~ above.
@@ -1160,7 +1160,7 @@ $$
 \text{MX}_n + \|\!-\!\text{EH} \rightarrow \|\!-\!\text{E–MX}_{n-1} + \text{HX}
 $$ {#eq-acidbase}
 
-Here ‖–EH is a nucleation site such as ‖–OH on an oxide or ‖–NH~2~ on a nitride, and the ligand X acts as a Brønsted base, leaving as its conjugate acid HX [@Barry2022]. This reaction is the usual starting point when designing a precursor, which is why halide and alkyl precursors dominate.
+Here ‖–EH is a nucleation site such as ‖–OH on an oxide or ‖–NH~2~ on a nitride, and the ligand **X** acts as a Brønsted base, leaving as its conjugate acid HX [@Barry2022]. This reaction is the usual starting point when designing a precursor, which is why halide and alkyl precursors dominate.
 
 **Halides.** Metal halides are thermally stable, simple to make from the metal or its oxide, and volatile enough to be purified by distillation or sublimation, even on a large scale [@Barry2022]. Their by-product, HX, can be a strong acid that can corrode equipment and etch films.
 
@@ -1170,7 +1170,7 @@ Here ‖–EH is a nucleation site such as ‖–OH on an oxide or ‖–NH~2~ o
 
 AlCl~3~ can demonstrate the difference between chemisorption and physisorption quite well. In the gas phase it is in equilibrium between the Al~2~Cl~6~ dimer and the monomer; higher temperatures favour the monomer, which reacts faster, so the dimer can slow saturation slightly [@Barry2022]. At the surface:
 
-- **Chemisorption** by @eq-acidbase is strong and effectively permanent. Having lost an X ligand, the surface species cannot simply desorb, because it would have to leave as a cation.
+- **Chemisorption** by @eq-acidbase is strong and effectively permanent. Having lost an **X** ligand, the surface species cannot simply desorb, because it would have to leave as a cation.
 - **Physisorption** happens when the Lewis-acidic monomer accepts electron density from a surface oxygen through a weak dative bond. A physisorbed AlCl~3~ can easily return to the gas phase [@Barry2022].
 
 #### Combustion
@@ -2156,7 +2156,7 @@ A saturated half-cycle stops when every remaining –OH is consumed or shielded 
 A precursor loses a neutral ligand in the hot delivery line. Why is this more likely to cause problems than the loss of an anionic ligand?
 
 - [ ] Neutral ligands always have higher bond enthalpies.
-- [x] Losing an L ligand leaves a neutral metal fragment that can survive in the gas phase and react unpredictably; losing an X ligand heterolytically would leave a cation that does not survive under reasonable conditions.
+- [x] Losing an **L** ligand leaves a neutral metal fragment that can survive in the gas phase and react unpredictably; losing an **X** ligand heterolytically would leave a cation that does not survive under reasonable conditions.
 - [ ] Anionic ligands cannot be removed by a co-reactant.
 - [ ] Neutral ligands are always larger, so they block the surface.
 
