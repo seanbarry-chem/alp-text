@@ -13,7 +13,7 @@ Text and original figures are licensed [CC BY-NC-SA 4.0](https://creativecommons
 :::
 
 ::: {.ai-note}
-**Use of AI.** This resource is written with the help of an AI assistant (Claude, by Anthropic). I set the outline, sources, and rules for each chapter. The AI assistant drafts the text, simulations, and figures from my research notes and the primary literature, and compiles the Community Resources page from searches of the linked sites. I then review and copy-edit the website.
+**Use of AI.** This resource is written with the help of an AI assistant (Claude, by Anthropic). I set the outline, sources, and rules for each chapter. The AI assistant drafts the text, simulations, and figures from my research notes and the primary literature, and compiles the Community Resources page from searches of the linked sites. For changes or new additions, I identify the topic and add it to the chapter; the AI assistant adds interactive elements and ties it to the bibliography. I review and copy-edit the website regularly.
 :::
 
 ```{=html}
