@@ -7,20 +7,20 @@ title: "Atomic Layer Etching"
 After this chapter you should be able to:
 
 1. Define ALE by its two criteria, describe a cycle as a modification step and a removal step, and work out an etch per cycle (EPC) from a QCM mass change.
-2. Calculate ALE synergy from EPC, α and β, and explain what an ion-energy window is and what narrows it.
+2. Calculate ALE synergy from EPC, α, and β, and explain what an ion-energy window is and what narrows it.
 3. Explain why plasma ALE is directional and thermal ALE is isotropic, and say when each is needed.
-4. Walk through the thermal ALE of Al~2~O~3~ by HF and TMA, including the fluorination step, the four-centre ligand exchange and the temperature at which the same reagents start to deposit AlF~3~ instead.
+4. Walk through the thermal ALE of Al~2~O~3~ by HF and TMA, including the fluorination step, the four-centre ligand exchange, and the temperature at which the same reagents start to deposit AlF~3~ instead.
 5. Predict whether a fluorination and ligand-exchange pair will etch a given oxide, using the stability and volatility of the possible products, and recognize when a conversion step is needed instead.
-6. Describe how metals, silicon and silicon nitride are etched by first making an oxide, and explain why a non-self-limiting oxidation step makes the EPC hard to control.
+6. Describe how metals, silicon, and silicon nitride are etched by first making an oxide, and explain why a non-self-limiting oxidation step makes the EPC hard to control.
 :::
 
-ALD builds a film from the bottom up, a fraction of a monolayer at a time. ALE does the opposite: it removes a film from the top down in steps of a few Ångströms or less. Etching is the step that transfers a pattern into a film in micro- and nanoelectronics, and the workhorse is reactive ion etching, which is fast, directional and continuous. As features shrank below about 10 nm, continuous etching became hard to control, and the old idea of etching a layer at a time, as a "reverse" of ALD, came back into use [@Barry2022; @Kanarik2015].
+ALD builds a film from the bottom up, a fraction of a monolayer at a time. ALE does the opposite: it removes a film from the top down in steps of a few Ångströms or less. Etching is the step that transfers a pattern into a film in micro- and nanoelectronics, and the workhorse is reactive ion etching, which is fast, directional, and continuous. As features continue to shrink, continuous etching has become hard to control, and the idea of etching a layer at a time, as a "reverse" of ALD, came back into use [@Barry2022; @Kanarik2015].
 
 ::: {.callout-note appearance="simple"}
 ## Where the fundamentals are
 - **Saturation curves and process windows:** @sec-saturation-curve and @sec-process-windows. Every ALE half-reaction must pass the same saturation test as an ALD half-reaction.
-- **Ligand exchange:** @sec-ligand-exchange. The removal step of most thermal ALE processes is a ligand exchange run "backwards".
-- **What makes a good precursor:** @sec-precursors. In ALE, the same rules apply to the *products*: they must be volatile and thermally stable.
+- **Ligand exchange:** @sec-ligand-exchange. The removal step of most thermal ALE processes is a ligand exchange.
+- **What makes a good precursor:** @sec-precursors. In ALE, the rules apply to the *products*: they must be volatile and thermally stable.
 - **The TMA chemistry of ALD:** @sec-tma-model and @sec-process-alumina. TMA is also a key ALE reagent.
 - **History of ALE:** @sec-history-ale.
 :::
@@ -41,7 +41,7 @@ In the simplest case there are two steps:
 
 Purges separate the steps, as in ALD. The thickness removed in one cycle is the **etch per cycle (EPC)**, and the total depth is the number of cycles times the EPC. Like GPC, EPC is reported in Å.
 
-ALE needs a step in which the surface atoms are chemically activated, whether by a ligand from a gas or by a precursor, and a step in which that activated surface forms volatile products that carry the surface atoms away [@Barry2022]. In a thermal process both of these are chemical reactions, and each reactant pulse may remove one component of the film. A cycle does not have to remove an element in every pulse, but by the end of the cycle every element of the film has to have left [@Barry2022].
+ALE needs a step in which the surface atoms are chemically activated, whether by a ligand from a gas or by a precursor, and a step in which that activated surface forms volatile products that carry the surface atoms away [@Barry2022]. In a thermal process both of these are chemical reactions, and each reactant pulse may remove one component of the film. A cycle does not have to remove an element in every pulse, but by the end of the cycle every element of the film has to have been removed [@Barry2022].
 
 ::: {#fig-ale-cycle}
 ```{=html}
@@ -83,15 +83,15 @@ ALE needs a step in which the surface atoms are chemically activated, whether by
 One thermal ALE cycle of Al~2~O~3~ with HF and trimethylaluminum (TMA). (a) The starting oxide. (b) HF fluorinates the top few Ångströms to AlF~3~, releasing water; the fluoride stops further reaction. (c) TMA removes the fluoride by ligand exchange, producing volatile dimethylaluminum fluoride, and leaves fresh Al~2~O~3~. Schematic; layer thicknesses not to scale [@Lee2016TMA; @Barry2022].
 :::
 
-**ALE is not ALD run backwards.** It is tempting to think of ALE as an ALD process run in reverse, but an ALD reaction runs to completion because it is strongly downhill, so its reverse is uphill and will not happen [@Barry2022]. Every ALE step has to be designed so that it is itself thermodynamically favourable. In practice that means one of two things: the modification step makes a layer that is *more reactive* than the film underneath, and the removal step makes a product that is *volatile*.
+**ALE is not ALD run backwards.** It is tempting to think of ALE as an ALD process run in reverse, but an ALD reaction runs to completion because it is strongly thermodynamically downhill, so its reverse is uphill and will not happen [@Barry2022]. Every ALE step is designed so that it is itself thermodynamically favourable. In practice that means one of two things: the modification step makes a layer that is *more reactive* than the film underneath, and the removal step makes a product that is *volatile*.
 
-The earliest digital etching of GaAs shows both ideas. Chlorine reacts with the surface to make a chlorinated layer:
+The earliest digital etching of GaAs demonstrates both of these ideas. Chlorine reacts with the surface to make a chlorinated layer:
 
 $$
 \|\!-\!\text{Ga} + \|\!-\!\text{As} + 3\,\text{Cl}_2 \rightarrow \|\!-\!\text{GaCl}_3 + \text{AsCl}_3(g)
 $$ {#eq-gaas}
 
-AsCl~3~ desorbs by itself, but GaCl~3~ needs extra energy to leave, which was supplied by electrons, low-energy ions or a laser [@Barry2022; @Meguro1990]. The modified layer is more reactive than GaAs, and the removal step turns it into something that can leave the surface.
+AsCl~3~ desorbs by itself, but GaCl~3~ needs extra energy to leave, which was supplied by electrons, low-energy ions, or a laser [@Meguro1990]. The modified layer is more reactive than GaAs, and the removal step turns it into something that can leave the surface.
 
 | | ALD | ALE |
 |:---|:---|:---|
@@ -106,7 +106,7 @@ AsCl~3~ desorbs by itself, but GaCl~3~ needs extra energy to leave, which was su
 
 ### Etch per cycle {#sec-epc}
 
-The EPC is set by two things: how thick the modified layer is, and how much of it the removal step takes away. In thermal ALE, both depend on temperature and pressure, which is the first big difference from ALD. In ALD, the GPC in the window is set by the number of surface sites and is roughly constant. In ALE, the thickness of the modified layer is set by how far the modification can *penetrate* before it stops, and that is a diffusion question.
+The EPC is determined by two things: how thick the modified layer is, and how much of it the removal step takes away. In thermal ALE, both depend on temperature and pressure, which is the first big difference from ALD. In ALD, the GPC in the window is set by the number of surface sites and is roughly constant. In ALE, the thickness of the modified layer is set by how far the modification can *penetrate* into the film before it stops, and that is a diffusion issue.
 
 Two examples from Al~2~O~3~ ALE with HF and TMA show this:
 
@@ -129,12 +129,12 @@ This is about a quarter of the GPC of Al~2~O~3~ ALD. Thermal ALE of oxides by fl
 
 ::: {.callout-warning appearance="simple"}
 ## Watch the mass during each step
-The MCPC is a net value. In HF/TMA ALE, the HF step *gains* mass (two F atoms, 38 g mol^−1^, replace each O atom, 16 g mol^−1^) and the TMA step loses more. Reading the two half-cycles separately, as in @sec-mld-qcm, tells you whether the fluoride layer is being formed and removed as intended. A mass that keeps rising cycle after cycle means a fluoride is being *deposited* instead (@sec-ale-alumina).
+The MCPC is a net value. In HF/TMA ALE, the HF step *gains* mass (two F atoms, 38 g mol^−1^, replace each O atom, 16 g mol^−1^) and the TMA step loses more. Measuring the two half-cycles separately, as in @sec-mld-qcm, tells you whether the fluoride layer is being formed and removed as intended. A mass that keeps rising cycle after cycle means a fluoride is being *deposited* instead (@sec-ale-alumina).
 :::
 
 ### Synergy {#sec-ale-synergy}
 
-ALE behaves ideally when neither step etches the film by itself, but the two steps together do. @Kanarik2015 measure this with the **ALE synergy**:
+ALE behaves ideally when neither step etches the film by itself, but the two steps together do. @Kanarik2015 measured this with the **ALE synergy**:
 
 $$
 S = \frac{\text{EPC} - (\alpha + \beta)}{\text{EPC}} \times 100\,\%
@@ -142,20 +142,20 @@ $$ {#eq-synergy}
 
 where α is the thickness etched per cycle by the modification step alone (spontaneous chemical etching), and β is the thickness etched per cycle by the removal step alone (for plasma ALE, sputtering of the unmodified film). Both are measured by running one step on its own, cycle after cycle. A synergy near 100 % means almost all the etching comes from the two steps acting together. Lam Research's silicon case study, with Cl~2~ modification and Ar^+^ removal, reached about 90 %, the loss coming from some etching in the chlorine step [@Kanarik2018].
 
-Synergy can be negative. If one step etches faster on its own than the full cycle does, the "ALE" process is really a continuous etch with interruptions. HF alone etches silicon nitride at 275 °C at 1.72 Å per minute, while it barely touches SiO~2~ (0.03 Å per minute). As a result, TMA/HF "ALE" of SiN~x~ has a synergy of −22 %, while SiO~2~ under the same conditions reaches 88–95 % [@Junige2024]. Synergy is therefore a quick test of whether a process deserves the name.
+Synergy can be negative. If one step etches faster on its own than the full cycle does, the "ALE" process is really a continuous etch with interruptions. HF alone etches silicon nitride at 275 °C at 1.72 Å per minute, while it barely touches SiO~2~ (0.03 Å per minute). As a result, TMA/HF "ALE" of SiN~x~ has a synergy of −22 %, while SiO~2~ under the same conditions reaches 88–95 % [@Junige2024]. Synergy is therefore a quick test of whether an ALE process enhances the existing etch or not.
 
 ### Plasma and thermal ALE {#sec-ale-plasma-thermal}
 
-The removal step can be driven by ions or by heat, and the choice decides the shape of the etch.
+The removal step can be driven by ions or by heat, and the choice determines the shape of the etch.
 
-**Plasma (directional) ALE.** In the silicon example, Cl~2~ (or Cl radicals from a plasma) chlorinates the top layer of silicon. Low-energy Ar^+^ ions then remove the SiCl~x~ layer, mainly as SiCl~2~ and related products. The ions arrive along the electric field of the plasma sheath, so the removal happens only on surfaces in their line of sight. The etch is **anisotropic**: trench bottoms etch, sidewalls do not [@Kanarik2015; @Kanarik2018]. The process window is set by ion energy (@sec-process-windows). Below one threshold, the ions cannot remove the modified layer; above a second threshold, they sputter the unmodified silicon as well, and β rises. Between the two, the EPC is flat. @Kanarik2017 found that materials whose surface atoms are strongly bound, but whose modified layers are weakly bound, have the widest windows and the highest synergy. Simulation 5.1 shows why.
+**Plasma (directional) ALE.** In the silicon example, Cl~2~ (or Cl radicals from a plasma) chlorinates the top layer of silicon. Low-energy Ar^+^ ions then remove the SiCl~x~ layer, mainly as SiCl~2~ and related products. The ions arrive along the electric field of the plasma sheath, so the removal happens only on surfaces in their line of sight. The etch is **anisotropic**: trench bottoms etch, while the sidewalls do not [@Kanarik2015; @Kanarik2018]. The process window is set by ion energy (@sec-process-windows). Below one threshold, the ions cannot remove the modified layer; above a second threshold, they sputter the unmodified silicon as well, and β rises. Between the two, the EPC is flat. @Kanarik2017 found that materials whose surface atoms are strongly bound, but whose modified layers are weakly bound, have the widest windows and the highest synergy. Simulation 5.1 demonstrates why.
 
-**Thermal (isotropic) ALE.** With no ions, the removal step is a chemical reaction that happens on every surface the gas can reach. Thermal ALE is therefore **isotropic**, like ALD: it etches sidewalls and the undersides of overhangs as readily as flat tops [@Barry2022; @George2020]. It cannot replace plasma ALE for transferring a pattern straight down, but it is the tool for jobs such as recessing one layer sideways inside a stack, as in gate-all-around transistors, or thinning a film conformally inside a deep feature. Its window is a temperature window: the ligand-exchange step needs a minimum temperature to run, and, as @sec-ale-alumina shows, the same reagents can deposit rather than etch below it.
+**Thermal (isotropic) ALE.** With no ions, the removal step is a chemical reaction that happens on every surface the gas can reach. Thermal ALE is therefore **isotropic**, like ALD: it etches sidewalls and the undersides of overhangs as readily as flat tops [@George2020]. It cannot replace plasma ALE for transferring a pattern in line of sight, but it is useful for jobs such as recessing one layer sideways inside a stack, as in gate-all-around transistors, or thinning a film conformally inside a deep feature. Its window is a temperature window: the ligand-exchange step needs a minimum temperature to run, and, as @sec-ale-alumina shows, the same reagents can deposit rather than etch below it.
 
 | | Plasma ALE | Thermal ALE |
 |:---|:---|:---|
 | Energy for removal | Ions (often low-energy Ar^+^), also electrons or photons | Heat; a chemical reaction makes a volatile product |
-| Profile | Anisotropic (line of sight) | Isotropic (all exposed surfaces) |
+| Profile | Anisotropic (line-of-sight) | Isotropic (all exposed surfaces) |
 | Window | Ion energy | Temperature (and reactant pressure) |
 | Typical chemistry | Chlorination, fluorination, oxidation then ion bombardment | Fluorination then ligand exchange; oxidation or conversion first |
 | Main risks | Sputtering (β), damage, spontaneous radical etching (α) | Spontaneous etching, deposition of the modified phase, slow rates |
@@ -256,7 +256,7 @@ ale1Model = {
 
 - With the wide-window case, sweep the ion energy from 0 to 150 eV. The EPC rises, flattens at the modified-layer thickness and then climbs again once sputtering starts. The flat region is the ALE window.
 - Halve the ion dose. The EPC at the low-energy edge of the window drops, so the window narrows from below: at low energy the removal step needs more ions to finish. Inside the window, a longer removal step should not change the EPC. That is the saturation test of @sec-saturation-curve applied to the removal step.
-- Choose the narrow-window case. Raising the threshold for removing the modified layer, or lowering the sputter threshold of the film, squeezes the window until it disappears. This is the synergy argument of @Kanarik2017: you want a modified layer that comes off easily and a film that does not.
+- Choose the narrow-window case. Raising the threshold for removing the modified layer, or lowering the sputter threshold of the film, squeezes the window until it disappears. This is the synergy argument of @Kanarik2017: the desired case is a modified layer that comes off easily on a film that does not.
 - Choose the spontaneous-etching case. The synergy falls below 90 % everywhere, even though the EPC curve still has a flat region. A flat EPC is not proof of ALE; you also have to measure α and β.
 
 ::: {.assumptions}
@@ -268,7 +268,7 @@ ale1Model = {
 
 ### Al~2~O~3~ by HF and TMA {#sec-ale-alumina}
 
-Al~2~O~3~ was the first material etched by thermal ALE, first with HF and Sn(acac)~2~ [@Lee2015] and then with HF and TMA [@Lee2016TMA]. The TMA version is the clearest teaching example because it uses the same metal precursor as Al~2~O~3~ ALD; only the second reactant changes, from water to HF [@George2020].
+Al~2~O~3~ was the first material etched by thermal ALE, initially with HF and Sn(acac)~2~ [@Lee2015] and then with HF and TMA [@Lee2016TMA]. The TMA version is the clearest teaching example because it uses the same metal precursor as Al~2~O~3~ ALD; only the second reactant changes, from water to HF [@George2020].
 
 **Step A: fluorination.** HF converts the top of the oxide to AlF~3~:
 
@@ -276,7 +276,7 @@ $$
 \text{Al}_2\text{O}_3 + 6\,\text{HF} \rightarrow 2\,\text{AlF}_3 + 3\,\text{H}_2\text{O}
 $$ {#eq-al2o3-fluorination}
 
-@Barry2022 describes the surface steps this way. HF probably coordinates through its proton to an oxo bridge between two aluminum centres. The bridge opens to give a hydroxyl and an electrophilic, under-coordinated aluminum, which immediately bonds to the fluoride. A second HF then protonates the new hydroxyl and releases the oxygen as water. Because the first step attacks oxo bridges, the surface does not need hydroxyl groups to start, so fluorination works on both hydroxylated and dehydroxylated alumina. Forming AlF~3~ beyond the top few Ångströms is not spontaneous at these temperatures, so the reaction stops by itself, and water is the stable by-product. The fluoride layer is about 3 Å thick under the conditions of @Lee2016TMA; as @sec-epc showed, it grows thicker at higher HF pressure [@Cano2019].
+HF probably coordinates through its proton to an oxo bridge between two aluminum centres [@Barry2022]. The bridge opens to give a hydroxyl and an electrophilic, under-coordinated aluminum, which immediately bonds to the fluoride. A second HF then protonates the new hydroxyl and releases the oxygen as water. Because the first step attacks oxo bridges, the surface does not need hydroxyl groups to start, so fluorination works on both hydroxylated and dehydroxylated alumina. Forming AlF~3~ beyond the top few Ångströms is not spontaneous at these temperatures, so the reaction stops by itself, with water as the stable by-product. The fluoride layer is about 3 Å thick under the conditions of @Lee2016TMA; as @sec-epc showed, it grows thicker at higher HF pressure [@Cano2019].
 
 **Step B: ligand exchange.** TMA swaps methyl groups for fluoride on the surface AlF~3~:
 
@@ -292,7 +292,7 @@ $$ {#eq-al2o3-overall}
 
 <!-- Erratum check: Barry 2022 p. 97 names the volatile product "dichlorofluoroaluminum(III)". There is no chlorine in this process; the product is dimethylaluminum fluoride, AlF(CH3)2 (Lee 2016; Clancey 2020). -->
 
-The volatile product is dimethylaluminum fluoride. Mass spectrometry of the gas leaving the surface finds it mainly as dimers, with some trimers, rather than as the monomer [@Clancey2020]. The exchange is a **transmetalation**: aluminum from TMA accepts fluorine, and aluminum in the surface fluoride accepts methyl groups. It most likely happens in one step through a four-centre transition state in which a fluoride and a methyl group each bridge the two aluminum atoms (@fig-four-centre). Neither aluminum is more electronegative than the other, so there is no reason for either to lose a ligand first and react by a dissociative path [@Barry2022; @Lee2016Sel]. The removal step leaves a fresh oxide surface, ready to be fluorinated again. One component of the film leaves in each step: oxygen as water in step A, and aluminum as AlF(CH~3~)~2~ in step B [@Barry2022].
+The volatile product is dimethylaluminum fluoride. Mass spectrometry of the gas leaving the surface shows that it is mainly dimeric, with some trimers, rather than monomeric [@Clancey2020]. The exchange is a **transmetalation**: aluminum from TMA accepts fluorine, and aluminum in the surface fluoride accepts methyl groups. It most likely happens in one step through a four-centre transition state in which a fluoride and a methyl group each bridge the two aluminum atoms (@fig-four-centre). Neither aluminum is more electronegative than the other, so there is no reason for either to lose a ligand first and react by a dissociative path [@Lee2016Sel]. The removal step leaves a fresh oxide surface, ready to be fluorinated again. One component of the film leaves in each step: oxygen as water in step A, and aluminum as AlF(CH~3~)~2~ in step B [@Barry2022].
 
 ::: {#fig-four-centre}
 ```{=html}
@@ -306,9 +306,9 @@ The volatile product is dimethylaluminum fluoride. Mass spectrometry of the gas 
 The four-centre transition state proposed for ligand exchange between TMA and surface AlF~3~. Methyl groups are drawn as a black carbon with three white hydrogens, as in Simulation 3.1. A methyl group moves from the incoming aluminum to the surface aluminum while a fluoride moves the other way; repeating the exchange makes AlF(CH~3~)~2~, which leaves. Schematic, after the mechanism discussed in @Lee2016Sel and @Barry2022.
 :::
 
-**The temperature switch between etching and deposition.** HF and TMA etch Al~2~O~3~ only above about 250 °C [@Lee2016Sel]. Below that temperature, HF species stay on the fluorinated surface and react with the next TMA pulse to make *more* AlF~3~. The same two reagents then deposit AlF~3~ by ALD instead of etching Al~2~O~3~ [@Lee2016TMA]. In a purgeless version of the process, AlF~3~ growth dominates at 250 °C, at about 0.33 Å per cycle, and etching takes over at higher temperatures [@Zywotko2018]. This is a good illustration of why the process window of thermal ALE needs as much care as an ALD window: the wrong temperature does not just slow the etch, it reverses it.
+**The temperature switch between etching and deposition.** HF and TMA etch Al~2~O~3~ only above about 250 °C [@Lee2016Sel]. Below that temperature, HF species stay on the fluorinated surface and react with the next TMA pulse to make *more* AlF~3~. The same two reagents then deposit AlF~3~ by ALD instead of etching Al~2~O~3~ [@Lee2016TMA]. In a purgeless version of the process, AlF~3~ growth dominates at 250 °C, at about 0.33 Å per cycle, and etching takes over at higher temperatures [@Zywotko2018]. This is a good illustration of why the process window of thermal ALE needs as much care as an ALD window.
 
-**Sn(acac)~2~ as the metal reagent.** With Sn(acac)~2~, Al~2~O~3~ etches at lower temperatures, from 0.14 Å at 150 °C to 0.61 Å at 250 °C [@Lee2015]. Sn(acac)~2~ gives an acac ligand to the fluoride and takes back a fluorine, leaving as SnF(acac). Aluminum leaves as acac-containing complexes such as Al(acac)~3~ [@Lee2015; @George2020]. The same chemistry etches HfO~2~:
+**Sn(acac)~2~ as the metal reagent.** With Sn(acac)~2~, Al~2~O~3~ etches at lower temperatures, from 0.14 Å at 150 °C to 0.61 Å at 250 °C [@Lee2015]. Sn(acac)~2~ gives an acac ligand to the fluoride and takes a fluorine, leaving as SnF(acac). Aluminum leaves as acac-containing complexes such as Al(acac)~3~ [@Lee2015; @George2020]. The same chemistry etches HfO~2~:
 
 $$
 \text{HfO}_2 + 4\,\text{Sn(acac)}_2 + 4\,\text{HF} \rightarrow \text{Hf(acac)}_4 + 4\,\text{SnF(acac)} + 2\,\text{H}_2\text{O}
@@ -318,7 +318,7 @@ but much more slowly, at about 0.1 Å per cycle at 200 °C [@LeeGeorge2015HfO2].
 
 ### Selectivity comes from the ligand exchange {#sec-ale-selectivity}
 
-The fluorination and ligand-exchange mechanism generalizes to other oxides, including HfO~2~, ZrO~2~, ZnO, VO~2~ and Ga~2~O~3~ [@Barry2022; @George2020; @Colleran2025]. Which oxides etch, and how fast, depends far more on the ligand-exchange step than on fluorination. HF fluorinates Al~2~O~3~, HfO~2~ and ZrO~2~ readily, and all three fluorides are non-volatile. What differs is whether the metal reagent can turn each fluoride into a stable, volatile product [@Lee2016Sel].
+The fluorination and ligand-exchange mechanism generalizes to other oxides, including HfO~2~, ZrO~2~, ZnO, VO~2~, and Ga~2~O~3~ [@George2020; @Colleran2025]. Which oxides etch, and how fast, depends far more on the ligand-exchange step than on fluorination. HF fluorinates Al~2~O~3~, HfO~2~, and ZrO~2~ readily, and all three fluorides are non-volatile. What differs is whether the metal reagent can turn each fluoride into a stable, volatile product [@Lee2016Sel].
 
 <!-- Erratum check: Barry 2022 p. 97 says the HF/TMA etch "can be generalized over several different oxides (VO2, ZnO, Ga2O3, ZrO2, HfO2)". TMA itself does not etch ZrO2 (Lee 2016 Chem. Mater. 28, 7657); the fluorination/ligand-exchange mechanism generalizes, but ZrO2 needs a different metal reagent, and ZnO etches by conversion. Text written to the corrected reading. -->
 
@@ -333,15 +333,15 @@ The fluorination and ligand-exchange mechanism generalizes to other oxides, incl
 
 Three questions explain most of @tbl-ale-selectivity:
 
-1. **Does the target metal form a stable bond to the transferred ligand?** Acac forms stable, volatile complexes with Al, Hf and Zr, so Sn(acac)~2~ etches all three. A methyl group on zirconium is not stable, so TMA does not etch ZrO~2~. Hf–CH~3~ species are more stable than Zr–CH~3~ species, and TMA etches HfO~2~, though slowly [@Lee2016Sel].
+1. **Does the target metal form a stable bond to the transferred ligand?** Acac forms stable, volatile complexes with Al, Hf, and Zr, so Sn(acac)~2~ etches all three. A methyl group on zirconium is not stable, so TMA does not etch ZrO~2~. Hf–CH~3~ species are more stable than Zr–CH~3~ species, so TMA etches HfO~2~, though slowly [@Lee2016Sel].
 2. **Is the exchange itself downhill?** SiCl~4~ etches ZrO~2~ and HfO~2~ because swapping chloride for fluoride on Zr and Hf is favourable above about 200 °C (ΔG ≈ −10 kcal mol^−1^ at 350 °C). The same exchange on AlF~3~ is strongly uphill (ΔG ≈ +26 kcal mol^−1^), so SiCl~4~ cannot etch Al~2~O~3~ [@Lee2016Sel]. TiCl~4~ also fails on AlF~3~. Even on HfF~4~, complete exchange to HfCl~4~ and TiF~4~ is uphill (ΔG ≈ +34 kcal mol^−1^ at 250 °C), so the products are probably mixed fluoride–chloride species [@LeeGeorge2018TiCl4].
 3. **Is the product volatile?** Chloride ligands bridge well between metals and give volatile ZrCl~4~ and HfCl~4~. This is why DMAC, which can donate either a methyl or a chloride, etches ZrO~2~ and HfO~2~ fastest of all [@Lee2016Sel].
 
-The negative results matter just as much. SiO~2~ and Si~3~N~4~ are not etched by any of these reagents, because HF vapour does not convert them fully to a fluoride and the very strong Si–F bond gives a high barrier to exchange. TiN fluorinates to TiF~3~, but no Ti(III) product is both stable and volatile [@Lee2016Sel]. Because TiCl~4~ etches HfO~2~ and not Al~2~O~3~, an Al~2~O~3~ underlayer works as an **etch stop** for HfO~2~ ALE [@LeeGeorge2018TiCl4]. BCl~3~ is another chloride donor. It etches Al~2~O~3~ (0.03 Å at 230 °C rising to 0.92 Å at 290 °C), mainly by ligand exchange to AlCl~3~ and BFCl~2~, with some conversion of the surface to B~2~O~3~ [@Cano2022]. Selectivity of this kind is the main reason thermal ALE is attractive: the chemist chooses the ligand, and the ligand chooses the film.
+SiO~2~ and Si~3~N~4~ are not etched by any of these reagents, because HF vapour does not convert them fully to a fluoride and the very strong Si–F bond gives a high barrier to exchange. TiN fluorinates to TiF~3~, but no Ti(III) product is both stable and volatile [@Lee2016Sel]. Because TiCl~4~ etches HfO~2~ and not Al~2~O~3~, an Al~2~O~3~ underlayer works as an **etch stop** for HfO~2~ ALE [@LeeGeorge2018TiCl4]. BCl~3~ is another chloride donor. It etches Al~2~O~3~ (0.03 Å at 230 °C rising to 0.92 Å at 290 °C), mainly by ligand exchange to AlCl~3~ and BFCl~2~, with some conversion of the surface to B~2~O~3~ [@Cano2022]. Selectivity of this kind is the main reason thermal ALE is attractive.
 
 ::: {.callout-note appearance="simple"}
 ## Thermal ALE as precursor chemistry read backwards
-In ALD, you want a precursor that is volatile and that loses its ligands at the surface. In thermal ALE, you want a reagent that gives its ligands *to* the surface metal and produces a volatile, thermally stable complex of that metal. The questions of @sec-precursors (is it volatile, is it stable, does it react once and stop?) are asked of the *product*.
+In ALD, you want a precursor that is volatile and that loses its ligands at the surface. In thermal ALE, you want a reagent that gives its ligands *to* the surface metal and produces a volatile, thermally stable complex of that metal. The questions of @sec-precursors (is it volatile, is it stable, does it react once and stop?) are asked of both the *precursor* and the *product*.
 :::
 
 ### Will this ligand exchange give a volatile product? Simulation 5.2 {#sec-ale-predictor}
@@ -377,7 +377,7 @@ ale2Lig = ({
   Zr: {acac: ["y", "Zr(acac)₄ is stable and volatile."], CH3: ["n", "Zr–CH₃ products are not stable."], Cl: ["y", "ZrCl₄ is volatile."]},
   Si: {acac: ["n", "Si–F is too strong for the exchange to compete."], CH3: ["n", "Si–F is too strong for the exchange to compete."], Cl: ["n", "Si–F is too strong for the exchange to compete."]},
   Zn: {acac: ["m", "Zn(acac)₂ can be sublimed but is oligomeric."], CH3: ["y", "Zn(CH₃)₂ is a volatile liquid (an ALD precursor)."], Cl: ["m", "ZnCl₂ is volatile only at high temperature."]},
-  W:  {acac: ["n", "No common volatile W(VI) β-diketonate."], CH3: ["n", "W(CH₃)₆ exists but decomposes easily."], Cl: ["y", "WOCl₄, WO₂Cl₂ and WCl₆ are volatile, and W stays +6."]},
+  W:  {acac: ["n", "No common volatile W(VI) β-diketonate."], CH3: ["n", "W(CH₃)₆ exists but decomposes easily."], Cl: ["y", "WOCl₄, WO₂Cl₂, and WCl₆ are volatile, and W stays +6."]},
   Ti: {acac: ["n", "No stable, volatile Ti(III) product."], CH3: ["n", "No stable, volatile Ti(III) product."], Cl: ["n", "No stable, volatile Ti(III) product."]}
 })
 // Outcome per film/reagent: code E = etches by ligand exchange, C = etches after conversion, N = no etch
@@ -526,7 +526,7 @@ viewof ale2ShowAll = Inputs.toggle({label: "Show the whole map", value: false})
 - Find a case where the conversion test is ✓ but the film still should not etch. (Try ZnO with SiCl~4~, and WO~3~ with TMA.) Conversion helps only if the new surface can itself be etched, and if the original metal has a volatile way out.
 
 ::: {.assumptions}
-**Assumptions.** Reported outcomes and EPC values are taken from the cited papers, each under its own conditions (temperature, pressures, HF source), so values from different rows are not strictly comparable. The ligand test is a qualitative summary of the stability and volatility of the likely product of the film's metal with the reagent's ligand; for DMAC, the better of its two ligands is shown. The conversion test compares standard enthalpies of formation of the two oxides at 298 K per mole of O atoms (Al₂O₃ −559, HfO₂ −572, ZrO₂ −550, TiO₂ −472, SiO₂ −455, B₂O₃ −425, ZnO −351, WO₃ −281, SnO −281 kJ/mol). It ignores the halide or alkyl by-products, entropy and kinetics, all of which matter. The Al₂O₃/BCl₃ case shows the test failing: conversion is uphill by this measure, yet some conversion is observed, because volatile AlCl₃ pulls the reaction along. Predictions for unreported cells are reasoned from these tests and are hypotheses, not results.
+**Assumptions.** Reported outcomes and EPC values are taken from the cited papers, each under its own conditions (temperature, pressures, HF source), so values from different rows are not strictly comparable. The ligand test is a qualitative summary of the stability and volatility of the likely product of the film's metal with the reagent's ligand; for DMAC, the better of its two ligands is shown. The conversion test compares standard enthalpies of formation of the two oxides at 298 K per mole of O atoms (Al₂O₃ −559, HfO₂ −572, ZrO₂ −550, TiO₂ −472, SiO₂ −455, B₂O₃ −425, ZnO −351, WO₃ −281, SnO −281 kJ/mol). It ignores the halide or alkyl by-products, entropy, and kinetics, all of which matter. The Al₂O₃/BCl₃ case shows the test failing: conversion is uphill by this measure, yet some conversion is observed, because volatile AlCl₃ pulls the reaction along. Predictions for unreported cells are reasoned from these tests and are hypotheses.
 :::
 :::
 
@@ -538,7 +538,7 @@ $$
 3\,\text{SiO}_2 + 4\,\text{Al(CH}_3)_3 \rightarrow 2\,\text{Al}_2\text{O}_3 + 3\,\text{Si(CH}_3)_4
 $$ {#eq-sio2-conversion}
 
-HF then fluorinates the Al~2~O~3~ (@eq-al2o3-fluorination), and the next TMA pulse removes the fluoride (@eq-al2o3-exchange) and converts a fresh slice of SiO~2~. Each TMA pulse does two jobs. The driving force is the greater stability of Al–O bonds compared with Si–O bonds: per O atom, Al~2~O~3~ is about 100 kJ mol^−1^ more stable than SiO~2~. The converted layer is self-limiting because Al~2~O~3~ slows the diffusion of TMA into the SiO~2~ beneath it, so the EPC depends on TMA pressure: 0.027 Å at 0.1 Torr to 0.31 Å at 4 Torr, at 300 °C [@DuMont2017].
+HF then fluorinates the Al~2~O~3~ (@eq-al2o3-fluorination), and the next TMA pulse removes the fluoride (@eq-al2o3-exchange) and converts a fresh surface of SiO~2~. The driving force is the greater stability of Al–O bonds compared with Si–O bonds: per O atom, Al~2~O~3~ is about 100 kJ mol^−1^ more stable than SiO~2~. The converted layer is self-limiting because Al~2~O~3~ slows the diffusion of TMA into the SiO~2~ beneath it, so the EPC depends on TMA pressure: 0.027 Å at 0.1 Torr to 0.31 Å at 4 Torr, at 300 °C [@DuMont2017].
 
 ZnO etches the same way, with conversion by TMA [@Zywotko2017]:
 
@@ -546,17 +546,17 @@ $$
 3\,\text{ZnO} + 2\,\text{Al(CH}_3)_3 \rightarrow \text{Al}_2\text{O}_3 + 3\,\text{Zn(CH}_3)_2
 $$ {#eq-zno-conversion}
 
-Dimethylzinc is volatile, and ZnO is much less stable than Al~2~O~3~, so conversion goes deep. The EPC is about 2.1 Å at 265 °C, about ten times the SiO~2~ value. In the QCM, the TMA pulse loses far more mass than removing a fluoride layer could explain, which is how the conversion step was recognized [@Zywotko2017]. Conversion is not the only route: trimethylgallium etches ZnO by fluorination and ligand exchange from 30 to 300 °C, with neither conversion nor the competing fluoride deposition that limits TMA below about 205 °C [@Nam2025].
+Dimethylzinc is volatile, and ZnO is much less stable than Al~2~O~3~, so conversion has a large mass step. The EPC is about 2.1 Å at 265 °C, about ten times the SiO~2~ value. In the QCM, the TMA pulse loses far more mass than removing a fluoride layer could explain, which is how the conversion step was recognized [@Zywotko2017]. Conversion is not the only route: trimethylgallium etches ZnO by fluorination and ligand exchange from 30 to 300 °C, with neither conversion nor the competing fluoride deposition that limits TMA below about 200 °C [@Nam2025].
 
-The general lesson is that a conversion etch has two requirements. The reagent's metal must form a more stable oxide than the film's metal, and the film's metal must have a volatile way out (Si(CH~3~)~4~, Zn(CH~3~)~2~). Simulation 5.2 has examples where the first requirement is met and the second is not.
+The general lesson is that a conversion etch has two requirements. The precursor's metal must form a more stable oxide than the film's metal, and the film's metal must have a volatile path (Si(CH~3~)~4~, Zn(CH~3~)~2~). Simulation 5.2 has examples where the first requirement is met and the second is not.
 
 ## Etching metals and other non-oxides {#sec-ale-metals}
 
-A metal surface has no ligands to exchange and nothing to fluorinate into a convenient layer. Direct fluorination of many metals is too exothermic, or gives a fluoride too thick to be self-limiting [@Johnson2017]. The most common strategy is therefore to **oxidize the metal first** and then etch the oxide with one of the methods of @sec-ale-oxides [@Barry2022; @George2020].
+A metal surface has no ligands to exchange and can be difficult to fluorinate into a convenient layer. Direct fluorination of many metals is too exothermic, or gives a fluoride-containing layer too thick to be self-limiting [@Johnson2017]. The most common strategy is therefore to **oxidize the metal first** and then etch the oxide with one of the methods of @sec-ale-oxides [@George2020].
 
-### Tungsten by oxidation, BCl~3~ and HF {#sec-ale-tungsten}
+### Tungsten by oxidation, BCl~3~, and HF {#sec-ale-tungsten}
 
-Tungsten is etched in three steps (an ABC cycle) [@Johnson2017; @Barry2022].
+Tungsten is etched in three steps (an ABC cycle) [@Johnson2017].
 
 **A: oxidation.** O~2~ or O~3~ oxidizes the surface:
 
@@ -566,7 +566,7 @@ $$ {#eq-w-oxidation}
 
 This step is **not truly self-limiting**. The longer the exposure, the deeper the oxide grows, until diffusion of the oxidant through the oxide slows it down [@Barry2022]. The limit is kinetic, not chemical.
 
-**B: conversion.** BCl~3~ converts the oxide to B~2~O~3~ and volatile tungsten oxychlorides. No single reaction dominates. Instead, a family of oxychlorides WO~x~Cl~6−2x~ forms (WCl~6~, WOCl~4~ and WO~2~Cl~2~ for *x* = 0, 1, 2). Tungsten stays at +6 throughout, picking up oxygen and chloride until it is neutral, and the products then desorb [@Barry2022]. For example:
+**B: conversion.** BCl~3~ converts the oxide to B~2~O~3~ and volatile tungsten oxychlorides. No single reaction dominates this conversion. Instead, a family of oxychlorides WO~x~Cl~6−2x~ forms (WCl~6~, WOCl~4~, and WO~2~Cl~2~ for *x* = 0, 1, 2). Tungsten stays at +6 throughout, picking up oxygen and chloride until it is neutral, and the products then desorb [@Barry2022]. For example:
 
 $$
 3\,\text{WO}_3 + 4\,\text{BCl}_3 \rightarrow 2\,\text{B}_2\text{O}_3 + 3\,\text{WOCl}_4
@@ -582,7 +582,7 @@ $$ {#eq-b2o3-hf}
 
 Steps B and C together etch WO~3~ ("conversion–fluorination"), and both are self-limiting. They stop at metallic tungsten, which BCl~3~ and HF do not etch [@Johnson2017]. The full ABC cycle etches tungsten at about 2.5 Å per cycle at 207 °C, and about 20 Å of oxide stays on the surface during etching; it can be removed at the end with BCl~3~ and HF alone [@Johnson2017].
 
-The weak point is step A. Because oxidation is limited only by diffusion, the oxide thickness, and so the amount of metal consumed each cycle, depends on oxidant, dose and temperature. Without the oxidation step the etch cannot proceed, but with it the EPC is only as reproducible as the oxidation [@Barry2022]. Simulation 5.3 explores when this matters.
+Because oxidation is limited only by diffusion, the oxide thickness, and so the amount of metal consumed each cycle, depends on oxidant, dose, and temperature. Without the oxidation step the etch cannot proceed, but with it the EPC is only as reproducible as the oxidation [@Barry2022]. Simulation 5.3 explores how this matters.
 
 ### Direct etching with WCl~6~ {#sec-ale-wcl6}
 
@@ -592,7 +592,7 @@ $$
 \|\!-\!\text{WO}_3 + \text{WCl}_6 \rightarrow \|\, + \text{WO}_2\text{Cl}_2 + \text{WOCl}_4
 $$ {#eq-wo3-wcl6}
 
-This is a **redistribution** reaction: oxygen and chlorine are shared between two W(VI) centres, and no new element enters the film. With O~2~ and WCl~6~, the EPC is about 7.3–8.2 Å between 205 and 235 °C, both steps saturate, and the first cycle etches more than later ones [@XieParsons2020]. WF~6~ works in the same way, giving volatile WO~2~F~2~, but only above about 275 °C, because WO~2~F~2~ is less volatile; the EPC is about 6.3 Å at 300 °C [@Xie2018]. In both cases O~3~ oxidizes faster than O~2~, but O~2~ gives better control [@Xie2018; @XieParsons2020]. Each cycle here removes several layers of tungsten, which is far more than the HF/TMA etch of Al~2~O~3~ removes. Self-limiting is not the same as sub-monolayer.
+This is a **redistribution** reaction: oxygen and chlorine are shared between two W(VI) centres, and no new element enters the film. With O~2~ and WCl~6~, the EPC is about 7.3–8.2 Å between 205 and 235 °C, both steps saturate, and the first cycle etches more than later ones [@XieParsons2020]. WF~6~ works in the same way, giving volatile WO~2~F~2~, but only above about 275 °C, because WO~2~F~2~ is less volatile than WO~2~Cl~2~; the EPC is about 6.3 Å at 300 °C [@Xie2018]. In both cases O~3~ oxidizes faster than O~2~, but O~2~ gives better control [@Xie2018; @XieParsons2020]. Each cycle here removes several layers of tungsten, which is far more than the HF/TMA etch of Al~2~O~3~ removes, while remaining self-limiting.
 
 ::: {.callout-note appearance="simple"}
 ## Why the oxidation depth matters: Cu and Hhfac
@@ -602,12 +602,12 @@ $$
 \|\!-\!\text{CuO} + 2\,\text{Hhfac} \rightarrow \|\, + \text{Cu(hfac)}_2 + \text{H}_2\text{O}
 $$
 
-With O~2~, a weak oxidant, the oxide is a self-limited layer of Cu~2~O about 3 Å thick, and only about 0.9 Å of copper is removed per cycle. Cu(I) is the wrong oxidation state for the product, so Cu(hfac) intermediates disproportionate (2 Cu(hfac) → Cu + Cu(hfac)~2~), which gives some copper back to the surface (see @sec-mechanisms). With O~3~, the oxide is about 15 nm of CuO, and Hhfac then removes 8.4 nm of copper per cycle [@Mohimi2018]. The removal step is the same in both cases; only the oxidation depth changed, by a factor of about 90 in the EPC. Cobalt behaves similarly [@Barry2022].
+With O~2~, a weak oxidant, the oxide is a self-limited layer of Cu~2~O about 3 Å thick, and only about 0.9 Å of copper is removed per cycle. Cu(I) is the wrong oxidation state for the product, so Cu(hfac) intermediates disproportionate (2 Cu(hfac) → Cu + Cu(hfac)~2~), which leaves some copper at the surface (see @sec-mechanisms). With O~3~, the oxide is about 15 nm of CuO, and Hhfac then removes 8.4 nm of copper per cycle [@Mohimi2018]. The removal step is the same in both cases; only the oxidation depth changed, by a factor of about 90 in the EPC. Cobalt behaves similarly [@Barry2022].
 :::
 
 ### Simulation 5.3: when does the oxidation step set the EPC? {#sec-ale-oxidation-sim}
 
-The simulation follows a metal through repeated cycles of oxidation and oxide removal. The oxidation step makes a thin oxide quickly and then thickens it slowly by diffusion (parabolic growth). The removal step either removes all of the oxide (like Hhfac on copper oxide) or removes a fixed slice of it each cycle (like one BCl~3~/HF sequence on WO~3~).
+The simulation follows a metal through repeated cycles of oxidation and oxide removal. The oxidation step makes a thin oxide quickly and then thickens it slowly by diffusion (parabolic growth). The removal step either removes all the oxide (like Hhfac on copper oxide) or removes a fixed thickness of it each cycle (like one BCl~3~/HF sequence on WO~3~).
 
 ::: {.sim-box}
 [Simulation 5.3: Oxidation-based metal ALE]{.sim-title}
@@ -627,8 +627,8 @@ ale3Oxidants = [
 viewof ale3Metal = Inputs.select(ale3Metals, {label: "Metal and oxide", format: d => d.name, value: ale3Metals[0]})
 viewof ale3Ox = Inputs.select(ale3Oxidants, {label: "Oxidant", format: d => d.name, value: ale3Oxidants[1]})
 viewof ale3T = Inputs.range([1, 120], {step: 1, value: 10, label: "Oxidation time per cycle (s)"})
-viewof ale3Mode = Inputs.radio(["Removes all of the oxide", "Removes a fixed oxide slice"], {label: "Removal step", value: "Removes all of the oxide"})
-viewof ale3Slice = Inputs.range([1, 20], {step: 0.5, value: 6, label: "Oxide slice per cycle (Å)"})
+viewof ale3Mode = Inputs.radio(["Removes all of the oxide", "Removes a fixed oxide thickness"], {label: "Removal step", value: "Removes all of the oxide"})
+viewof ale3Slice = Inputs.range([1, 20], {step: 0.5, value: 6, label: "Oxide removed per cycle (Å)"})
 ```
 
 ```{ojs}
@@ -650,7 +650,7 @@ ale3Run = {
   const rows = run(ale3T, ale3Mode);
   const times = d3.range(1, 121, 1);
   const sweep = [];
-  for (const m of ["Removes all of the oxide", "Removes a fixed oxide slice"])
+  for (const m of ["Removes all of the oxide", "Removes a fixed oxide thickness"])
     for (const t of times) sweep.push({t, mode: m, epc: run(t, m)[39].epc});
   return {rows, sweep};
 }
@@ -683,7 +683,7 @@ ale3Run = {
     width: 680, height: 260, marginLeft: 55, marginBottom: 45,
     x: {label: "Oxidation time per cycle (s)", domain: [0, 120], labelAnchor: "center", labelOffset: 38},
     y: {label: "Steady-state EPC (Å)", grid: true, zero: true},
-    color: {domain: ["Removes all of the oxide", "Removes a fixed oxide slice"], range: ["#E91C24", "#000000"], legend: true},
+    color: {domain: ["Removes all of the oxide", "Removes a fixed oxide thickness"], range: ["#E91C24", "#000000"], legend: true},
     marks: [
       Plot.line(s, {x: "t", y: "epc", stroke: "mode", strokeWidth: 2.5}),
       Plot.dot(cur, {x: "t", y: "epc", r: 5, fill: "#000"})
@@ -705,18 +705,18 @@ ale3Run = {
 
 **Things to try.**
 
-- With "removes all of the oxide", switch from O~2~ to O~3~ and then lengthen the oxidation time. The EPC follows the oxidation, so every change in oxidant, dose or temperature changes the etch depth. This is the copper case in the callout above.
-- Switch to "removes a fixed oxide slice" with O~3~. After a few cycles, an oxide layer builds up and the EPC settles at the slice thickness divided by the Pilling–Bedworth ratio (the oxide-to-metal volume ratio), whatever the oxidation time. The self-limiting step now sets the EPC, and the oxide left on the surface acts as a buffer. Compare the roughly 20 Å of oxide left during W ALE [@Johnson2017].
-- Keep the fixed slice but choose O~2~. Now the oxidation cannot regrow a full slice in each cycle, and the EPC depends on oxidation time again. A self-limiting removal step only controls the EPC if the oxidation step can keep up with it.
+- With "removes all of the oxide", switch from O~2~ to O~3~ and then lengthen the oxidation time. The EPC follows the oxidation, so every change in oxidant, dose, or temperature changes the etch depth. This is the copper case in the callout above.
+- Switch to "removes a fixed oxide thickness" with O~3~. After a few cycles, an oxide layer builds up and the EPC settles at the removed thickness divided by the Pilling–Bedworth ratio (the oxide-to-metal volume ratio), whatever the oxidation time. The self-limiting step now sets the EPC, and the oxide left on the surface acts as a buffer. Compare the roughly 20 Å of oxide left during W ALE [@Johnson2017].
+- Keep the fixed thickness but choose O~2~. Now the oxidation cannot regrow that thickness in each cycle, and the EPC depends on oxidation time again. A self-limiting removal step only controls the EPC if the oxidation step can keep up with it.
 
 ::: {.assumptions}
-**Assumptions.** A cartoon of oxidation kinetics. Each oxidation step first brings the oxide up to a fast-forming thickness *x*~s~ (if it is thinner), and then thickens it parabolically, *x*^2^ = *x*~start~^2^ + *k*~p~*t*. The oxidant parameters (*x*~s~ = 3, 5 and 8 Å; *k*~p~ = 0.05, 20 and 60 Å^2^ s^−1^) are illustrative, not measured, and ignore temperature. The metal consumed is the oxide grown divided by the Pilling–Bedworth ratio (about 3.4 for WO~3~ on W, 1.7 for Cu~2~O on Cu and 1.8 for CoO on Co). The removal step is perfectly self-limiting and never etches metal. Disproportionation (as for Cu), the change in oxide stoichiometry near the metal, and roughening are ignored.
+**Assumptions.** A cartoon of oxidation kinetics. Each oxidation step first brings the oxide up to a fast-forming thickness *x*~s~ (if it is thinner), and then thickens it parabolically, *x*^2^ = *x*~start~^2^ + *k*~p~*t*. The oxidant parameters (*x*~s~ = 3, 5, and 8 Å; *k*~p~ = 0.05, 20, and 60 Å^2^ s^−1^) are illustrative, not measured, and ignore temperature. The metal consumed is the oxide grown divided by the Pilling–Bedworth ratio (about 3.4 for WO~3~ on W, 1.7 for Cu~2~O on Cu, and 1.8 for CoO on Co). The removal step is perfectly self-limiting and never etches metal. Disproportionation (as for Cu), the change in oxide stoichiometry near the metal, and roughening are ignored.
 :::
 :::
 
 ### Silicon and silicon nitride {#sec-ale-silicon}
 
-Silicon and silicon nitride are not metals, but they are etched by the same oxidize-then-etch strategy [@Barry2022]. Silicon forms a thin, passivating oxide by itself: 5–10 Å at room temperature over about a week, depending on doping and humidity. Heating, O~3~ or an oxygen plasma make this much faster:
+Silicon and silicon nitride are not metals, but they are etched by the same oxidize-then-etch strategy [@Barry2022]. Silicon forms a thin, passivating oxide by itself: 5–10 Å at room temperature over about a week, depending on doping and humidity. Heating, O~3~, or an oxygen plasma make this much faster:
 
 $$
 \|\!-\!\text{Si} + 2\,\text{O}^{\bullet} \rightarrow \|\!-\!\text{SiO}_2
@@ -732,7 +732,7 @@ $$ {#eq-ahfs}
 
 <!-- Erratum check: Barry 2022 p. 99 writes the salt as (NH3)2SiF6; it is ammonium hexafluorosilicate, (NH4)2SiF6. The book also gives the plasma step as SiO2 + 10 H· + 2 N· + 6 F· (a stoichiometric shorthand); the NH4F form above is the usual summary. -->
 
-Written this way, the equation hides a complicated plasma–surface chemistry that settles on the thermodynamically stable salt [@Barry2022]. The salt is a stable solid at the process temperature, so this step stops by itself once the oxide is used up. A brief heating step then decomposes the salt, at about 150 °C, to NH~3~, HF and SiF~4~:
+Written this way, the equation hides a complicated plasma–surface chemistry due to the thermodynamically stable salt [@Barry2022]. The salt is a stable solid at the process temperature, so this step stops by itself once the oxide is used up. A brief heating step then decomposes the salt, at about 150 °C, to NH~3~, HF, and SiF~4~:
 
 $$
 (\text{NH}_4)_2\text{SiF}_6 \rightarrow 2\,\text{NH}_3 + 2\,\text{HF} + \text{SiF}_4
@@ -740,13 +740,13 @@ $$ {#eq-ahfs-decomp}
 
 The removal step here is driven by *temperature*, not by a second reactant. This is a **temperature-modulation** form of ALE [@George2020]. It depends on keeping the substrate below the decomposition temperature during the plasma step: above about 150 °C, the salt would decompose as fast as it formed, and the process would become a continuous, CVD-like etch [@Barry2022]. The same plasma chemistry also attacks silicon nitride, which is why this method is used to remove thin oxides and nitrides in device fabrication.
 
-**Oxidation, conversion, fluorination and ligand exchange.** Silicon can also be etched by a purely thermal sequence built from the reactions of @sec-ale-oxides: O~2~ oxidizes the silicon, TMA converts the SiO~2~ to Al~2~O~3~ (@eq-sio2-conversion), HF fluorinates the Al~2~O~3~, and TMA removes the fluoride. With O~2~, HF and TMA at 290 °C, the EPC is 0.4 Å and the oxide on the surface is 10–11 Å thick [@Abdulagatov2018]. Silicon nitride etches the same way, at 0.25 Å per cycle with O~2~ and 0.47 Å per cycle with O~3~ at 290 °C [@Abdulagatov2020]. Once again, the stronger oxidant gives the larger EPC.
+**Oxidation, conversion, fluorination, and ligand exchange.** Silicon can also be etched by a purely thermal sequence built from the reactions of @sec-ale-oxides: O~2~ oxidizes the silicon, TMA converts the SiO~2~ to Al~2~O~3~ (@eq-sio2-conversion), HF fluorinates the Al~2~O~3~, and TMA removes the fluoride. With O~2~, HF, and TMA at 290 °C, the EPC is 0.4 Å and the oxide on the surface is 10–11 Å thick [@Abdulagatov2018]. Silicon nitride etches the same way, at 0.25 Å per cycle with O~2~ and 0.47 Å per cycle with O~3~ at 290 °C [@Abdulagatov2020]. Once again, the stronger oxidant gives a larger EPC.
 
 ### Halogenation and organic ligands: iron {#sec-ale-iron}
 
-A metal can also be activated by a halogen instead of oxygen, and then removed by the conjugate acid of a chelating ligand [@Barry2022]. Iron is etched by Cl~2~ and then acetylacetone (Hacac). Cl~2~ chlorinates the metal surface, which is formally an oxidative addition of Cl~2~ to surface iron (@sec-reductive-elimination). Hacac then removes the chlorinated iron as volatile complexes. Hacac does not etch clean, unchlorinated iron, so the chlorination step sets how much is removed [@Konh2021].
+A metal can also be activated by a halogen instead of oxygen and then removed by the conjugate acid of a chelating ligand [@Barry2022]. Iron is etched by Cl~2~ and then acetylacetone (Hacac). Cl~2~ chlorinates the metal surface, which is formally an oxidative addition of Cl~2~ to surface iron (@sec-reductive-elimination). Hacac then removes the chlorinated iron as volatile complexes. Hacac does not etch clean, unchlorinated iron, so the chlorination step determines how much is removed [@Konh2021].
 
-The products are harder to pin down. Iron can be Fe(II) or Fe(III), and the surface offers two ligands, chloride and acac, so many volatile products are possible. Modelling discussed in @Barry2022 points to a heteroleptic Fe(II) complex, FeCl(acac), as the most likely product, with the Hacac proton leaving as HCl with a surface chloride or as H~2~. Temperature-programmed desorption studies find a mixture of Fe(acac)~x~Cl~y~ species with both oxidation states, including Fe(acac)~3~, with FeCl(acac) as a minor component [@Konh2021]. This lack of a single reaction path is common in surface mechanism studies. Without data such as mass spectra of the products, it is hard to guess the surface chemistry.
+The products are harder to pin down. Iron can be Fe(II) or Fe(III), and the surface offers two ligands, chloride and acac^−^, so many volatile products are possible. Modelling discussed in @Barry2022 points to a heteroleptic Fe(II) complex, FeCl(acac), as the most likely product, with the Hacac proton leaving as HCl with a surface chloride or as H~2~. Temperature-programmed desorption studies find a mixture of Fe(acac)~x~Cl~y~ species with both oxidation states, including Fe(acac)~3~, with FeCl(acac) as a minor component [@Konh2021]. This lack of a single reaction path is common in surface mechanism studies. Without data such as mass spec of the products, it is hard to guess the surface chemistry.
 
 ## Check your understanding
 
@@ -824,7 +824,7 @@ Copper is etched by an oxidation step followed by Hhfac. With O~2~, about 0.9 Å
 - [ ] The two oxidants give different copper(II) products.
 
 ::: {.explanation}
-Oxidation is limited by diffusion, not by a chemical stop, so its depth changes with oxidant, dose and temperature (@sec-ale-tungsten, Simulation 5.3).
+Oxidation is limited by diffusion, not by a chemical stop, so its depth changes with oxidant, dose, and temperature (@sec-ale-tungsten, Simulation 5.3).
 :::
 :::
 
@@ -842,15 +842,15 @@ The removal step is a deliberate heating step. Separating formation and decompos
 :::
 
 ::: {.quiz}
-In Simulation 5.3, with a removal step that takes a fixed slice of oxide each cycle and a strong oxidant, why does the EPC stop depending on the oxidation time?
+In Simulation 5.3, with a removal step that takes a fixed thickness of oxide each cycle and a strong oxidant, why does the EPC stop depending on the oxidation time?
 
 - [ ] The oxide becomes impermeable after one cycle.
-- [x] An oxide buffer builds up until the oxidation in each cycle exactly replaces the slice removed, so the EPC is set by the self-limiting removal step.
+- [x] An oxide buffer builds up until the oxidation in each cycle exactly replaces the thickness removed, so the EPC is set by the self-limiting removal step.
 - [ ] The metal is used up.
 - [ ] The simulation fixes the EPC.
 
 ::: {.explanation}
-At steady state, the oxide grown per cycle equals the slice removed, so the metal etched per cycle is the slice divided by the oxide-to-metal volume ratio. With a weak oxidant that cannot regrow a full slice, the EPC depends on oxidation time again.
+At steady state, the oxide grown per cycle equals the thickness removed, so the metal etched per cycle is that thickness divided by the oxide-to-metal volume ratio. With a weak oxidant that cannot regrow a full slice, the EPC depends on oxidation time again.
 :::
 :::
 
@@ -861,5 +861,5 @@ At steady state, the oxide grown per cycle equals the slice removed, so the meta
 - @George2020: an overview of the mechanisms of thermal ALE: fluorination and ligand exchange, conversion, oxidation, and temperature modulation.
 - @Fischer2021: a broad review of thermal ALE, written jointly by academic and industrial authors.
 - @Lee2016Sel: how the choice of metal reagent decides which oxides etch.
-- @Johnson2017: W and WO~3~ ALE by oxidation, conversion and fluorination.
+- @Johnson2017: W and WO~3~ ALE by oxidation, conversion, and fluorination.
 - Chapter 9 of @Barry2022: the surface chemistry of the processes in this chapter, in more depth.

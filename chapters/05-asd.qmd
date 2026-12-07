@@ -10,7 +10,7 @@ After this chapter you should be able to:
 2. Use classical nucleation theory to explain the inherent selectivity window, and how stronger driving forces narrow it.
 3. Calculate the selectivity S from coverage or thickness, explain why the thickness-based value flatters a process, and use t~S=0.9~ to compare processes.
 4. Use the analytical nucleation model to tell selectivity loss apart from defects already on the surface (N̂) and from sites created during deposition (Ṅ).
-5. Describe how self-assembled monolayers, small-molecule inhibitors and N-heterocyclic carbenes block a surface, in terms of the attractive and repulsive interactions each one is involved in.
+5. Describe how self-assembled monolayers, small-molecule inhibitors, and N-heterocyclic carbenes block a surface, in terms of the attractive and repulsive interactions each one is involved in.
 6. Explain why a selectively grown film spreads laterally over a pattern edge, and estimate when neighbouring features merge.
 7. Describe how ASD addresses edge placement error, RC delay in interconnects, and stochastic defects in EUV patterning.
 :::
@@ -20,8 +20,8 @@ Every chapter so far has assumed that a precursor reacts with whatever surface i
 ::: {.callout-note appearance="simple"}
 ## Where the fundamentals are
 - **Saturation kinetics and kinetic selectivity:** @sec-saturation-curve and Simulation 2.2, which already compares two surfaces with different rate constants.
-- **Nucleation and growth modes:** @sec-nucleation-energetics, @sec-growth-modes and Simulation 2.14.
-- **Ligand bonding, σ donation and π back-bonding:** @sec-ligand-bonding. These describe how carbenes and isocyanides bind to metals.
+- **Nucleation and growth modes:** @sec-nucleation-energetics, @sec-growth-modes, and Simulation 2.14.
+- **Ligand bonding, σ donation, and π back-bonding:** @sec-ligand-bonding. These describe how carbenes and isocyanides bind to metals.
 - **The chelate effect:** @sec-chelate, which explains why bidentate inhibitors adsorb better.
 - **Thermolysis:** @sec-thermolysis. Inhibitors must be volatile and stable, like any precursor.
 - **History of ASD:** @sec-history-asd.
@@ -65,7 +65,7 @@ $$
 \gamma_s = \gamma_{fs} + \gamma_f \cos\theta_c
 $$ {#eq-young}
 
-where γ~s~, γ~f~ and γ~fs~ are the surface energies of the substrate and the film, and the energy of their interface, respectively. A surface the film wets well (high γ~s~) gives a small θ~c~; a low-energy surface gives a large one. The free energy of a cap containing *n* atoms of volume Ω is
+where γ~s~, γ~f~, and γ~fs~ are the surface energies of the substrate and the film, and the energy of their interface, respectively. A surface the film wets well (high γ~s~) gives a small θ~c~; a low-energy surface gives a large one. The free energy of a cap containing *n* atoms of volume Ω is
 
 $$
 \Delta G(n) = f(\theta_c)\left[-\tfrac{4}{3}\pi r^3\,\Delta g_v + 4\pi r^2 \gamma_f\right], \qquad n = f(\theta_c)\,\frac{4\pi r^3}{3\Omega}
@@ -193,7 +193,7 @@ asd0Model = {
 - Set the two contact angles close together. Without a real difference between the surfaces, there is no useful window.
 
 ::: {.assumptions}
-**Assumptions.** Classical heterogeneous nucleation of a spherical cap (@eq-cnt, @eq-cnt-barrier), after the concept in Figure 2b of @Parsons2020; the curves are calculated here, not reproduced from that figure. The atomic volume is fixed at 16 Å^3^; the driving force is Δg~v~ = k~B~T ln *S*/Ω, which treats the deposit as condensing from a supersaturated vapour. The contact angles stand in for the surface energies through @eq-young. The rate ratio assumes the same pre-exponential factor on both surfaces, so it reflects the barriers only; differences in adsorption rate (@sec-kinetic-selectivity), defects and diffusion are ignored. Nuclei of only a few atoms are outside the range where a continuum model like this is reliable.
+**Assumptions.** Classical heterogeneous nucleation of a spherical cap (@eq-cnt, @eq-cnt-barrier), after the concept in Figure 2b of @Parsons2020; the curves are calculated here, not reproduced from that figure. The atomic volume is fixed at 16 Å^3^; the driving force is Δg~v~ = k~B~T ln *S*/Ω, which treats the deposit as condensing from a supersaturated vapour. The contact angles stand in for the surface energies through @eq-young. The rate ratio assumes the same pre-exponential factor on both surfaces, so it reflects the barriers only; differences in adsorption rate (@sec-kinetic-selectivity), defects, and diffusion are ignored. Nuclei of only a few atoms are outside the range where a continuum model like this is reliable.
 :::
 :::
 
@@ -222,7 +222,7 @@ where θ is the fractional coverage and *t* the thickness. S = 1 is perfect sele
 5. a by-product formed on the GS that migrates to the NGS (for example, tungsten subfluorides from WF~6~ landing on SiO~2~);
 6. etch products that create new sites.
 
-Routes 3, 5 and 6 depend on the pattern: unwanted nuclei gather near feature boundaries and depend on how much GS there is nearby. Precursor design plays a role too. Amidinate precursors that form dimers or tetramers in the gas phase can bind the NGS through several dative N→M bonds and increase selectivity loss, and β-hydride elimination products can seed growth where it is not wanted [@Parsons2020]. This is why thermal stability (@sec-thermolysis) is a significant concern for ASD.
+Routes 3, 5, and 6 depend on the pattern: unwanted nuclei gather near feature boundaries and depend on how much GS there is nearby. Precursor design plays a role too. Amidinate precursors that form dimers or tetramers in the gas phase can bind the NGS through several dative N→M bonds and increase selectivity loss, and β-hydride elimination products can seed growth where it is not wanted [@Parsons2020]. This is why thermal stability (@sec-thermolysis) is a significant concern for ASD.
 
 ### An analytical nucleation model {#sec-nucleation-model}
 
@@ -248,7 +248,7 @@ The thickness on the NGS can then be assessed by integrating the covered fractio
 
 The value of the model is diagnostic. Fitting it to a measured selectivity curve can help determine *why* a process fails [@Parsons2020]:
 
-- **N̂ > 0, Ṅ ≈ 0:** the NGS started with defects, or the inhibitor layer had gaps, and so a cleaner surface or a denser, more strongly bound inhibitor will alleviate this. TiO~2~ on H-terminated Si versus SiO~2~ fits this case, with Ġ = 0.37 Å, N̂ = 0.01 nm^−2^ and t~S=0.9~ = 1.2 nm.
+- **N̂ > 0, Ṅ ≈ 0:** the NGS started with defects, or the inhibitor layer had gaps, and so a cleaner surface or a denser, more strongly bound inhibitor will alleviate this. TiO~2~ on H-terminated Si versus SiO~2~ fits this case, with Ġ = 0.37 Å, N̂ = 0.01 nm^−2^, and t~S=0.9~ = 1.2 nm.
 - **Ṅ > 0:** new sites appear as deposition goes on. The inhibitor is desorbing or being displaced, or the precursor or a by-product is creating sites. This can be corrected with a more robust inhibitor, or redosing it every cycle. Electron-beam-activated ZnO ASD fits this case better, with Ṅ ≈ 4 × 10^−4^ nm^−2^ per cycle after a delay, and t~S=0.9~ = 12.6 nm.
 
 A density of 0.01 nm^−2^ sounds small. It is 10^12^ sites per square centimetre.
@@ -368,7 +368,7 @@ asd1Run = {
 - Raise the GPC with N̂ fixed. The t~S=0.9~ hardly changes because nuclei on the NGS grow at the same rate as the film.
 
 ::: {.assumptions}
-**Assumptions.** The functional model of @Parsons2019: nucleation sites are points; each grows a hemispherical nucleus at the same rate as the GS film; nuclei do not move or merge except through the Avrami overlap correction; the GS grows linearly from cycle 1 with no delay. New sites appear at a constant rate Ṅ after ν~d~ cycles. NGS thickness is computed by integrating the covered fraction of each horizontal plane through the hemispheres (60 slices). This geometric integration gives t~S=0.9~ ≈ 1.6 nm for the TiO~2~ preset, compared with 1.2 nm reported by @Parsons2020 for the same parameters; the published thickness integral is evaluated somewhat differently, so treat numbers from this example as estimates. Diffusing metal islands (Pt, Ru), inhibitor regeneration and pattern effects are not included. Setting log Ṅ to −9 switches site generation off.
+**Assumptions.** The functional model of @Parsons2019: nucleation sites are points; each grows a hemispherical nucleus at the same rate as the GS film; nuclei do not move or merge except through the Avrami overlap correction; the GS grows linearly from cycle 1 with no delay. New sites appear at a constant rate Ṅ after ν~d~ cycles. NGS thickness is computed by integrating the covered fraction of each horizontal plane through the hemispheres (60 slices). This geometric integration gives t~S=0.9~ ≈ 1.6 nm for the TiO~2~ preset, compared with 1.2 nm reported by @Parsons2020 for the same parameters; the published thickness integral is evaluated somewhat differently, so treat numbers from this example as estimates. Diffusing metal islands (Pt, Ru), inhibitor regeneration, and pattern effects are not included. Setting log Ṅ to −9 switches site generation off.
 :::
 :::
 
@@ -439,7 +439,7 @@ Three kinds of blocking group. (a) A dodecanethiolate SAM binds Cu through sulfu
 
 ### Small-molecule inhibitors and ABC cycles {#sec-asd-smi}
 
-A small-molecule inhibitor is volatile enough to be pulsed like a precursor. That can then be built into an **ABC cycle**: A is the inhibitor, B the precursor, C the co-reactant. The inhibitor is renewed every cycle, so any that is removed by the co-reactant is replaced before the next precursor pulse, which keeps Ṅ low (@sec-nucleation-model). The first such process used acetylacetone (Hacac) as the inhibitor, bis(diethylamino)silane as the precursor and an O~2~ plasma. Hacac adsorbs on Al~2~O~3~, TiO~2~ and HfO~2~ and blocks the precursor, permitting SiO~2~ to grow on GeO~2~, SiN~x~, SiO~2~ and WO~3~ [@Mameli2017].
+A small-molecule inhibitor is volatile enough to be pulsed like a precursor. That can then be built into an **ABC cycle**: A is the inhibitor, B the precursor, C the co-reactant. The inhibitor is renewed every cycle, so any that is removed by the co-reactant is replaced before the next precursor pulse, which keeps Ṅ low (@sec-nucleation-model). The first such process used acetylacetone (Hacac) as the inhibitor, bis(diethylamino)silane as the precursor, and an O~2~ plasma. Hacac adsorbs on Al~2~O~3~, TiO~2~, and HfO~2~ and blocks the precursor, permitting SiO~2~ to grow on GeO~2~, SiN~x~, SiO~2~, and WO~3~ [@Mameli2017].
 
 How the inhibitor binds matters as much as whether it binds. The acac can attach to an oxide through one oxygen (monodentate) or two (bidentate, a chelate). The monodentate form is easily displaced by an incoming precursor; the bidentate form stays and blocks (@fig-asd-blockers, panel b) [@Merkx2020]. This is the chelate effect at work on a surface.
 
@@ -541,7 +541,7 @@ viewof asd2Min = Inputs.range([0, 20], {step: 0.5, value: 8, label: "Minimum saf
 - Lower the lateral ratio to 0.5, as a stand-in for a tall blocking layer that partly confines the film.
 
 ::: {.assumptions}
-**Assumptions.** Geometry only. The film grows on the GS lines with no nuclei on the NGS; it first fills any recess and then grows above the NGS level with an elliptical edge whose horizontal reach is the lateral ratio times the height above the NGS. Isotropic ALD corresponds to a ratio of 1 [@Carroll2024]. The "minimum safe gap" stands for a design rule for dielectric spacing; real values depend on voltage, dielectric and reliability targets. Edge rounding, inhibitor height, faceting and nucleation at edges (@sec-unwanted-nuclei, route 3) are ignored.
+**Assumptions.** Geometry only. The film grows on the GS lines with no nuclei on the NGS; it first fills any recess and then grows above the NGS level with an elliptical edge whose horizontal reach is the lateral ratio times the height above the NGS. Isotropic ALD corresponds to a ratio of 1 [@Carroll2024]. The "minimum safe gap" stands for a design rule for dielectric spacing; real values depend on voltage, dielectric, and reliability targets. Edge rounding, inhibitor height, faceting, and nucleation at edges (@sec-unwanted-nuclei, route 3) are ignored.
 :::
 :::
 
@@ -557,7 +557,7 @@ ASD attacks the overlay term directly. A film that grows only on the material be
 
 Above the transistors, a modern chip has a dozen or more layers of metal wires and vias. A signal travelling along a wire is slowed by its inherent resistance R and its capacitance C to neighbouring wires; the product RC describes this delay. Both get worse as wires shrink:
 
-- **Resistance.** R = ρL/A rises as the cross-section A falls. On top of this, the resistivity ρ itself rises in narrow lines because electrons scatter at surfaces and grain boundaries. The barrier and liner layers needed around copper also take up a growing share of a narrow line dimension. This is one reason why Co, Ru and other metals are being considered to replace Cu [@Gall2020].
+- **Resistance.** R = ρL/A rises as the cross-section A falls. On top of this, the resistivity ρ itself rises in narrow lines because electrons scatter at surfaces and grain boundaries. The barrier and liner layers needed around copper also take up a growing share of a narrow line dimension. This is one reason why Co, Ru, and other metals are being considered to replace Cu [@Gall2020].
 - **Capacitance.** Closer wires, and any misalignment that brings a via near the wrong line, raise C and the electric field between conductors.
 
 ASD can help in several places [@Parsons2020]:

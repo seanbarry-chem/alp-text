@@ -10,7 +10,7 @@ After this chapter you should be able to:
 2. Compare thermal and plasma-enhanced ALD: what plasma species do and how the three reactor configurations differ.
 3. Convert a GPC into a fraction of a monolayer and an areal density of atoms, and explain why Al~2~O~3~ grows at about a third of a monolayer per cycle while W grows at about one monolayer per cycle.
 4. Estimate how many cycles a film needs to reach a specific thickness, accounting for growth delay and island growth.
-5. Explain reaction-, diffusion- and recombination-limited growth in high-aspect-ratio structures, read a saturation profile, and explain how seams and voids form during gap fill.
+5. Explain reaction-, diffusion-, and recombination-limited growth in high-aspect-ratio structures, read a saturation profile, and explain how seams and voids form during gap fill.
 6. Lay out the steps for developing and characterizing a new ALD process.
 7. Walk through the surface chemistry of five ALD processes and of a supercycle, and name the main limitations of ALD.
 :::
@@ -19,12 +19,12 @@ This chapter is about ALD as a process: both as a recipe running in a reactor an
 
 ::: {.callout-note appearance="simple"}
 ## Where the fundamentals are
-- **Saturation and dose:** rate equations, the Langmuir isotherm and the saturation curve (@sec-ka-kd to @sec-saturation-curve); dose estimates (@sec-dose).
+- **Saturation and dose:** rate equations, the Langmuir isotherm, and the saturation curve (@sec-ka-kd to @sec-saturation-curve); dose estimates (@sec-dose).
 - **Why GPC is a fraction of a monolayer:** steric crowding by TMA fragments (@sec-steric).
 - **Process windows:** @sec-process-windows.
-- **Ligands, precursors and second precursors:** @sec-ligands and @sec-precursors; thermal testing in @sec-thermolysis.
-- **Surface reaction steps** (association, reductive elimination, migratory insertion and the rest): @sec-mechanisms.
-- **Surfaces, nucleation and growth modes:** @sec-surfaces and @sec-growth-modes.
+- **Ligands, precursors, and second precursors:** @sec-ligands and @sec-precursors; thermal testing in @sec-thermolysis.
+- **Surface reaction steps** (association, reductive elimination, migratory insertion, and the rest): @sec-mechanisms.
+- **Surfaces, nucleation, and growth modes:** @sec-surfaces and @sec-growth-modes.
 :::
 
 ## The model system: trimethylaluminum and water {#sec-tma-model}
@@ -43,7 +43,7 @@ Any other characteristic (conformality, digital thickness control, low pinhole d
 
 The TMA/water process is one of the most-studied ALD chemistries in the literature and a typical reference point [@Puurunen2005]. Much of its success comes from the precursor itself.
 
-- **It is easy to make.** On the laboratory scale, TMA can be made by simple salt metathesis between AlCl~3~ and methyllithium in a non-protic solvent such as diethyl ether, which does not dissolve the LiCl by-product; precipitation of the LiCl salt drives the reaction to completion. Industrially, it is made from aluminum metal, methyl chloride and sodium, with NaCl as the by-product [@Barry2022].
+- **It is easy to make.** On the laboratory scale, TMA can be made by simple salt metathesis between AlCl~3~ and methyllithium in a non-protic solvent such as diethyl ether, which does not dissolve the LiCl by-product; precipitation of the LiCl salt drives the reaction to completion. Industrially, it is made from aluminum metal, methyl chloride, and sodium, with NaCl as the by-product [@Barry2022].
 - **It is a dimer that reacts as a monomer.** Three-coordinate aluminum is electron-poor, so TMA prefers to dimerize as Al~2~Me~6~ (@sec-tma-dmai). At 100 °C and low pressure, the gas phase holds about 80 % dimer and 20 % monomer. The monomer is the species that chemisorbs, so even this "textbook" ALD precursor depends on a gas-phase equilibrium before it reaches the surface [@Barry2022].
 - **It reacts in two steps.** The Lewis-acidic monomer first physisorbs through a lone pair on a surface oxygen; a methyl group then takes the hydroxyl proton and eliminates as methane (@sec-hydroxyl-reaction). Methane is purged away, so the step is not reversible [@Barry2022].
 
@@ -262,7 +262,7 @@ cycleFigure = {
 ```
 
 ::: {.assumptions}
-**Assumptions.** Idealized chemistry: TMA binds to one –OH (dimethyl) or two –OH (monomethyl); water removes every remaining methyl group. The mix of dimethyl, monomethyl and unreacted sites is chosen for illustration; in reality it depends on temperature and –OH density. After each completed cycle the new material is drawn as a uniform film layer, and the thickness representation uses a fixed GPC of 1.1 Å. Pulse and purge times on the valve trace are schematic.
+**Assumptions.** Idealized chemistry: TMA binds to one –OH (dimethyl) or two –OH (monomethyl); water removes every remaining methyl group. The mix of dimethyl, monomethyl, and unreacted sites is chosen for illustration; in reality it depends on temperature and –OH density. After each completed cycle the new material is drawn as a uniform film layer, and the thickness representation uses a fixed GPC of 1.1 Å. Pulse and purge times on the valve trace are schematic.
 :::
 :::
 
@@ -273,9 +273,9 @@ Be aware of these two points when thinking about this surface chemistry:
 
 ## Thermal and plasma-enhanced ALD {#sec-thermal-peald}
 
-In **thermal ALD**, the energy that drives each half-reaction comes from the heated substrate and from the chemical reactivity of the co-reactant. Water, ammonia and hydrogen sulfide react by proton transfer; ozone is more aggressive and combusts ligands (@sec-process-alumina). Thermal ALD needs a temperature high enough for both half-reactions to finish within the pulse, and low enough that the precursor does not decompose (@sec-ald-window).
+In **thermal ALD**, the energy that drives each half-reaction comes from the heated substrate and from the chemical reactivity of the co-reactant. Water, ammonia, and hydrogen sulfide react by proton transfer; ozone is more aggressive and combusts ligands (@sec-process-alumina). Thermal ALD needs a temperature high enough for both half-reactions to finish within the pulse, and low enough that the precursor does not decompose (@sec-ald-window).
 
-In **plasma-enhanced ALD (PEALD)**, one half-cycle uses a plasma instead: an O~2~, N~2~, NH~3~ or H~2~ plasma replaces water, ammonia or a thermal reducing agent. The plasma supplies species whose reactivity does not depend on the substrate temperature [@Profijt2011].
+In **plasma-enhanced ALD (PEALD)**, one half-cycle uses a plasma instead: an O~2~, N~2~, NH~3~, or H~2~ plasma replaces water, ammonia, or a thermal reducing agent. The plasma supplies species whose reactivity does not depend on the substrate temperature [@Profijt2011].
 
 ### Composition of a plasma
 
@@ -293,12 +293,12 @@ Where the plasma is made, relative to the substrate, decides which of these spec
 | Configuration | Where the plasma is | What reaches the substrate | Strengths | Weaknesses |
 |:---|:---|:---|:---|:---|
 | **Radical-enhanced** | A source far from the substrate | Radicals only; ions and electrons recombine on the walls before reaching the substrate | Little ion or photon damage; simple retrofit | Radical flux falls by recombination in the tubing, especially if it is metal; long exposures may be needed |
-| **Direct** | Between two parallel electrodes (capacitively coupled), with the substrate on the grounded electrode | Radicals, ions, electrons and photons at high flux | High fluxes, short plasma steps, good uniformity over whole wafers | Ion bombardment and photons can damage the film or the interface |
+| **Direct** | Between two parallel electrodes (capacitively coupled), with the substrate on the grounded electrode | Radicals, ions, electrons, and photons at high flux | High fluxes, short plasma steps, good uniformity over whole wafers | Ion bombardment and photons can damage the film or the interface |
 | **Remote** | In a separate source, usually inductively coupled, upstream of the substrate | Mainly radicals, plus a reduced flux of low-energy ions and photons | Much higher radical flux than radical-enhanced ALD; plasma and substrate conditions can be set independently; room for in situ diagnostics | More complex reactor |
 
 : Three fundamental PEALD reactor configurations [@Profijt2011]. {#tbl-peald-configs}
 
-A grid or mesh between the plasma and the substrate (a "triode" arrangement) can lower the ion energy, ion flux, and photon flux at the cost of some radical density [@Profijt2011]. Biasing the substrate raises the ion energy on purpose, as a knob for film density, stress and crystallinity.
+A grid or mesh between the plasma and the substrate (a "triode" arrangement) can lower the ion energy, ion flux, and photon flux at the cost of some radical density [@Profijt2011]. Biasing the substrate raises the ion energy on purpose, as a knob for film density, stress, and crystallinity.
 
 ### Plasma–surface interaction: what a plasma buys and what it costs
 
@@ -428,7 +428,7 @@ ALD's main benefit is the deposition of films that are uniform across a wafer an
 
 There are two types of incomplete saturation to consider.
 
-- **Sub-saturation.** The dose is simply too small. The surface nearest the precursor inlet saturates first, so the film is thickest there and thins along the gas flow, across a wafer or down a trench.
+- **Sub-saturation.** The dose is simply too small. The surface nearest the precursor inlet saturates first, so the film is thickest there and thins along the gas flow, across a wafer, or down a trench.
 - **Soft saturation.** The GPC rises quickly with dose and then keeps creeping upward over time instead of levelling off. This happens when the surface offers two (or more) kinds of site with different reaction probabilities, or when a slow reaction runs alongside the fast one. A saturation curve measured over a short range of doses looks flat, but a longer dose still adds growth, and a reactor-scale profile can look uniform while the slow component is still changing [@YanguasGil2021].
 
 Soft saturation is tricky to catch during process development, because it passes the saturation test (@sec-what-makes-ald) unless the dose range is wide enough. It also hides decomposition: slow ligand loss on a surface can allow increased GPC at long exposures in a process whose saturation curves looked flat (@sec-au-120).
@@ -437,9 +437,9 @@ Soft saturation is tricky to catch during process development, because it passes
 
 The usual measure of conformality is a cross-section of a vertical trench or hole, imaged by SEM or TEM, but this works for shallow aspect ratios.
 
-**Lateral high-aspect-ratio (LHAR)** test structures are comprised of a thin horizontal channel, held open by pillars under a membrane roof. In the PillarHall design the gap is typically 500 nm high (100 and 2000 nm versions exist) and up to 5 mm long, so aspect ratios reach about 10 000:1 [@Yim2020]. Because the channel is deeper than a process can coat, the film ends somewhere inside. After the roof is removed, the thickness can be mapped along the channel from above. This **saturation profile** typically has a plateau of constant thickness near the entrance, a knee, and an adsorption front where the film thins to zero. Its key metrics are the **penetration depth at half thickness, PD~50%~**, and the slope of the adsorption front. From the slope, the sticking coefficient of each reactant can be extracted. For TMA/H~2~O at 300 °C, the values were about 4 × 10^−3^ for TMA and 3 × 10^−4^ for water [@Yim2020]. Comparing processes, geometries and models is the subject of a dedicated review [@Cremers2019].
+**Lateral high-aspect-ratio (LHAR)** test structures are comprised of a thin horizontal channel, held open by pillars under a membrane roof. In the PillarHall design the gap is typically 500 nm high (100 and 2000 nm versions exist) and up to 5 mm long, so aspect ratios reach about 10 000:1 [@Yim2020]. Because the channel is deeper than a process can coat, the film ends somewhere inside. After the roof is removed, the thickness can be mapped along the channel from above. This **saturation profile** typically has a plateau of constant thickness near the entrance, a knee, and an adsorption front where the film thins to zero. Its key metrics are the **penetration depth at half thickness, PD~50%~**, and the slope of the adsorption front. From the slope, the sticking coefficient of each reactant can be extracted. For TMA/H~2~O at 300 °C, the values were about 4 × 10^−3^ for TMA and 3 × 10^−4^ for water [@Yim2020]. Comparing processes, geometries, and models is the subject of a dedicated review [@Cremers2019].
 
-### Reaction-, diffusion- and recombination-limited growth {#sec-recombination}
+### Reaction-, diffusion-, and recombination-limited growth {#sec-recombination}
 
 Inside a narrow feature, molecules collide with the walls far more often than with each other (the Knudsen regime). They advance by bouncing from wall to wall, and at each collision they react with some probability. Three regimes can be considered:
 
@@ -530,9 +530,9 @@ Rough dose to coat the whole channel: **${pen.need.toExponential(1)}** impingeme
 
 ### Gap fill: seams and voids
 
-Many applications do not just coat a trench; they fill it. A perfectly conformal process fills a trench from both sidewalls at the same rate, so the two growth fronts meet on the centreline and leave a **seam**: a plane where two film surfaces have grown into each other. A seam can be a weak point for later etching, polishing or electrical performance.
+Many applications do not just coat a trench; they fill it. A perfectly conformal process fills a trench from both sidewalls at the same rate, so the two growth fronts meet on the centreline and leave a **seam**: a plane where two film surfaces have grown into each other. A seam can be a weak point for later etching, polishing, or electrical performance.
 
-Loss of conformality can make things worse. If growth is even slightly faster near the opening than deeper down the feature (a "bread-loaf" profile, from sub-saturation, diffusion limitation or radical recombination), the opening closes before the feature is filled. This premature **pinch-off** traps a **void** below it [@Talukdar2019]. A trench that is wider at the bottom than at the top (a re-entrant profile) can pinch off even with a perfectly conformal process.
+Loss of conformality can make things worse. If growth is even slightly faster near the opening than deeper down the feature (a "bread-loaf" profile, from sub-saturation, diffusion limitation, or radical recombination), the opening closes before the feature is filled. This premature **pinch-off** traps a **void** below it [@Talukdar2019]. A trench that is wider at the bottom than at the top (a re-entrant profile) can pinch off even with a perfectly conformal process.
 
 Gap fill therefore requires something different from conformality: growth that is *slower* at the top than at the bottom. One way to get it is a growth inhibitor that reaches the top of the feature more easily than the bottom, so it suppresses growth near the opening and lets the bottom fill first. This approach eliminated pinch-off in deep trenches filled by CVD [@Talukdar2019]. The same idea, using inhibitors that are themselves self-limiting, links gap fill to area-selective deposition. Alternating deposition with a short etch that removes more material near the opening than inside is another route.
 
@@ -542,11 +542,11 @@ A new ALD recipe can be developed in a fairly standard order. The ten steps belo
 
 | Step | What to establish | Watch out for | In this resource |
 |:---|:---|:---|:---|
-| 1. Reactant selection | A precursor and co-reactant that supply the right elements, react with each other's surface groups, and are volatile, thermally stable, available and safe | How the precursor will be delivered in *your* reactor | @sec-precursors, @sec-second-precursors, @sec-thermolysis |
+| 1. Reactant selection | A precursor and co-reactant that supply the right elements, react with each other's surface groups, and are volatile, thermally stable, available, and safe | How the precursor will be delivered in *your* reactor | @sec-precursors, @sec-second-precursors, @sec-thermolysis |
 | 2. Composition | The film contains what it should (XPS, RBS; refractive index or conductivity as quick checks) | If it is far from desired, go back to step 1 rather than tuning the process | @sec-process-alumina to @sec-process-sno2 |
 | 3. Thickness control | Linear growth: GPC from the slope of thickness against cycles, using films thicker than about 15 nm | Nucleation effects in the first cycles distort a GPC | @sec-gpc, @sec-growth-modes |
 | 4. Saturation | A plateau for each dose and each purge, varied one at a time with the others held at a long exposure; include a zero-dose point | Condensation, decomposition, impurities from short co-reactant doses, CVD from short purges, soft saturation | @sec-saturation-curve, @sec-conformality |
-| 5. Properties | The optical, electrical and structural properties the application needs | Properties rely on composition, so check that first | — |
+| 5. Properties | The optical, electrical, and structural properties the application needs | Properties rely on composition, so check that first | — |
 | 6. Temperature | Saturation across a range of temperatures, not just at one | The sample may be cooler than the setpoint; condensation and decomposition at the extremes | @sec-ald-window |
 | 7. Uniformity | A thickness map over the largest substrate possible | A small coupon can hide non-uniform dosing | @sec-conformality |
 | 8. Conformality | Thickness, and if possible, composition along trenches or LHAR structures of known aspect ratio | Often skipped | @sec-recombination |
@@ -595,7 +595,7 @@ The lesson from TiN: when the oxidation state changes between precursor and film
 Copper shows the three ways a metal can be reduced at a surface [@Barry2022]:
 
 1. **Simple reduction.** CuCl saturates a copper surface as a chloride layer, and zinc vapour (zinc melts at 420 °C and is volatile enough at about 435 °C) removes the chlorides and reduces the copper: 2 ‖–CuCl + Zn → 2 ‖–Cu + ZnCl~2~.
-2. **Comproportionation, ligand exchange and reductive elimination.** Cu(dmae)~2~ (dmae = dimethylaminoethoxide) loses one ligand to the copper surface, and the Cu(II) adatom comproportionates with a surface Cu(0) to give two Cu(I) centres. Diethylzinc then exchanges the remaining dmae for ethyl groups, and two surface Cu–Et groups reductively eliminate butane, leaving Cu(0). With H~2~ instead of ZnEt~2~, the surface Cu(dmae) forms a copper hydride that reductively eliminates H~2~.
+2. **Comproportionation, ligand exchange, and reductive elimination.** Cu(dmae)~2~ (dmae = dimethylaminoethoxide) loses one ligand to the copper surface, and the Cu(II) adatom comproportionates with a surface Cu(0) to give two Cu(I) centres. Diethylzinc then exchanges the remaining dmae for ethyl groups, and two surface Cu–Et groups reductively eliminate butane, leaving Cu(0). With H~2~ instead of ZnEt~2~, the surface Cu(dmae) forms a copper hydride that reductively eliminates H~2~.
 3. **β-hydrogen elimination.** If the surface is hot enough, Cu(dmae) eliminates a β-hydrogen by itself, forming a hydride that reductively eliminates with the ligand to form dimethylaminoethanol. Since this then becomes a continual surface chemistry, Cu(dmae)~2~ gives ALD at low temperature and CVD at higher temperature (@sec-migratory-insertion).
 
 Two design rules can be taken away from this example. A precursor should not be designed with two ligands that could reductively eliminate from it, because it would then decompose continuously; the elimination has to be set up by a co-reactant *after* chemisorption. Secondly, Cu(I) precursors must resist disproportionation, 2 CuL → Cu^0^ + CuL~2~, as this can occur in the gas phase at elevated temperature. Nitrogen-based ligands suppress this pathway; Cu(I) β-diketonates are good CVD precursors (and poor ALD precursors) because they permit this to occur at the surface [@Barry2022].
@@ -604,7 +604,7 @@ Two design rules can be taken away from this example. A precursor should not be 
 
 Me~3~AuPMe~3~ **dissociates** on a gold surface, putting an AuMe~3~ fragment on one surface site and a PMe~3~ ligand on another [@Barry2022] (@sec-assoc-dissoc). The phosphine binds strongly, so it both blocks the surface (promoting self-limiting behaviour) and potentially adds a phosphorus impurity to the film. The three ALD processes using Me~3~AuPMe~3~ for gold differ in how they deal with it:
 
-- **O~2~ plasma, then water.** The plasma combusts the ligands to CO, CO~2~, water and P~2~O~5~. The P~2~O~5~ stays in the film unless a water pulse converts it to volatile phosphoric acid, so a three-step cycle is needed for pure gold [@Griffiths2016].
+- **O~2~ plasma, then water.** The plasma combusts the ligands to CO, CO~2~, water, and P~2~O~5~. The P~2~O~5~ stays in the film unless a water pulse converts it to volatile phosphoric acid, so a three-step cycle is needed for pure gold [@Griffiths2016].
 - **Ozone** also works as the oxidizing step, and the P~2~O~5~ still needs to be removed [@Barry2022].
 - **H~2~ plasma.** Hydrogen removes the methyls as methane and breaks the phosphine down to methane and smaller phosphines, giving purer films [@Barry2022; @VanDaele2019].
 
@@ -638,7 +638,7 @@ where Γ~A~ and Γ~B~ are the metal atoms per area per cycle for the two process
 ALD's strengths come from self-limiting behaviour, and so do most of its limitations.
 
 - **Speed.** A GPC of about 1 Å and a cycle time of a few seconds give roughly 100 nm per hour (Simulation 3.2). ALD is beneficial when films are thin, structures are three-dimensional, or many wafers need to be coated at once in a batch reactor.
-- **Chemistry.** Every film needs a precursor that is volatile, thermally stable and self-limiting, and a co-reactant that completes the reaction (@sec-precursors). For many elements, and for many oxidation states, such a pair does not yet exist. Electropositive metals that need strong reducing agents are a persistent gap in process chemistry.
+- **Chemistry.** Every film needs a precursor that is volatile, thermally stable, and self-limiting, and a co-reactant that completes the reaction (@sec-precursors). For many elements, and for many oxidation states, such a pair does not yet exist. Electropositive metals that need strong reducing agents are a persistent gap in process chemistry.
 - **Impurities.** Ligands that are not removed completely leave impurities in the film. Lower temperatures make this worse, which is part of the reason plasma processes are used for high-purity applications (@sec-thermal-peald).
 - **Nucleation.** Growth delays and island growth on unfavourable substrates can make thin films discontinuous and rough (@sec-growth-delay). The same effect can be the basis of inherent area-selective deposition, so whether it is a limitation depends on the application.
 - **Conformality has limits.** Exposure requirements scale roughly with the square of the aspect ratio, and plasma processes add recombination losses (@sec-recombination) to this condition. Very deep structures can require cycle times and precursor use that are impractical.
@@ -718,6 +718,6 @@ An SrTiO~3~ recipe uses one SrO cycle for every TiO~2~ cycle, but the film is st
 - @Puurunen2005: the definitive case study of TMA/H~2~O surface chemistry and of GPC-limiting factors.
 - @Johnson2014: a short, accessible review from fundamentals to applications.
 - @Profijt2011: plasma-assisted ALD, from plasma species to reactor configurations.
-- @Cremers2019: conformality, its measurement and its modelling.
+- @Cremers2019: conformality, its measurement, and its modelling.
 - @Vos2019: a practical guide to developing ALD recipes.
 - Chapter 7 of @Barry2022: the worked mechanisms in @sec-ald-processes, in more depth.

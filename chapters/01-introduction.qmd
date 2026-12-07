@@ -6,12 +6,12 @@ title: "Introduction to Atomic Layer Processing"
 ## Learning outcomes
 After this chapter you should be able to:
 
-1. Describe the four atomic layer processes covered in this resource (ALD, MLD, ALE and ASD) and explain how each alters a surface in one cycle.
+1. Describe the four atomic layer processes covered in this resource (ALD, MLD, ALE, and ASD) and explain how each alters a surface in one cycle.
 2. Use the core vocabulary of the field: precursor, adsorption, surface vs. substrate, monolayer, self-limiting, and layer.
 3. Describe the two independent origins of ALD: molecular layering in the Soviet Union and atomic layer epitaxy in Finland.
 4. Explain why the technique's first industrial use was in displays, and how it was adopted into semiconductor manufacturing.
 5. Explain why some of the field's terminology ("epitaxy", "atomic layer") is historically rooted rather than physically accurate.
-6. Trace how MLD, ALE and ASD grew out of, or alongside, ALD, and how the four processes now work together.
+6. Trace how MLD, ALE, and ASD grew out of, or alongside, ALD, and how the four processes now work together.
 :::
 
 ## What is atomic layer processing? {#sec-what-is-alp}
@@ -29,11 +29,11 @@ This resource covers four processes that apply pulsed delivery in different ways
 
 : The four atomic layer processes covered in this resource. {#tbl-four-processes}
 
-The concepts all four share (saturation, ligands, precursors, thermolysis, surface mechanisms and nucleation) are shown in Chapter 2. ALD is the oldest and best understood of the four, so most of the examples there come from ALD and MLD; ALE and ASD are treated as variations on this surface chemistry.
+The concepts all four share (saturation, ligands, precursors, thermolysis, surface mechanisms, and nucleation) are shown in Chapter 2. ALD is the oldest and best understood of the four, so most of the examples there come from ALD and MLD; ALE and ASD are treated as variations on this surface chemistry.
 
 ### ALD is not just slow CVD
 
-ALD is often described as a kind of chemical vapour deposition (CVD), and the hardware is similar: valves, a heated reactor, a substrate holder and a pump. The chemistry is different, though [@Barry2022]. In CVD, the reactants are present together in the gas phase. They can react in the gas phase, at the surface, or anywhere in between, and gas-phase reactions are often useful. In ideal ALD, the precursors never meet in the gas phase, and the film forms only through reactions at the surface. There are two main consequences of this. A single-source precursor, which carries every element of the film and decomposes to deposit it, does not work well in the model of ALD, because nothing would pause the growth. Also, the precursors in a two-precursor cycle will react stoichiometrically at the surface, such that all the ligands from both are removed by the end of the cycle [@Barry2022].
+ALD is often described as a kind of chemical vapour deposition (CVD), and the hardware is similar: valves, a heated reactor, a substrate holder, and a pump. The chemistry is different, though [@Barry2022]. In CVD, the reactants are present together in the gas phase. They can react in the gas phase, at the surface, or anywhere in between, and gas-phase reactions are often useful. In ideal ALD, the precursors never meet in the gas phase, and the film forms only through reactions at the surface. There are two main consequences of this. A single-source precursor, which carries every element of the film and decomposes to deposit it, does not work well in the model of ALD, because nothing would pause the growth. Also, the precursors in a two-precursor cycle will react stoichiometrically at the surface, such that all the ligands from both are removed by the end of the cycle [@Barry2022].
 
 The comparison below shows the four processes side by side. Step through one cycle to see how the same sequence of dosing and purging can alter the surface.
 
@@ -125,7 +125,7 @@ html`<table class="table" style="font-size: 0.95rem;">
 ```
 
 ::: {.assumptions}
-**Assumptions.** This is a cartoon, not a model. Each panel shows one cycle; sizes, coverages and per-cycle amounts are not to scale. Real ALD cycles deposit less than a monolayer (@sec-steric), real ALE often needs ion energy or temperature to be tuned for the removal step to be self-limiting, and real ASD loses selectivity as nuclei form on the non-growth surface.
+**Assumptions.** This is a cartoon, not a model. Each panel shows one cycle; sizes, coverages, and per-cycle amounts are not to scale. Real ALD cycles deposit less than a monolayer (@sec-steric), real ALE often needs ion energy or temperature to be tuned for the removal step to be self-limiting, and real ASD loses selectivity as nuclei form on the non-growth surface.
 :::
 :::
 
@@ -143,7 +143,7 @@ Substrate and surface
 : The *substrate* is the material on which deposition starts, a term borrowed from microelectronics. Once the substrate is covered, the process continues on the growing film, which is the *surface*. The precursor and the surface together make up the thermodynamic system, so when the surface changes from substrate to film, the chemistry can change too [@Barry2022]. This is a core concept for nucleation effects discussed in @sec-surfaces, and of area-selective deposition.
 
 Monolayer
-: A layer of adsorbed species after which the surface will not accept any more adsorption. It does not have to be densely packed: the size of the precursor, the number of reactive sites and the surface roughness all limit this [@Barry2022].
+: A layer of adsorbed species after which the surface will not accept any more adsorption. It does not have to be densely packed: the size of the precursor, the number of reactive sites, and the surface roughness all limit this [@Barry2022].
 
 Self-limiting
 : The defining property of an atomic layer process. Once a monolayer forms, adsorption stops, and the layer stays in place until the next reaction. The monolayer need not be thermodynamically stable; it is enough that it is kinetically stable, i.e. that it lasts long enough for the next step to be executed [@Barry2022].
@@ -224,7 +224,7 @@ A turning point came in 1999, when ASM International (Netherlands) bought Microc
 
 ### The ALD community
 
-The community first met in Finland: a symposium on atomic layer epitaxy was held in Espoo in 1984, followed by four international ALE symposia between 1990 and 1996, in Finland, the USA, Japan, and Austria [@AtomicLimits2024]. The first AVS conference on ALD was held in Monterey, California, in 2001, chaired by Steven George; the second was held in Seoul in 2002 [@Parsons2013]. Since then the meeting has run every year, rotating between the United States, Europe and Asia, and since 2015 it has been held jointly with the International Atomic Layer Etching Workshop [@AtomicLimits2024]. The 2020 and 2021 meetings were virtual due to COVID, and the 2024 meeting in Helsinki marked 50 years since the first ALE patent [@AtomicLimits2024]. Suntola received the Millennium Technology Prize for ALD in 2018.
+The community first met in Finland: a symposium on atomic layer epitaxy was held in Espoo in 1984, followed by four international ALE symposia between 1990 and 1996, in Finland, the USA, Japan, and Austria [@AtomicLimits2024]. The first AVS conference on ALD was held in Monterey, California, in 2001, chaired by Steven George; the second was held in Seoul in 2002 [@Parsons2013]. Since then the meeting has run every year, rotating between the United States, Europe, and Asia, and since 2015 it has been held jointly with the International Atomic Layer Etching Workshop [@AtomicLimits2024]. The 2020 and 2021 meetings were virtual due to COVID, and the 2024 meeting in Helsinki marked 50 years since the first ALE patent [@AtomicLimits2024]. Suntola received the Millennium Technology Prize for ALD in 2018.
 
 The map below includes every in-person meeting in the series; choose the radio buttons to distinguish the clusters.
 
@@ -478,7 +478,7 @@ The term "molecular layer deposition" and the first experiments with organic mol
 
 ### The hybrid turn
 
-In 2008, the George group at the University of Colorado reported "alucone" films grown from trimethylaluminum and ethylene glycol [@Dameron2008]. Alucones, and the related zincones, titanicones and other "metalcones", use the familiar ALD metal precursors with diols and other bifunctional organics as the second precursor. Because the chemistry is shared, ALD and MLD cycles can be mixed in one process to make nanolaminates and alloys with tunable properties [@Sundberg2014]. MLD processes are covered in Chapter 4 (@sec-mld-processes).
+In 2008, the George group at the University of Colorado reported "alucone" films grown from trimethylaluminum and ethylene glycol [@Dameron2008]. Alucones, and the related zincones, titanicones, and other "metalcones", use the familiar ALD metal precursors with diols and other bifunctional organics as the second precursor. Because the chemistry is shared, ALD and MLD cycles can be mixed in one process to make nanolaminates and alloys with tunable properties [@Sundberg2014]. MLD processes are covered in Chapter 4 (@sec-mld-processes).
 
 ### A different failure mode
 

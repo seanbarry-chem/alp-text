@@ -7,14 +7,14 @@ title: "Molecular Layer Deposition"
 After this chapter you should be able to:
 
 1. Define MLD, and tell a purely organic MLD process from a hybrid (metalcone) process.
-2. Explain why a bifunctional organic precursor can react twice with a surface, and name the three design strategies that prevent it: rigid backbones, heterobifunctional precursors and ring-opening or ABC sequences.
+2. Explain why a bifunctional organic precursor can react twice with a surface, and name the three design strategies that prevent it: rigid backbones, heterobifunctional precursors, and ring-opening or ABC sequences.
 3. Explain why the GPC of many MLD processes falls as the temperature rises, and why purge times in MLD are often far longer than in ALD.
 4. Use QCM mass gains from the two half-cycles to tell single reactions from double reactions.
-5. Walk through the surface chemistry of five MLD processes: alucone, M(TCNE)~x~, Alq~3~, poly(*p*-phenylene terephthalamide) ("Kevlar") and PEDOT.
+5. Walk through the surface chemistry of five MLD processes: alucone, M(TCNE)~x~, Alq~3~, poly(*p*-phenylene terephthalamide) ("Kevlar"), and PEDOT.
 6. Explain how metalcone films work as lithography resists, and why a less cross-linked film can pattern better.
 :::
 
-MLD follows a similar process to ALD: two or more precursors are dosed one at a time, each reaction self-limits, and the film grows by a fixed thickness in each cycle. What is different from ALD is the size and the chemistry of what is added. At least one precursor is an organic molecule, so each cycle adds a molecular fragment rather than a fraction of a monolayer of an inorganic solid. The training, the vocabulary and often the reactor carry over directly from ALD [@Barry2022].
+MLD follows a similar process to ALD: two or more precursors are dosed one at a time, each reaction self-limits, and the film grows by a fixed thickness in each cycle. What is different from ALD is the size and the chemistry of what is added. At least one precursor is an organic molecule, so each cycle adds a molecular fragment rather than a fraction of a monolayer of an inorganic solid. The training, the vocabulary, and often the reactor carry over directly from ALD [@Barry2022].
 
 ::: {.callout-note appearance="simple"}
 ## Where the fundamentals are
@@ -35,7 +35,7 @@ MLD processes fall into two families [@Sundberg2014; @George2009]:
 - **Organic MLD.** Both precursors are organic, and the film is an organic polymer. The first MLD films, the polyimides of @Yoshimura1991, were made this way, and so are polyamides such as nylon and poly(*p*-phenylene terephthalamide) (@sec-mld-kevlar). The chemistry is a step-growth polymerization split into two half-reactions.
 - **Hybrid MLD.** One precursor is a typical ALD metal precursor and the other is an organic linker. The films are inorganic–organic hybrids. With diols as the linker they are called **metalcones**: alucone from aluminum, zincone from zinc, titanicone from titanium, and so on [@Dameron2008; @Sundberg2014]. Steven George, whose group introduced alucone, coined the name [@Barry2022].
 
-The organic part does not have to be a simple diol. Carboxylic acids, amines, aromatic rings, epoxides and redox-active monomers have all been used, and the reactions they take part in go well beyond Brønsted acid–base chemistry. Ring-opening, ligand exchange, coordination and oxidative coupling all appear in @sec-mld-processes.
+The organic part does not have to be a simple diol. Carboxylic acids, amines, aromatic rings, epoxides, and redox-active monomers have all been used, and the reactions they take part in go well beyond Brønsted acid–base chemistry. Ring-opening, ligand exchange, coordination, and oxidative coupling all appear in @sec-mld-processes.
 
 Two practical differences from ALD can be seen when using the larger, organic precursors:
 
@@ -93,7 +93,7 @@ There are three ways to design the problem out:
 
 1. **Stiffen the backbone.** An aromatic ring or a C=C double bond holds the two reactive ends apart, so the molecule cannot bend back to the surface. The *para*-phenylene monomers of Kevlar (@sec-mld-kevlar) and the double bond of tetracyanoethylene (@sec-mld-tcne) work this way [@Barry2022].
 2. **Make the two ends chemically different.** A **heterobifunctional** precursor carries two different groups, only one of which reacts with the current surface. Glycidol, with a hydroxyl and an epoxide, is an example (@sec-mld-alucone): the hydroxyl reacts in the organic pulse, and the epoxide reacts only in the next metal pulse [@Lee2011].
-3. **Split the cycle into more steps.** An **ABC process** uses three precursors so that no single step needs a homobifunctional molecule. TMA, ethanolamine and maleic anhydride is a well-known example. The hydroxyl end of ethanolamine reacts with surface Al–CH~3~ and leaves an amine; the amine opens the anhydride ring and leaves a carboxylic acid; the acid reacts with the next TMA [@Yoon2009]. Each step uses a molecule whose two ends cannot both react with the surface it meets.
+3. **Split the cycle into more steps.** An **ABC process** uses three precursors so that no single step needs a homobifunctional molecule. TMA, ethanolamine, and maleic anhydride is a well-known example. The hydroxyl end of ethanolamine reacts with surface Al–CH~3~ and leaves an amine; the amine opens the anhydride ring and leaves a carboxylic acid; the acid reacts with the next TMA [@Yoon2009]. Each step uses a molecule whose two ends cannot both react with the surface it meets.
 
 Branching helps too. TMA is trifunctional, so an aluminum centre that bonds through one oxygen still carries two methyl groups. A triol such as glycerol cross-links the film more than a diol does and leaves spare hydroxyls behind, which can replace sites lost to double reactions [@Sundberg2014]. Simulation 4.1 includes this as a way to regenerate surface sites. Cross-linking is not always what you want, though: in metalcone lithography resists, highly networked film was worse for patterning (@sec-mld-resists).
 
@@ -248,7 +248,7 @@ mldRun = {
 - Watch the QCM mass ratio. It rises above the all-single value as double reactions take over, which is the basis of the measurement in @sec-mld-qcm.
 
 ::: {.assumptions}
-**Assumptions.** A 40 × 40 square lattice with periodic edges; each cell is one reactive group, and a double reaction needs a reactive nearest neighbour. Every reactive site reacts in every half-cycle (both steps are saturated), and the double-reaction probability is the same for every linker that has a reactive neighbour. The probabilities in the presets are illustrative, not measured values. Regeneration is the probability that the metal precursor on a reactive site also creates a reactive group on one neighbouring site that has none; it stands in for the second and third methyl groups of TMA, or for a trifunctional linker. New sites are only ever created next to existing ones. GPC is taken as proportional to the number of fragments added, scaled so that a perfect cycle on a full surface gives the ideal GPC. In the organic step each cell is one Al–CH~3~ group. The QCM ratio assumes TMA binds through one oxygen and so supplies two methyl groups (+56 g mol^−1^ per TMA, 28 per cell), and that a linker of molar mass *M* adds *M* − 16 (single) or *M* − 32 (double, using two cells), as in @sec-mld-qcm; infiltration, desorption, steric crowding and three-dimensional growth are ignored.
+**Assumptions.** A 40 × 40 square lattice with periodic edges; each cell is one reactive group, and a double reaction needs a reactive nearest neighbour. Every reactive site reacts in every half-cycle (both steps are saturated), and the double-reaction probability is the same for every linker that has a reactive neighbour. The probabilities in the presets are illustrative, not measured values. Regeneration is the probability that the metal precursor on a reactive site also creates a reactive group on one neighbouring site that has none; it stands in for the second and third methyl groups of TMA, or for a trifunctional linker. New sites are only ever created next to existing ones. GPC is taken as proportional to the number of fragments added, scaled so that a perfect cycle on a full surface gives the ideal GPC. In the organic step each cell is one Al–CH~3~ group. The QCM ratio assumes TMA binds through one oxygen and so supplies two methyl groups (+56 g mol^−1^ per TMA, 28 per cell), and that a linker of molar mass *M* adds *M* − 16 (single) or *M* − 32 (double, using two cells), as in @sec-mld-qcm; infiltration, desorption, steric crowding, and three-dimensional growth are ignored.
 :::
 :::
 
@@ -269,7 +269,7 @@ In a well-behaved ALD process, the GPC is roughly constant across the window (@s
 
 A tenfold drop in GPC over 90 °C, as for alucone, does not show the high-temperature edge of an ALD window. Several causes contribute, and more than one usually operates at once:
 
-- **Weakly bound intermediates.** Many organic precursors are first physisorbed to the surface by hydrogen bonds, π-stacking or other weak interactions before (or instead of) chemisorbing. These states have low adsorption energies, so their surface lifetime falls steeply with temperature (@sec-ka-kd). The Alq~3~ and PEDOT processes in @sec-mld-processes are examples of low-temperature, physisorption-driven deposition [@Barry2022].
+- **Weakly bound intermediates.** Many organic precursors are first physisorbed to the surface by hydrogen bonds, π-stacking, or other weak interactions before (or instead of) chemisorbing. These states have low adsorption energies, so their surface lifetime falls steeply with temperature (@sec-ka-kd). The Alq~3~ and PEDOT processes in @sec-mld-processes are examples of low-temperature, physisorption-driven deposition [@Barry2022].
 - **Infiltration and outgassing.** Hybrid MLD films are not dense; alucone has a density of about 1.5 g cm^−3^ [@GeorgeYoon2008]. TMA can diffuse into the film during its pulse and diffuse out again slowly. If the purge is too short, the TMA that escapes during the next organic pulse reacts in the gas phase or at the surface as a CVD component to growth, and adds to the apparent GPC. For alucone at 150 °C, the GPC falls from about 3.6 Å with an 8 s purge to about 1.1 Å with a ~100 s TMA purge. Less TMA infiltrates at higher temperature and lower TMA pressure, which by itself makes the measured GPC fall with temperature [@Jain2021].
 - **Changes in reaction pathway.** At higher temperature, the balance between single and double reactions, or between surface reaction and desorption, can shift. The surface then carries fewer reactive groups into the next cycle.
 
@@ -424,7 +424,7 @@ Extreme-ultraviolet (EUV) lithography at 13.5 nm delivers a low photon flux to a
 
 The general picture for metalcone resists is therefore M–O–C bond cleavage, loss of volatile organic fragments, and densification into metal-oxide clusters that resist the developer [@Than2025]. Hafnicone could be resolved as 50 nm lines with a 100 nm pitch at a dose of about 400 µC cm^−2^ (50 keV), developed in 3 M HCl [@Shi2022].
 
-**Network density.** @Than2025 grew three alucone resists from TMA with linkers of different functionality: glycerol (three hydroxyls, the most cross-linked film, GPC about 5.1 Å), ethylene glycol (two hydroxyls, GPC about 2.5 Å), and a three-step cycle of TMA, methanol and ethylene glycol (GPC about 2.1 Å). Methanol has only one hydroxyl, so it capped aluminum sites and deliberately lowered the network density.
+**Network density.** @Than2025 grew three alucone resists from TMA with linkers of different functionality: glycerol (three hydroxyls, the most cross-linked film, GPC about 5.1 Å), ethylene glycol (two hydroxyls, GPC about 2.5 Å), and a three-step cycle of TMA, methanol, and ethylene glycol (GPC about 2.1 Å). Methanol has only one hydroxyl, so it capped aluminum sites and deliberately lowered the network density.
 
 | Film | Linker functionality | E-beam dose to clear (mC cm^−2^) | Contrast (γ) | Best half pitch (HCl developer) |
 |:---|:---|:---|:---|:---|
