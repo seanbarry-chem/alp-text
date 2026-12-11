@@ -20,7 +20,7 @@ Every chapter so far has assumed that a precursor reacts with whatever surface i
 ::: {.callout-note appearance="simple"}
 ## Where the fundamentals are
 - **Saturation kinetics and kinetic selectivity:** @sec-saturation-curve and Simulation 2.2, which already compares two surfaces with different rate constants.
-- **Nucleation and growth modes:** @sec-nucleation-energetics, @sec-growth-modes, and Simulation 2.14.
+- **Nucleation and growth modes:** @sec-nucleation-energetics, @sec-growth-modes, and Simulation 2.15.
 - **Ligand bonding, σ donation, and π back-bonding:** @sec-ligand-bonding. These describe how carbenes and isocyanides bind to metals.
 - **The chelate effect:** @sec-chelate, which explains why bidentate inhibitors adsorb better.
 - **Thermolysis:** @sec-thermolysis. Inhibitors must be volatile and stable, like any precursor.
