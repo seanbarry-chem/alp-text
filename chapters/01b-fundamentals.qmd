@@ -586,6 +586,8 @@ A ligand is a Lewis base: it donates electron density into an empty orbital on t
 
 The general classification scheme for this is Malcolm Green's Covalent Bond Classification (CBC), and we will consider a subset of that [@Green1995]. This is a model for counting electrons, but it has a practical consequence for ALD. When an **L** ligand dissociates, both fragments are neutral, and the metal-containing fragment can survive in the gas phase even if it is less stable. When an **X** ligand dissociates heterolytically, it leaves a cation, which has very low thermodynamic stability in the gas phase under reasonable conditions. So L ligands can complicate the gas-phase chemistry of a precursor much more than X ligands do [@Barry2022].
 
+The orbital picture behind σ donation, back-bonding, and the empty p orbital of TMA is built step by step in @sec-mo-recipe and the rest of the appendix on MO diagrams.
+
 ##### Why is methyl a ligand?
 
 Consider trimethylaluminum. Each methyl is an **X** ligand whose conjugate acid is methane. Deprotonating methane (CH~4~ → CH~3~^−^ + H^+^) costs about 440 kJ mol^−1^, which is not very different from the H–Cl bond strength (428 kJ mol^−1^) [@Barry2022]. Yet HCl is a strong acid and methane is not. The difference is electronegativity, not bond strength: carbon (2.55) and hydrogen (2.20) share the bonding pair almost evenly, while chlorine (3.16) pulls it towards itself and releases H^+^ easily [@Barry2022]. Bond polarity, not just bond strength, influences why a bond breaks. We use this idea again below.

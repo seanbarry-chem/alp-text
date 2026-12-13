@@ -1,0 +1,783 @@
+---
+title: "Building Molecular Orbital Diagrams"
+---
+
+::: {.callout-tip appearance="simple"}
+## Learning outcomes
+After this appendix you should be able to:
+
+1. Follow a general recipe to build a qualitative molecular orbital (MO) diagram for a molecule with a central atom.
+2. Build symmetry-adapted linear combinations (SALCs) by assembling fragments whose orbitals you already know.
+3. Use the projection operator to generate SALCs, including degenerate sets.
+4. Decide which orbitals interact by symmetry, energy, and overlap, and predict which MOs are bonding, nonbonding, and antibonding.
+5. Build the MO diagrams of water (C~2v~) and a σ-only octahedral complex (O~h~), and explain the origin of Δ~o~.
+6. Use an MO argument to explain why monomeric trimethylaluminum is a Lewis acid.
+:::
+
+Much of the chemistry in this resource rests on orbital arguments: the empty p orbital that makes TMA a Lewis acid (@sec-hydroxyl-reaction), σ donation and back-bonding (@sec-ligand-bonding), and the frontier orbitals that decide which ligand leaves a precursor first. This appendix shows how to build the qualitative MO diagrams behind those arguments.
+
+There are two complementary ways to find the orbital combinations that go into an MO diagram. The **fragment molecular orbital** (FMO) approach builds a molecule from pieces whose orbitals are already known, and it is the quickest route to physical intuition. The **projection operator** is an algebraic method that generates the same combinations from the character table, and it is the safer route when a structure has degenerate orbitals or when intuition runs out. In practice, chemists use both: fragments to guess, projection operators to check.
+
+::: {.callout-note appearance="simple"}
+## What you need first
+This appendix assumes that you can assign a point group and read a character table. If you need a refresher, the symmetry chapters of @Miessler2014 or @Cotton1990 cover both. Character tables for the point groups used here (C~2v~, T~d~, D~3h~, and O~h~) are in any inorganic chemistry textbook.
+:::
+
+## The general recipe {#sec-mo-recipe}
+
+Every qualitative MO diagram for a molecule with a central atom follows the same steps:
+
+1. **Find the point group** and set up axes. By convention, *z* is the principal rotation axis.
+2. **Choose a basis.** Use the valence atomic orbitals (AOs) of the central atom and, for each outer atom, the orbitals that point at the central atom (σ orbitals). π orbitals can be added later as a separate set.
+3. **Find the reducible representation** (Γ) of the outer-atom orbitals. For each class of symmetry operations, count the outer-atom orbitals that do not move. That count is the character of Γ for that class.
+4. **Reduce Γ** to its irreducible representations with the reduction formula,
+
+    $$
+    n_i = \frac{1}{h}\sum_{R} g_R\,\chi_i(R)\,\chi_\Gamma(R),
+    $$ {#eq-reduction}
+
+    where *n*~*i*~ is the number of times irreducible representation *i* appears, *h* is the order of the group, *g*~*R*~ is the number of operations in class *R*, and *χ*~*i*~(*R*) and *χ*~Γ~(*R*) are the characters of the irreducible and reducible representations. The total of the *n*~*i*~, counting degeneracy, must equal the number of basis orbitals.
+5. **Assign the central-atom AOs** to irreducible representations by reading the right-hand columns of the character table: s is always totally symmetric, p~*x*~, p~*y*~, and p~*z*~ transform as *x*, *y*, and *z*, and the d orbitals transform as the matching quadratic functions.
+6. **Build the SALCs** of the outer-atom orbitals, either from fragments (@sec-fmo) or with the projection operator (@sec-projection).
+7. **Combine orbitals of the same symmetry.** A central-atom AO and a SALC of the same symmetry form a bonding and an antibonding MO. An orbital with no partner of its symmetry is nonbonding.
+8. **Add the electrons** and check the count: the number of MOs must equal the number of orbitals you started with.
+
+Step 7 hides a judgement about energy. Orbitals of the same symmetry interact strongly only if they are also close in energy and overlap well in space. A useful rule of thumb is that two orbitals more than about 12 eV apart interact only weakly, and the deeper orbital is then treated as nonbonding. The resulting MO takes on the character of whichever parent orbital is closer to it in energy, and lower orbital energy goes with higher electronegativity, so bonding MOs sit mostly on the more electronegative atom.
+
+## Fragment molecular orbitals {#sec-fmo}
+
+### The idea {#sec-fmo-idea}
+
+A large molecule can be broken into pieces whose MOs are already known. The MOs of the whole molecule are then built by letting the fragment orbitals interact. Roald Hoffmann used this approach to build a library of orbitals for organic and organometallic fragments, which led to the isolobal analogy linking the two fields [@Hoffmann1982]. The same rules govern a two-atom molecule and a pair of large fragments:
+
+- **Only orbitals of the same symmetry interact.** If one fragment orbital is symmetric and the other is antisymmetric with respect to an operation that both fragments share, their overlap is exactly zero.
+- **Interaction falls off with energy separation.** For two orbitals of similar overlap, the stabilization of the bonding MO shrinks as the gap between the parent orbitals grows.
+- **Antibonding orbitals are pushed up more than bonding orbitals are pushed down.** This is a consequence of overlap, and it is why filling both the bonding and the antibonding MO of a pair is net repulsive (as in He~2~).
+- **More nodes means higher energy.** Moving up an MO diagram, the orbitals go from bonding (no nodes between atoms) to nonbonding to antibonding (nodes between every pair of neighbouring atoms).
+- **Orbitals in equals orbitals out.**
+
+Whether a fragment orbital was bonding or antibonding in the fragment does not matter. The σ\* orbital of an H~2~ fragment is just an orbital with a particular symmetry, and it can become bonding, nonbonding, or antibonding in the larger molecule.
+
+Simulation A.1 shows the basic event of every MO diagram: two orbitals of the same symmetry interacting.
+
+::: {.sim-box}
+[Simulation A.1: Two-orbital interaction]{.sim-title}
+
+```{ojs}
+//| echo: false
+viewof twoEA = Inputs.range([-35, -5], {step: 0.1, value: -15.9, label: "Energy of orbital A (eV)"})
+viewof twoEB = Inputs.range([-35, -5], {step: 0.1, value: -13.6, label: "Energy of orbital B (eV)"})
+viewof twoS = Inputs.range([0, 0.6], {step: 0.01, value: 0.3, label: "Overlap integral, S"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const blocks = [{sym: "σ", deg: 1, basis: [{side: "L", g: 0}, {side: "R", g: 0}],
+    H: [twoEA, twoEB], S: [[1, twoS], [twoS, 1]]}];
+  const res = moLib.solveBlocks(blocks, {electrons: 2});
+  const [b, a] = res.mos;
+  const lo = Math.min(twoEA, twoEB), hi = Math.max(twoEA, twoEB);
+  const gap = hi - lo;
+  const pctB = Math.round(100 * b.pop[0]), pctA = Math.round(100 * a.pop[0]);
+  const fig = moLib.draw({
+    left: [{label: "A", E: twoEA, comps: ["σ"]}],
+    right: [{label: "B", E: twoEB, comps: ["σ"]}],
+    mos: res.mos.map((m, i) => ({...m, name: i === 0 ? "bonding" : "antibonding", plain: true})),
+    height: 360, leftTitle: "Orbital A", rightTitle: "Orbital B"
+  });
+  const note = twoS === 0
+    ? "With S = 0 the orbitals do not interact: both stay where they started, as nonbonding orbitals."
+    : `The bonding MO is ${(lo - b.E).toFixed(2)} eV below the lower orbital; the antibonding MO is ${(a.E - hi).toFixed(2)} eV above the upper orbital. The bonding MO is ${pctB}% orbital A; the antibonding MO is ${pctA}% orbital A.`;
+  const rule = gap > 12
+    ? ` The gap is ${gap.toFixed(1)} eV, more than the 12 eV rule of thumb: the interaction is weak and both MOs look like their parent orbitals.`
+    : ` The gap is ${gap.toFixed(1)} eV, within the 12 eV rule of thumb.`;
+  return html`<div>${fig}<p style="margin-top:0.5rem">${note}${twoS === 0 ? "" : rule}</p></div>`;
+}
+```
+
+::: {.assumptions}
+Model: a two-orbital extended-Hückel-type calculation with the Wolfsberg–Helmholz approximation, *H*~AB~ = 1.75 *S* (*H*~AA~ + *H*~BB~)/2, solved with overlap included. Energies are illustrative, not fitted to any molecule. The defaults are the valence orbital ionization energies of O 2p and H 1s [@Miessler2014].
+:::
+:::
+
+Try these:
+
+- Set *S* to zero. The orbitals do not mix. This is what a symmetry mismatch does: it forces the overlap to zero no matter how close the energies are.
+- With equal energies, the bonding MO is stabilized less than the antibonding MO is destabilized.
+- Move orbital A down to about −32 eV (an O 2s orbital) and watch the interaction with H 1s fade.
+
+### Building up from small pieces {#sec-fmo-hydrogen}
+
+Small hydrogen clusters make the rules concrete.
+
+**Linear H~3~** can be built from an H~2~ fragment and an H atom placed between the two ends. The H atom's 1s orbital has the same symmetry as the σ orbital of the H~2~ fragment and the opposite symmetry to its σ\* orbital, so it interacts only with σ. The result is one bonding MO, one nonbonding MO (the old σ\*, which has a node at the central atom), and one antibonding MO, showing the general sequence of bonding, nonbonding, and antibonding with more nodes at each step. Because the two outer atoms are far apart, the σ and σ\* orbitals of the stretched fragment are close in energy to begin with.
+
+**Triangular H~3~** uses the same fragments, but now the outer atoms are close enough to overlap. The H atom again interacts only with σ, but the σ\* orbital of the fragment ends up with the same energy as one of the new MOs. The two orbitals have the same number of nodes, and the threefold symmetry makes them degenerate even though they do not look alike.
+
+**H~4~** can be built from two H~2~ fragments. Bonding fragment orbitals interact only with each other, and antibonding fragment orbitals only with each other. Square-planar H~4~ has a degenerate pair in the middle of its diagram, and stretching the square into a rectangle splits that pair: degeneracy is a consequence of symmetry, and lowering the symmetry removes it.
+
+**Methane** is the payoff. Tetrahedral H~4~, built from two H~2~ fragments set at right angles, gives one orbital with no nodes (a~1~) and three degenerate orbitals with one node each (t~2~). Each of these lines up with exactly one carbon AO: the a~1~ combination with C 2s, and each t~2~ combination with one C 2p orbital. Four bonding MOs hold the eight valence electrons. The same result comes from reducing Γ for four 1s orbitals in T~d~ (Γ = 4, 1, 0, 0, 2, which reduces to a~1~ + t~2~). Methane's photoelectron spectrum shows two valence ionization energies, not one, confirming that its four C–H bonding orbitals are not equivalent.
+
+### Rings and planar sets {#sec-point-down}
+
+When the outer orbitals lie on a regular polygon, the SALCs can be written down by inspection. One SALC has every orbital in phase. The others are found by adding nodal planes perpendicular to the ring, arranged symmetrically, one, then two, and so on, until there are as many SALCs as starting orbitals. This "point-down" method gives the π system of benzene, the SALCs of a square-planar complex, and the σ SALCs of any regular ring in a few minutes.
+
+### Fragments of transition-metal complexes {#sec-fmo-metal}
+
+The fragment approach is most powerful for organometallic compounds. An ML~*n*~ fragment can be seen as an octahedron with some ligands removed. Each missing ligand leaves behind a hybrid orbital pointing where the ligand used to be, just as removing hydrogen atoms from methane leaves the frontier orbitals of CH~3~, CH~2~, and CH. Fragments with frontier orbitals of similar number, symmetry, energy, shape, and occupancy are called *isolobal*. They tend to bond in similar ways [@Hoffmann1982]. This is a useful way to think about a precursor and the surface fragment it leaves behind after its first ligand exchange.
+
+## The projection operator {#sec-projection}
+
+The fragment approach relies on recognizing the right fragments. The projection operator does not. Applied to any one orbital in the basis, it returns the part of that orbital that belongs to a chosen irreducible representation, Γ~*i*~:
+
+$$
+\hat{P}^{\,i}\phi = \frac{l_i}{h}\sum_{R} \chi_i(R)\,\hat{R}\,\phi,
+$$ {#eq-projection}
+
+where the sum runs over every symmetry operation *R* individually (not by class), *l*~*i*~ is the dimension of Γ~*i*~, and $\hat{R}\phi$ is the orbital that *ϕ* is moved onto by *R* [@Cotton1990; @Vallance2024]. The prefactor only scales the result, so it can be dropped and the SALC normalized at the end.
+
+The procedure is:
+
+1. Number the outer-atom orbitals and pick one as the generating orbital, *ϕ*~1~.
+2. Write out every operation of the group. For each, record which orbital *ϕ*~1~ is carried onto.
+3. Multiply each entry by the character of Γ~*i*~ for that operation, and add.
+4. Normalize. Neglecting overlap between outer-atom orbitals, divide by the square root of the sum of the squared coefficients.
+5. If the result is zero, Γ~*i*~ does not occur in this basis. That is a useful check on the reduction.
+
+Two practical tips make this faster:
+
+- **Use a rotational subgroup.** For σ orbitals, the proper rotations already capture every distinct mixing, so O~h~ (48 operations) can be replaced by O (24 operations), and D~4h~ by D~4~ [@Nocera2024]. The g and u labels are put back at the end by matching each SALC to a central-atom orbital.
+- **Degenerate sets need more than one generator.** For a doubly or triply degenerate representation, a single generating orbital gives one member of the set. Apply the operator to a second orbital to get another member, and if the two are not orthogonal, take a linear combination of them that is. Often, the shape of the matching central-atom orbital tells you what the missing members must look like.
+
+Simulation A.2 carries out the projection operator for the two worked examples below. Choose a molecule, an irreducible representation, and a generating orbital. The table lists every operation, where it sends the generating orbital, and the character that multiplies it. The drawing shows the SALC that results: red lobes are positive, grey lobes are negative, and lobe size scales with the coefficient.
+
+::: {.sim-box}
+[Simulation A.2: The projection operator, step by step]{.sim-title}
+
+```{ojs}
+//| echo: false
+viewof projSys = Inputs.radio(["Water (C2v), H 1s", "Octahedral ML6 (O), ligand σ"], {value: "Water (C2v), H 1s", label: "Basis"})
+```
+
+```{ojs}
+//| echo: false
+projGroup = projSys.startsWith("Water") ? moLib.groupC2v() : moLib.groupO()
+viewof projIrrep = Inputs.select(projGroup.irreps.map(d => d.name), {label: "Irreducible representation", value: projGroup.irreps[projGroup.irreps.length > 4 ? 2 : 0].name})
+viewof projGen = Inputs.select(projGroup.orbitals, {label: "Generating orbital", value: projGroup.orbitals[projGroup.orbitals.length > 2 ? 4 : 0]})
+```
+
+```{ojs}
+//| echo: false
+{
+  const g = projGroup;
+  const ir = g.irreps.find(d => d.name === projIrrep);
+  const gi = g.orbitals.indexOf(projGen);
+  const coef = new Array(g.orbitals.length).fill(0);
+  const rows = g.ops.map(op => {
+    const to = op.perm[gi];
+    const chi = ir.chars[op.cls];
+    coef[to] += chi;
+    return {op: op.name, to: g.orbitals[to], chi};
+  });
+  const norm = Math.sqrt(coef.reduce((s, c) => s + c * c, 0));
+  const salc = moLib.salcString(coef, g.orbitals);
+  const normStr = norm === 0 ? "" : moLib.normString(coef, g.orbitals);
+  const fig = g.drawSalc(coef);
+  const tbl = `<table class="table table-sm" style="font-size:0.85rem;max-width:520px"><thead><tr><th>Operation, R</th><th>R ${projGen}</th><th>χ(R)</th><th>χ(R) · R ${projGen}</th></tr></thead><tbody>${
+    rows.map(r => `<tr><td>${r.op}</td><td>${r.to}</td><td>${r.chi}</td><td>${r.chi === 0 ? "0" : (r.chi === 1 ? "" : r.chi === -1 ? "−" : r.chi < 0 ? "−" + (-r.chi) : r.chi) + r.to}</td></tr>`).join("")
+  }</tbody></table>`;
+  const div = document.createElement("div");
+  div.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start">
+    <div style="max-height:360px;overflow-y:auto">${tbl}</div>
+    <div>${fig}</div></div>
+    <p style="margin-top:0.5rem"><b>Sum:</b> ${norm === 0 ? `0. ${ir.label} does not occur in this basis.` : salc}</p>
+    ${norm === 0 ? "" : `<p><b>Normalized SALC (${ir.label}):</b> ${normStr}</p>`}
+    ${g.note ? `<p class="assumptions">${g.note}</p>` : ""}`;
+  return div;
+}
+```
+
+::: {.assumptions}
+Normalization neglects overlap between outer-atom orbitals. For the octahedron, the projection is carried out in the rotational subgroup O; the O~h~ labels are A~1~ → a~1g~, E → e~g~, T~1~ → t~1u~, and T~2~ → t~2g~. Ligands σ~1~ and σ~2~ lie on +*x* and −*x*, σ~3~ and σ~4~ on +*y* and −*y*, and σ~5~ and σ~6~ on +*z* and −*z*.
+:::
+:::
+
+## Worked example: water {#sec-mo-water}
+
+**Steps 1 and 2.** Water belongs to C~2v~. Put the C~2~ axis along *z* and the molecule in the *xz* plane. The basis is the O 2s and 2p orbitals and the two H 1s orbitals, H~a~ and H~b~.
+
+**Steps 3 and 4.** Under E and σ~v~(*xz*), both H 1s orbitals stay put; under C~2~ and σ~v~′(*yz*), they swap. So Γ = 2, 0, 2, 0, and the reduction formula gives
+
+$$
+n_{A_1} = \tfrac14[2 + 0 + 2 + 0] = 1, \quad n_{B_1} = \tfrac14[2 - 0 + 2 - 0] = 1, \quad n_{A_2} = n_{B_2} = 0,
+$$
+
+so Γ = a~1~ + b~1~.
+
+**Step 5.** From the C~2v~ character table, O 2s and 2p~*z*~ are a~1~, 2p~*x*~ is b~1~, and 2p~*y*~ is b~2~.
+
+**Step 6.** The projection operator applied to H~a~ (Simulation A.2) gives
+
+$$
+\phi(a_1) = \tfrac{1}{\sqrt2}(\mathrm{H_a} + \mathrm{H_b}), \qquad \phi(b_1) = \tfrac{1}{\sqrt2}(\mathrm{H_a} - \mathrm{H_b}).
+$$
+
+These are the σ and σ\* orbitals of a stretched H~2~ fragment: the fragment approach and the projection operator give the same answer, as they must.
+
+**Step 7.** The a~1~ SALC can mix with both O 2s and O 2p~*z*~, giving three a~1~ MOs. The b~1~ SALC mixes with O 2p~*x*~, giving a bonding and an antibonding b~1~ MO. O 2p~*y*~ has no partner and stays nonbonding as 1b~2~. O 2s lies about 19 eV below H 1s, outside the 12 eV rule of thumb, so it is only weakly involved and the lowest MO, 1a~1~, is mostly O 2s.
+
+**Step 8.** Eight valence electrons fill 1a~1~, 1b~1~, 2a~1~, and 1b~2~. The result is not two identical "lone pairs", as a Lewis structure suggests. The highest occupied MO (HOMO) is the nonbonding O 2p~*y*~ orbital, perpendicular to the molecular plane. Below it, 2a~1~ is mostly O 2p~*z*~ and weakly O–H bonding. The photoelectron spectrum of water shows four distinct valence ionizations, one for each occupied valence MO. The lowest unoccupied MO (LUMO) is the antibonding 3a~1~.
+
+The MOs here are numbered from the valence orbitals only. Counting the O 1s core orbital as 1a~1~ shifts every a~1~ label up by one, so the same orbitals are often called 2a~1~, 1b~1~, 3a~1~, 1b~2~, 4a~1~, and 2b~1~. Labels also depend on the choice of axes. Many textbooks put the molecule in the *yz* plane, which swaps the b~1~ and b~2~ labels, so the HOMO is called 1b~1~. The orbitals are the same either way.
+
+## Worked example: an octahedral complex with σ-donor ligands {#sec-mo-ml6}
+
+**Steps 1 and 2.** An octahedral ML~6~ complex belongs to O~h~. The basis is the metal's (*n*−1)d, *n*s, and *n*p orbitals and one σ-donor orbital on each ligand, pointing at the metal.
+
+**Steps 3 and 4.** Counting the ligand orbitals that stay put under each class gives
+
+| O~h~ | E | 8C~3~ | 6C~2~ | 6C~4~ | 3C~2~ (= C~4~^2^) | *i* | 6S~4~ | 8S~6~ | 3σ~h~ | 6σ~d~ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Γ~σ~ | 6 | 0 | 0 | 2 | 2 | 0 | 0 | 0 | 4 | 2 |
+
+and the reduction formula (*h* = 48) gives Γ~σ~ = a~1g~ + e~g~ + t~1u~. For example,
+
+$$
+n_{A_{1g}} = \tfrac{1}{48}[6 + 0 + 0 + 6(2) + 3(2) + 0 + 0 + 0 + 3(4) + 6(2)] = 1.
+$$
+
+**Step 5.** From the O~h~ character table, the metal *n*s orbital is a~1g~, the three *n*p orbitals are t~1u~, d~*z*²~ and d~*x*²−*y*²~ are e~g~, and d~*xy*~, d~*xz*~, and d~*yz*~ are t~2g~.
+
+**Step 6.** With ligands σ~1~ to σ~6~ on ±*x*, ±*y*, and ±*z* (Simulation A.2), the SALCs are
+
+$$
+\begin{aligned}
+a_{1g}:&\quad \tfrac{1}{\sqrt6}(\sigma_1 + \sigma_2 + \sigma_3 + \sigma_4 + \sigma_5 + \sigma_6)\\
+t_{1u}:&\quad \tfrac{1}{\sqrt2}(\sigma_1 - \sigma_2), \quad \tfrac{1}{\sqrt2}(\sigma_3 - \sigma_4), \quad \tfrac{1}{\sqrt2}(\sigma_5 - \sigma_6)\\
+e_g:&\quad \tfrac{1}{\sqrt{12}}(2\sigma_5 + 2\sigma_6 - \sigma_1 - \sigma_2 - \sigma_3 - \sigma_4), \quad \tfrac12(\sigma_1 + \sigma_2 - \sigma_3 - \sigma_4)
+\end{aligned}
+$$
+
+Each SALC has the shape of the metal orbital it will bond with: the t~1u~ set looks like the three p orbitals, and the two e~g~ SALCs look like d~*z*²~ and d~*x*²−*y*²~. The e~g~ set is the case where one generator is not enough. Projecting from σ~5~ gives the d~*z*²~-like member, projecting from σ~1~ gives 2σ~1~ + 2σ~2~ − σ~3~ − σ~4~ − σ~5~ − σ~6~, and the combination of the two that is orthogonal to the first is the d~*x*²−*y*²~-like member.
+
+**Step 7.** The a~1g~, e~g~, and t~1u~ SALCs form six bonding MOs, mostly ligand in character, and six antibonding MOs, mostly metal in character. The t~2g~ orbitals have no σ partner and stay nonbonding.
+
+**Step 8.** The six bonding MOs hold the twelve ligand electrons. The metal's d electrons go into the nonbonding t~2g~ set and the antibonding e~g~\* set. The gap between those two sets is the ligand-field splitting, Δ~o~. Crystal field theory reaches the same splitting by an electrostatic argument; the MO picture shows that Δ~o~ comes from covalent σ bonding pushing e~g~\* up.
+
+::: {.sim-box}
+[Simulation A.3: Build the MO diagram]{.sim-title}
+
+```{ojs}
+//| echo: false
+viewof moSys = Inputs.radio(["Water", "Octahedral ML6 (σ only)"], {value: "Water", label: "Molecule"})
+```
+
+```{ojs}
+//| echo: false
+viewof moOpts = moSys === "Water"
+  ? Inputs.form({
+      mix2s: Inputs.toggle({label: "Let O 2s mix with the H 1s SALC", value: true})
+    })
+  : Inputs.form({
+      EL: Inputs.range([-20, -10], {step: 0.1, value: -14, label: "Ligand σ-donor orbital energy (eV)"}),
+      Sd: Inputs.range([0.05, 0.45], {step: 0.01, value: 0.3, label: "Metal d–ligand overlap (e_g)"}),
+      dn: Inputs.range([0, 10], {step: 1, value: 6, label: "Metal d electrons"}),
+      spin: Inputs.radio(["Low spin", "High spin"], {value: "Low spin", label: "Filling"})
+    })
+```
+
+```{ojs}
+//| echo: false
+{
+  const o = moOpts;
+  if (moSys === "Water") {
+    const s2s = o.mix2s ? 0.25 : 0;
+    const blocks = [
+      {sym: "a1", deg: 1, basis: [{side: "L", g: 0}, {side: "L", g: 1}, {side: "R", g: 0}],
+        H: [-32.4, -15.9, -13.6], S: [[1, 0, s2s], [0, 1, 0.25], [s2s, 0.25, 1]]},
+      {sym: "b1", deg: 1, basis: [{side: "L", g: 1}, {side: "R", g: 0}],
+        H: [-15.9, -13.6], S: [[1, 0.5], [0.5, 1]]},
+      {sym: "b2", deg: 1, basis: [{side: "L", g: 1}], H: [-15.9], S: [[1]]}
+    ];
+    const res = moLib.solveBlocks(blocks, {electrons: 8});
+    const fig = moLib.draw({
+      left: [{label: "2s", E: -32.4, comps: ["a1"]}, {label: "2p", E: -15.9, comps: ["b1", "b2", "a1"]}],
+      right: [{label: "", E: -13.6, comps: ["a1", "b1"], compLabels: true}],
+      mos: res.mos, height: 460, leftTitle: "O", rightTitle: "2 H (SALCs)"
+    });
+    const homo = res.mos.filter(m => m.occ > 0).at(-1);
+    const p = document.createElement("p");
+    p.style.marginTop = "0.5rem";
+    p.innerHTML = `HOMO: ${moLib.htmlLabel(homo)} (${homo.E.toFixed(1)} eV). ` + (o.mix2s
+      ? "With O 2s allowed to mix, 1a<sub>1</sub> is pulled slightly down and 2a<sub>1</sub> is pushed up toward the nonbonding 1b<sub>2</sub>."
+      : "With O 2s held back, as the 12 eV rule of thumb suggests, 1a<sub>1</sub> is a pure O 2s lone pair, and the a<sub>1</sub> set becomes a simple bonding–antibonding pair from O 2p<sub><i>z</i></sub> and the H 1s SALC.");
+    return html`<div>${fig}${p}</div>`;
+  } else {
+    const Ed = -11, Es = -7, Ep = -4, L = o.EL;
+    const blocks = [
+      {sym: "a1g", deg: 1, basis: [{side: "L", g: 1}, {side: "R", g: 0}], H: [Es, L], S: [[1, 0.45], [0.45, 1]]},
+      {sym: "t1u", deg: 3, basis: [{side: "L", g: 2}, {side: "R", g: 0}], H: [Ep, L], S: [[1, 0.4], [0.4, 1]]},
+      {sym: "eg", deg: 2, basis: [{side: "L", g: 0}, {side: "R", g: 0}], H: [Ed, L], S: [[1, o.Sd], [o.Sd, 1]]},
+      {sym: "t2g", deg: 3, basis: [{side: "L", g: 0}], H: [Ed], S: [[1]]}
+    ];
+    const res = moLib.solveBlocks(blocks, {electrons: 12 + o.dn, highSpin: o.spin === "High spin", dBlock: ["t2g", "eg"]});
+    const t2g = res.mos.find(m => m.sym === "t2g");
+    const egStar = res.mos.filter(m => m.sym === "eg").at(-1);
+    const Do = egStar.E - t2g.E;
+    const fig = moLib.draw({
+      left: [{label: "3d", E: Ed, comps: ["eg", "eg", "t2g", "t2g", "t2g"]}, {label: "4s", E: Es, comps: ["a1g"]}, {label: "4p", E: Ep, comps: ["t1u", "t1u", "t1u"]}],
+      right: [{label: "", E: L, comps: ["a1g", "eg", "eg", "t1u", "t1u", "t1u"], compLabels: true}],
+      mos: res.mos, height: 460, leftTitle: "M", rightTitle: "6 L (SALCs)"
+    });
+    const unpaired = res.unpaired;
+    return html`<div>${fig}<p style="margin-top:0.5rem">Δ<sub>o</sub> = ${Do.toFixed(2)} eV (${Math.round(Do * 8065.5).toLocaleString()} cm<sup>−1</sup>). Configuration: t<sub>2g</sub><sup>${res.dConfig.t2g}</sup>e<sub>g</sub>*<sup>${res.dConfig.eg}</sup>, with ${unpaired} unpaired electron${unpaired === 1 ? "" : "s"}.</p></div>`;
+  }
+}
+```
+
+::: {.assumptions}
+Model: extended-Hückel-type calculations with the Wolfsberg–Helmholz approximation (*K* = 1.75), solved block by block with overlap included. Water uses the valence orbital ionization energies of O 2s, O 2p, and H 1s [@Miessler2014] and fixed overlaps chosen to give the observed MO order. The ML~6~ energies and overlaps are illustrative for a first-row transition metal, not fitted to any complex. Levels very close in energy are nudged apart so that their labels can be read. The model gives the right ordering and trends, not quantitative energies.
+:::
+:::
+
+Try these:
+
+- In water, turn off O 2s mixing. Only 1a~1~ and 2a~1~ change much. This is the 12 eV rule of thumb in action.
+- In ML~6~, move the ligand orbital closer to the metal d orbitals. The e~g~ interaction gets stronger and Δ~o~ grows. Increasing the overlap does the same.
+- Set six d electrons and switch between low spin and high spin. Low-spin d^6^ fills only the nonbonding t~2g~ set and puts no electrons in antibonding orbitals.
+
+### Adding π interactions {#sec-mo-pi}
+
+A σ-only model leaves t~2g~ nonbonding. Ligands with π orbitals change that. Treating the two π orbitals on each ligand as a basis of twelve orbitals gives Γ~π~ = t~1g~ + t~1u~ + t~2g~ + t~2u~. The t~1g~ and t~2u~ combinations have no partner on the metal and stay as ligand-only nonbonding orbitals, the t~1u~ set overlaps only weakly with metal p orbitals already used for σ bonding, and the t~2g~ set interacts with the metal t~2g~ orbitals [@Nocera2024]. Filled π-donor orbitals (halides, alkoxides, amides) lie below the metal t~2g~ set and push it up, so Δ~o~ shrinks. Empty π-acceptor orbitals (the π\* orbitals of CO) lie above it and pull it down, so Δ~o~ grows. This is back-bonding (@sec-ligand-bonding) seen from the MO diagram, and it is the origin of the spectrochemical series.
+
+## Applying it to precursors: why TMA is a Lewis acid {#sec-mo-tma}
+
+Monomeric Al(CH~3~)~3~ is planar and belongs to D~3h~. The three carbon σ-donor orbitals form SALCs of a~1~′ + e′ symmetry. On aluminum, 3s is a~1~′, 3p~*x*~ and 3p~*y*~ are e′, and 3p~*z*~ is a~2~″. The a~1~′ and e′ orbitals form three Al–C bonding MOs that hold the six bonding electrons. The Al 3p~*z*~ orbital, perpendicular to the molecular plane, has no partner of a~2~″ symmetry among the σ SALCs, so it stays nonbonding and empty. That empty, low-lying orbital is the LUMO. It is why TMA dimerizes through bridging methyl groups, and why it binds readily to the lone pair of a surface hydroxyl oxygen before any proton is transferred (@sec-hydroxyl-reaction, @sec-tma-dmai). The same argument applies to any planar, three-coordinate, group 13 precursor.
+
+## Check your understanding
+
+::: {.quiz}
+In water, why does the O 2p~*y*~ orbital (perpendicular to the molecular plane) stay nonbonding?
+
+- [ ] It is too far in energy from H 1s.
+- [x] It transforms as b~2~, and neither H 1s SALC has b~2~ symmetry, so its overlap with both SALCs is zero.
+- [ ] It is already full of electrons, so it cannot bond.
+- [ ] It is a d orbital in disguise.
+
+::: {.explanation}
+The H 1s orbitals form only a~1~ and b~1~ SALCs (@sec-mo-water). Symmetry forbids the interaction, whatever the energies.
+:::
+:::
+
+::: {.quiz}
+Applying the projection operator for B~2~ to H~a~ in water gives H~a~ − H~b~ − H~a~ + H~b~. What does that mean?
+
+- [ ] The B~2~ SALC is H~a~ − H~b~.
+- [ ] A mistake was made: the operator never returns zero.
+- [x] The sum is zero, so the H 1s basis contains no B~2~ combination, in agreement with the reduction Γ = a~1~ + b~1~.
+- [ ] The B~2~ SALC is degenerate with the B~1~ SALC.
+
+::: {.explanation}
+A zero result is a check on the reduction step (@sec-projection).
+:::
+:::
+
+::: {.quiz}
+In a σ-only octahedral complex, what sets the size of Δ~o~?
+
+- [ ] Repulsion between the ligand lone pairs.
+- [ ] Mixing between the metal t~2g~ orbitals and the a~1g~ SALC.
+- [x] How far the σ interaction between the metal e~g~ orbitals and the e~g~ SALCs pushes e~g~\* up above the nonbonding t~2g~ set.
+- [ ] The number of d electrons.
+
+::: {.explanation}
+Without π interactions, t~2g~ is nonbonding, so Δ~o~ measures the destabilization of e~g~\*. It grows with better overlap and a smaller energy gap (Simulation A.3).
+:::
+:::
+
+::: {.quiz}
+Two orbitals of the same symmetry differ in energy by 18 eV. What does the 12 eV rule of thumb suggest?
+
+- [ ] They cannot interact, because symmetry forbids it.
+- [x] They interact only weakly, so the lower one can be treated as nearly nonbonding.
+- [ ] They interact strongly, giving a large bonding–antibonding splitting.
+- [ ] The bonding MO will be mostly the higher-energy orbital.
+
+::: {.explanation}
+Symmetry allows the interaction, but a large energy gap makes it weak. Each MO looks mostly like its nearer parent orbital (Simulation A.1).
+:::
+:::
+
+::: {.quiz}
+Projecting the E representation of O from σ~5~ gives the d~*z*²~-like SALC. Why is a second generator needed?
+
+- [ ] Because σ~5~ is not a ligand orbital.
+- [x] E is doubly degenerate, and one generating orbital gives only one member of the pair. A second generator, made orthogonal to the first result, gives the d~*x*²−*y*²~-like partner.
+- [ ] Because the result from σ~5~ is not normalized.
+- [ ] Because the E SALCs have u symmetry.
+
+::: {.explanation}
+See @sec-projection and Simulation A.2.
+:::
+:::
+
+::: {.quiz}
+Why is monomeric trimethylaluminum a strong Lewis acid?
+
+- [ ] Its Al–C bonds are ionic.
+- [ ] Its HOMO is an Al 3s lone pair.
+- [x] The Al 3p~*z*~ orbital has a~2~″ symmetry, which no carbon σ SALC shares, so it stays empty and nonbonding as a low-lying LUMO.
+- [ ] The methyl groups withdraw electron density through π bonds.
+
+::: {.explanation}
+See @sec-mo-tma. The same empty orbital drives dimerization and the first step of the reaction with surface hydroxyls (@sec-hydroxyl-reaction).
+:::
+:::
+
+## Further reading
+
+- @Albright2013: the standard reference for fragment orbital analysis across organic, inorganic, organometallic, and solid-state chemistry.
+- @Hoffmann1982: Hoffmann's Nobel lecture on fragments and the isolobal analogy. Readable and still the best introduction to the idea.
+- @Cotton1990: the projection operator and group theory, developed carefully.
+- @Miessler2014: worked MO diagrams for main-group molecules and coordination compounds, with tables of orbital energies.
+- @Vallance2024 and @Nocera2024: free online treatments of SALCs and of the octahedral σ-only complex with projection operators.
+
+```{ojs}
+//| echo: false
+moLib = {
+  const RED = "#E91C24", GREY = "#8C8C8C", DARK = "#4D4D4D", INK = "#1A1A1A";
+  const K = 1.75;
+
+  // Symmetric Jacobi eigensolver: returns {vals, vecs} with vecs[i][k] = component i of eigenvector k
+  function jacobi(A0) {
+    const n = A0.length, A = A0.map(r => r.slice());
+    const V = Array.from({length: n}, (_, i) => Array.from({length: n}, (_, j) => +(i === j)));
+    for (let sweep = 0; sweep < 100; sweep++) {
+      let off = 0;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += A[p][q] ** 2;
+      if (off < 1e-22) break;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+        if (Math.abs(A[p][q]) < 1e-15) continue;
+        const th = (A[q][q] - A[p][p]) / (2 * A[p][q]);
+        const t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+        const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (let k = 0; k < n; k++) {
+          const akp = A[k][p], akq = A[k][q];
+          A[k][p] = c * akp - s * akq; A[k][q] = s * akp + c * akq;
+        }
+        for (let k = 0; k < n; k++) {
+          const apk = A[p][k], aqk = A[q][k];
+          A[p][k] = c * apk - s * aqk; A[q][k] = s * apk + c * aqk;
+        }
+        for (let k = 0; k < n; k++) {
+          const vkp = V[k][p], vkq = V[k][q];
+          V[k][p] = c * vkp - s * vkq; V[k][q] = s * vkp + c * vkq;
+        }
+      }
+    }
+    return {vals: A.map((r, i) => r[i]), vecs: V};
+  }
+  const mm = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, a, k) => s + a * B[k][j], 0)));
+  const tr = A => A[0].map((_, j) => A.map(r => r[j]));
+
+  // Generalized eigenproblem HC = SCE by Löwdin orthogonalization
+  function geneig(H, S) {
+    const n = H.length;
+    const es = jacobi(S);
+    const D = es.vals.map(v => 1 / Math.sqrt(v));
+    const X = mm(mm(es.vecs, es.vals.map((_, i) => es.vals.map((__, j) => i === j ? D[i] : 0))), tr(es.vecs));
+    const Hp = mm(mm(X, H), X);
+    const eh = jacobi(Hp);
+    const C = mm(X, eh.vecs);
+    const idx = eh.vals.map((v, i) => i).sort((a, b) => eh.vals[a] - eh.vals[b]);
+    return idx.map(k => {
+      const c = C.map(r => r[k]);
+      const Sc = S.map(r => r.reduce((s, x, j) => s + x * c[j], 0));
+      const pop = c.map((x, i) => x * Sc[i]);
+      return {E: eh.vals[k], c, pop};
+    });
+  }
+
+  function solveBlocks(blocks, opts = {}) {
+    let mos = [];
+    for (const b of blocks) {
+      const n = b.H.length;
+      const H = Array.from({length: n}, (_, i) => Array.from({length: n}, (_, j) =>
+        i === j ? b.H[i] : K * b.S[i][j] * (b.H[i] + b.H[j]) / 2));
+      geneig(H, b.S).forEach(r => mos.push({...r, sym: b.sym, deg: b.deg, basis: b.basis}));
+    }
+    mos.sort((a, b) => a.E - b.E);
+    // number within each symmetry
+    const count = {};
+    for (const m of mos) { count[m.sym] = (count[m.sym] || 0) + 1; m.num = count[m.sym]; }
+    // occupation
+    const nel = opts.electrons;
+    let occ = null, unpaired = 0, dConfig = {t2g: 0, eg: 0};
+    if (nel !== undefined) {
+      occ = mos.map(m => new Array(m.deg).fill(0));
+      let left = nel;
+      // fill non-d orbitals first in energy order, the d block by the chosen spin rule
+      const egIdx = mos.map((m, i) => i).filter(i => mos[i].sym === "eg");
+      const dIdx = opts.dBlock ? mos.map((m, i) => i).filter(i => mos[i].sym === "t2g" || i === egIdx.at(-1)) : [];
+      const order = mos.map((m, i) => i).filter(i => !dIdx.includes(i));
+      if (dIdx.length) {
+        // the six ligand-based bonding MOs take the twelve ligand electrons
+        let lig = Math.min(12, left);
+        for (const i of order) {
+          for (let k = 0; k < mos[i].deg && lig > 0; k++) { const add = Math.min(2, lig); occ[i][k] = add; lig -= add; left -= add; }
+        }
+        const slots = dIdx.flatMap(i => Array.from({length: mos[i].deg}, (_, k) => [i, k]));
+        const t2gSlots = slots.filter(([i]) => mos[i].sym === "t2g"), egSlots = slots.filter(([i]) => mos[i].sym === "eg");
+        const seq = opts.highSpin
+          ? [...t2gSlots, ...egSlots, ...t2gSlots, ...egSlots]
+          : [...t2gSlots, ...t2gSlots, ...egSlots, ...egSlots];
+        for (const [i, k] of seq) { if (left <= 0) break; if (occ[i][k] < 2) { occ[i][k] += 1; left -= 1; } }
+        for (const [i, k] of slots) {
+          if (occ[i][k] === 1) unpaired++;
+          dConfig[mos[i].sym] += occ[i][k];
+        }
+      } else {
+        // simple aufbau with Hund's rule inside degenerate sets
+        for (let i = 0; i < mos.length && left > 0; i++) {
+          for (let k = 0; k < mos[i].deg && left > 0; k++) { occ[i][k] += 1; left--; }
+          for (let k = 0; k < mos[i].deg && left > 0; k++) { occ[i][k] += 1; left--; }
+        }
+      }
+      mos.forEach((m, i) => { m.occArr = occ[i]; m.occ = occ[i].reduce((a, b) => a + b, 0); });
+    }
+    return {mos, occ, unpaired, dConfig};
+  }
+
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  // "a1g" -> a with subscript 1g; "eg" -> e with subscript g
+  function symSvg(sym, num = "", star = false) {
+    if (!/^[abet]/.test(sym)) return esc(num + sym + (star ? "*" : ""));
+    return `${num}${sym[0]}<tspan baseline-shift="sub" font-size="72%">${sym.slice(1)}</tspan>${star ? "*" : ""}`;
+  }
+  function htmlLabel(m) {
+    return `${m.num}${m.sym[0]}<sub>${m.sym.slice(1)}</sub>`;
+  }
+
+  // Nudge drawn y positions apart (keeps order)
+  function spread(items, minGap) {
+    const s = items.slice().sort((a, b) => b.y - a.y); // bottom first (largest y)
+    for (let i = 1; i < s.length; i++) if (s[i - 1].y - s[i].y < minGap) s[i].y = s[i - 1].y - minGap;
+    return items;
+  }
+
+  function draw(spec) {
+    const W = 640, Hh = spec.height || 420, top = 34, bot = 18;
+    const Es = [...spec.left.map(d => d.E), ...spec.right.map(d => d.E), ...spec.mos.map(d => d.E)];
+    const lo = Math.min(...Es) - 1, hi = Math.max(...Es) + 1;
+    const y = E => top + (hi - E) / (hi - lo) * (Hh - top - bot);
+    const LW = 26, GAP = 5;
+    const xL = 120, xM = 330, xR = 540;
+    const setW = n => n * LW + (n - 1) * GAP;
+    let out = `<svg viewBox="0 0 ${W} ${Hh}" width="100%" style="max-width:${W}px;font-family:'Source Sans 3',system-ui,sans-serif" xmlns="http://www.w3.org/2000/svg">`;
+    out += `<text x="${xL}" y="16" text-anchor="middle" font-weight="600" font-size="14" fill="${INK}">${esc(spec.leftTitle || "")}</text>`;
+    out += `<text x="${xM}" y="16" text-anchor="middle" font-weight="600" font-size="14" fill="${INK}">MOs</text>`;
+    out += `<text x="${xR}" y="16" text-anchor="middle" font-weight="600" font-size="14" fill="${INK}">${esc(spec.rightTitle || "")}</text>`;
+    // energy axis
+    out += `<line x1="18" y1="${Hh - bot}" x2="18" y2="${top - 6}" stroke="${GREY}" stroke-width="1.2" marker-end="url(#arr)"/>`;
+    out += `<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${GREY}"/></marker></defs>`;
+    out += `<text x="12" y="${(top + Hh) / 2}" transform="rotate(-90 12 ${(top + Hh) / 2})" text-anchor="middle" font-size="12" fill="${DARK}">Energy</text>`;
+    // positions
+    const L = spec.left.map((d, i) => ({...d, i, y: y(d.E)}));
+    const R = spec.right.map((d, i) => ({...d, i, y: y(d.E)}));
+    // group degenerate MOs of the same sym and energy (deg already) -> one set each
+    const M = spec.mos.map((m, i) => ({...m, i, y: y(m.E), y0: y(m.E)}));
+    spread(M, 17);
+    // connection lines (draw first)
+    for (const m of M) {
+      m.basis.forEach((b, bi) => {
+        if (m.pop[bi] < 0.08) return;
+        const isL = b.side === "L";
+        const src = (isL ? L : R)[b.g];
+        const n = src.comps.length;
+        const x1 = isL ? xL + setW(n) / 2 : xR - setW(n) / 2;
+        const x2 = isL ? xM - setW(m.deg) / 2 : xM + setW(m.deg) / 2;
+        out += `<line x1="${x1}" y1="${src.y}" x2="${x2}" y2="${m.y}" stroke="${GREY}" stroke-width="1" stroke-dasharray="4 3" opacity="${0.35 + 0.65 * Math.min(1, m.pop[bi])}"/>`;
+      });
+    }
+    // AO sets
+    const drawSet = (cx, yy, comps, color) => {
+      const n = comps.length, w = setW(n); let s = "";
+      for (let k = 0; k < n; k++) {
+        const x0 = cx - w / 2 + k * (LW + GAP);
+        s += `<line x1="${x0}" y1="${yy}" x2="${x0 + LW}" y2="${yy}" stroke="${color}" stroke-width="2.5"/>`;
+      }
+      return s;
+    };
+    for (const d of L) {
+      out += drawSet(xL, d.y, d.comps, INK);
+      out += `<text x="${xL - setW(d.comps.length) / 2 - 8}" y="${d.y + 4}" text-anchor="end" font-size="13" fill="${INK}">${esc(d.label)}</text>`;
+    }
+    for (const d of R) {
+      out += drawSet(xR, d.y, d.comps, INK);
+      const lab = d.compLabels ? [...new Set(d.comps)].map(c => symSvg(c)).join(", ") : esc(d.label);
+      out += `<text x="${xR + setW(d.comps.length) / 2 + 8}" y="${d.y + 4}" font-size="13" fill="${INK}">${lab}</text>`;
+    }
+    // MOs
+    for (const m of M) {
+      const bonding = m.basis.length > 1;
+      const nb = !bonding;
+      // antibonding if it is the highest MO of a block with more than one basis function
+      const blockSize = m.basis.length;
+      const isTop = blockSize > 1 && m.num === M.filter(x => x.sym === m.sym).length;
+      const color = isTop ? RED : (nb ? DARK : INK);
+      out += drawSet(xM, m.y, new Array(m.deg).fill(0), color);
+      const w = setW(m.deg);
+      // electrons
+      const occ = m.occArr || [];
+      for (let k = 0; k < m.deg; k++) {
+        const x0 = xM - w / 2 + k * (LW + GAP) + LW / 2;
+        if (occ[k] >= 1) out += `<text x="${x0 - (occ[k] === 2 ? 4 : 0)}" y="${m.y + 5}" text-anchor="middle" font-size="15" fill="${INK}">↑</text>`;
+        if (occ[k] === 2) out += `<text x="${x0 + 4}" y="${m.y + 5}" text-anchor="middle" font-size="15" fill="${INK}">↓</text>`;
+      }
+      const label = m.plain ? esc(m.name) : symSvg(m.sym, m.num, isTop);
+      out += `<text x="${xM + w / 2 + 8}" y="${m.y + 4}" font-size="13" fill="${color}">${label}</text>`;
+      out += `<text x="${xM - w / 2 - 8}" y="${m.y + 4}" text-anchor="end" font-size="11" fill="${GREY}">${m.E.toFixed(1)}</text>`;
+    }
+    out += `</svg>`;
+    const div = document.createElement("div");
+    div.innerHTML = out;
+    return div.firstChild;
+  }
+
+  // ---------- Groups for the projection operator ----------
+  function groupC2v() {
+    // H_a at +x, H_b at -x; molecule in the xz plane
+    const ops = [
+      {name: "E", cls: 0, perm: [0, 1]},
+      {name: "C₂(z)", cls: 1, perm: [1, 0]},
+      {name: "σᵥ(xz)", cls: 2, perm: [0, 1]},
+      {name: "σᵥ′(yz)", cls: 3, perm: [1, 0]}
+    ];
+    const irreps = [
+      {name: "A1", label: "a<sub>1</sub>", chars: [1, 1, 1, 1]},
+      {name: "A2", label: "a<sub>2</sub>", chars: [1, 1, -1, -1]},
+      {name: "B1", label: "b<sub>1</sub>", chars: [1, -1, 1, -1]},
+      {name: "B2", label: "b<sub>2</sub>", chars: [1, -1, -1, 1]}
+    ];
+    function drawSalc(c) {
+      const W = 260, H = 200, O = [130, 70], pos = [[200, 140], [60, 140]];
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" xmlns="http://www.w3.org/2000/svg" style="font-family:'Source Sans 3',system-ui,sans-serif">`;
+      for (const p of pos) s += `<line x1="${O[0]}" y1="${O[1]}" x2="${p[0]}" y2="${p[1]}" stroke="${GREY}" stroke-width="2"/>`;
+      s += `<circle cx="${O[0]}" cy="${O[1]}" r="10" fill="white" stroke="${INK}" stroke-width="1.5"/><text x="${O[0]}" y="${O[1] + 4}" text-anchor="middle" font-size="11">O</text>`;
+      const mx = Math.max(1, ...c.map(Math.abs));
+      pos.forEach((p, i) => {
+        if (c[i] !== 0) s += `<circle cx="${p[0]}" cy="${p[1]}" r="${8 + 22 * Math.abs(c[i]) / mx}" fill="${c[i] > 0 ? RED : GREY}" fill-opacity="0.75"/>`;
+        else s += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="none" stroke="${GREY}"/>`;
+        s += `<text x="${p[0]}" y="${p[1] + 44}" text-anchor="middle" font-size="12">${i === 0 ? "H<tspan baseline-shift='sub' font-size='72%'>a</tspan>" : "H<tspan baseline-shift='sub' font-size='72%'>b</tspan>"}</text>`;
+      });
+      s += `<text x="10" y="16" font-size="11" fill="${DARK}">z ↑, x →</text></svg>`;
+      return s;
+    }
+    return {ops, irreps, orbitals: ["Ha", "Hb"], drawSalc};
+  }
+
+  function groupO() {
+    const vecs = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+    const key = v => v.join(",");
+    const idx = Object.fromEntries(vecs.map((v, i) => [key(v), i]));
+    // all signed permutation matrices with det +1
+    const perms = [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+    const mats = [];
+    for (const p of perms) for (let sg = 0; sg < 8; sg++) {
+      const s = [(sg & 1) ? -1 : 1, (sg & 2) ? -1 : 1, (sg & 4) ? -1 : 1];
+      const M = [[0,0,0],[0,0,0],[0,0,0]];
+      for (let r = 0; r < 3; r++) M[r][p[r]] = s[r];
+      const det = M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1]) - M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0]) + M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+      if (det === 1) mats.push(M);
+    }
+    const apply = (M, v) => M.map(r => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+    const fmtAxis = a => "[" + a.map(x => x < 0 ? "−" + Math.abs(x) : x).join(" ") + "]";
+    const axisName = a => {
+      const nz = a.filter(x => x !== 0).length;
+      if (nz === 1) return a[0] ? (a[0] > 0 ? "x" : "−x") : a[1] ? (a[1] > 0 ? "y" : "−y") : (a[2] > 0 ? "z" : "−z");
+      return fmtAxis(a);
+    };
+    const ops = mats.map(M => {
+      const trc = M[0][0] + M[1][1] + M[2][2];
+      const diag = M.every((r, i) => r.every((x, j) => i === j || x === 0));
+      let cls, name;
+      if (trc === 3) { cls = 0; name = "E"; }
+      else if (trc === 0) {
+        cls = 1;
+        const a = [M[2][1] - M[1][2], M[0][2] - M[2][0], M[1][0] - M[0][1]].map(Math.sign);
+        name = "C₃ " + fmtAxis(a);
+      } else if (trc === 1) {
+        cls = 3;
+        const a = [M[2][1] - M[1][2], M[0][2] - M[2][0], M[1][0] - M[0][1]].map(Math.sign);
+        name = "C₄(" + axisName(a) + ")";
+      } else if (diag) {
+        cls = 2;
+        const a = [0, 1, 2].map(i => M[i][i] === 1 ? 1 : 0);
+        name = "C₂ = C₄²(" + axisName(a) + ")";
+      } else {
+        cls = 4;
+        // axis: column of (M + I) that is nonzero
+        const A = M.map((r, i) => r.map((x, j) => x + (i === j ? 1 : 0)));
+        let a = [0, 1, 2].map(j => [A[0][j], A[1][j], A[2][j]]).find(c => c.some(x => x !== 0));
+        if (a.find(x => x !== 0) < 0) a = a.map(x => -x);
+        name = "C₂′ " + fmtAxis(a);
+      }
+      const perm = vecs.map(v => idx[key(apply(M, v))]);
+      return {name, cls, perm};
+    }).sort((a, b) => a.cls - b.cls || a.name.localeCompare(b.name));
+    const irreps = [
+      {name: "A1 (→ a1g)", label: "a<sub>1g</sub>", chars: [1, 1, 1, 1, 1]},
+      {name: "A2", label: "a<sub>2</sub>", chars: [1, 1, 1, -1, -1]},
+      {name: "E (→ eg)", label: "e<sub>g</sub>", chars: [2, -1, 2, 0, 0]},
+      {name: "T1 (→ t1u)", label: "t<sub>1u</sub>", chars: [3, 0, -1, 1, -1]},
+      {name: "T2 (→ t2g)", label: "t<sub>2g</sub>", chars: [3, 0, -1, -1, 1]}
+    ];
+    // class order in chars: E, C3, C2(=C4²), C4, C2'
+    const orbitals = ["σ1", "σ2", "σ3", "σ4", "σ5", "σ6"];
+    function drawSalc(c) {
+      const W = 280, H = 260, O = [140, 130];
+      const proj = v => [O[0] + 95 * v[1] - 48 * v[0], O[1] - 95 * v[2] + 36 * v[0]];
+      let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" xmlns="http://www.w3.org/2000/svg" style="font-family:'Source Sans 3',system-ui,sans-serif">`;
+      const pts = vecs.map(proj);
+      // draw back ligands first (those with -x, i.e., farther)
+      const order = [1, 3, 5, 4, 2, 0];
+      for (const i of order) s += `<line x1="${O[0]}" y1="${O[1]}" x2="${pts[i][0]}" y2="${pts[i][1]}" stroke="${GREY}" stroke-width="2"/>`;
+      s += `<circle cx="${O[0]}" cy="${O[1]}" r="11" fill="white" stroke="${INK}" stroke-width="1.5"/><text x="${O[0]}" y="${O[1] + 4}" text-anchor="middle" font-size="11">M</text>`;
+      const mx = Math.max(1, ...c.map(Math.abs));
+      for (const i of order) {
+        const p = pts[i];
+        if (c[i] !== 0) s += `<circle cx="${p[0]}" cy="${p[1]}" r="${7 + 17 * Math.abs(c[i]) / mx}" fill="${c[i] > 0 ? RED : GREY}" fill-opacity="0.75"/>`;
+        else s += `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="none" stroke="${GREY}"/>`;
+        const lab = [p[0] + (i === 2 ? 30 : i === 3 ? -30 : 26), p[1] + (i === 4 ? -6 : i === 5 ? 14 : 20)];
+        s += `<text x="${lab[0]}" y="${lab[1]}" text-anchor="middle" font-size="12">σ<tspan baseline-shift="sub" font-size="72%">${i + 1}</tspan></text>`;
+      }
+      s += `<text x="8" y="${H - 8}" font-size="11" fill="${DARK}">x toward you, y →, z ↑</text></svg>`;
+      return s;
+    }
+    return {ops, irreps, orbitals, drawSalc,
+      note: "T<sub>2</sub> (t<sub>2g</sub>) and A<sub>2</sub> return zero: σ orbitals have no combination with those symmetries."};
+  }
+
+  const fmtCoef = (c, first) => {
+    if (c === 1) return first ? "" : " + ";
+    if (c === -1) return first ? "−" : " − ";
+    if (c < 0) return (first ? "−" : " − ") + Math.abs(c);
+    return (first ? "" : " + ") + c;
+  };
+  function salcString(coef, names) {
+    let s = "", first = true;
+    coef.forEach((c, i) => { if (c !== 0) { s += fmtCoef(c, first) + names[i]; first = false; } });
+    return s || "0";
+  }
+  function normString(coef, names) {
+    const g = coef.filter(c => c !== 0).map(Math.abs).reduce((a, b) => { while (b) [a, b] = [b, a % b]; return a; });
+    const red = coef.map(c => c / g);
+    const n2 = red.reduce((s, c) => s + c * c, 0);
+    const pre = n2 === 1 ? "" : (Number.isInteger(Math.sqrt(n2)) ? `(1/${Math.sqrt(n2)})` : `(1/√${n2})`);
+    return `${pre}(${salcString(red, names)})`;
+  }
+
+  return {solveBlocks, draw, htmlLabel, groupC2v, groupO, salcString, normString};
+}
+```

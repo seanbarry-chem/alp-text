@@ -26,6 +26,8 @@ book:
     - chapters/05-asd.qmd
     - resources.qmd
     - references.qmd
+  appendices:
+    - chapters/A-mo-diagrams.qmd
 
 bibliography: references.bib
 # For ACS-style numbered refs: download american-chemical-society.csl from zotero.org/styles and add  csl: assets/acs.csl

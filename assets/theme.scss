@@ -116,3 +116,7 @@ $headings-font-weight: 600;
 /* AI-use statement under the licence on the Welcome page */
 .ai-note { font-size: 0.85rem; color: $cu-grey-dark; line-height: 1.45; margin-top: 0.5rem; }
 .ai-note p { margin-bottom: 0; }
+
+/* Appendix A: show it as a plain sidebar entry after References, without Quarto's "Appendices" heading */
+#quarto-sidebar .sidebar-item-section:has(a[href$="A-mo-diagrams.html"]) > .sidebar-item-container { display: none; }
+#quarto-sidebar .sidebar-item-section:has(a[href$="A-mo-diagrams.html"]) > ul { display: block !important; padding-left: 0; margin-top: 0.8rem; }
