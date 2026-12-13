@@ -587,7 +587,7 @@ moLib = {
     const R = spec.right.map((d, i) => ({...d, i, y: y(d.E)}));
     // group degenerate MOs of the same sym and energy (deg already) -> one set each
     const M = spec.mos.map((m, i) => ({...m, i, y: y(m.E), y0: y(m.E)}));
-    spread(M, 17);
+    spread(M, 21);
     // connection lines (draw first)
     for (const m of M) {
       m.basis.forEach((b, bi) => {
@@ -616,7 +616,9 @@ moLib = {
     for (const d of R) {
       out += drawSet(xR, d.y, d.comps, INK);
       const lab = d.compLabels ? [...new Set(d.comps)].map(c => symSvg(c)).join(", ") : esc(d.label);
-      out += `<text x="${xR + setW(d.comps.length) / 2 + 8}" y="${d.y + 4}" font-size="13" fill="${INK}">${lab}</text>`;
+      out += d.compLabels
+        ? `<text x="${xR}" y="${d.y + 18}" text-anchor="middle" font-size="13" fill="${INK}">${lab}</text>`
+        : `<text x="${xR + setW(d.comps.length) / 2 + 8}" y="${d.y + 4}" font-size="13" fill="${INK}">${lab}</text>`;
     }
     // MOs
     for (const m of M) {
